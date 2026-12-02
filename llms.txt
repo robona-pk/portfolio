@@ -1,0 +1,35 @@
+# Prerna Kapoor
+
+> B2C Growth & Adoption Product Manager based in Bengaluru, India, with 5 years of experience across e-commerce, health-tech and insurance. She works on high-intent drop-off in customer journeys and turns it into activation, conversion and retention through research, behavioural data and experiments.
+
+All facts below come from her portfolio site, https://www.prernakapoor.site/.
+
+## Experience
+
+- Lenskart (2025): Product Manager, Lenskart@Home. Funnel, online-to-offline (O2O) and AI-led growth for an at-home eyewear business with ₹84Cr+ ARR; ₹6Cr+ annualised revenue added.
+- Bajaj Finserv Health (2021–2024): Product Manager. Grew the ₹14Cr ARR doctor-consultation vertical by 11.6%, launched the wellness vertical 0→1 with BALIC, and brought AI into pre-authorisation at Vidal; ₹1.5Cr+ annualised revenue added.
+- Education: Biotechnology Engineering, SRM Institute of Science and Technology, Kattankulathur.
+
+## Case studies
+
+- [Personalised Home Trials (Lenskart@Home)](https://www.prernakapoor.site/case-studies/home-trials/): ₹1.8Cr impact.
+- [Online-to-Offline (O2O) Journey (Lenskart)](https://www.prernakapoor.site/case-studies/lenskart-o2o/): 19-point NPS increase.
+- [Smart Health Reports: Rebuilding a Dormant Feature (Bajaj Finserv Health)](https://www.prernakapoor.site/case-studies/smart-health-reports/): 8× Health Files adoption.
+- [Doctor Quality Score & Listing Reorder (Bajaj Finserv Health)](https://www.prernakapoor.site/case-studies/doctor-quality-score/): +18% CTR.
+
+## Independent AI products
+
+- [Mira](https://github.com/robona-pk/portfolio#mira--portfolio-chatbot): the portfolio's chatbot. Answers recruiter questions about her work using only approved evidence (Gemini, retrieval, semantic cache, evals, PostHog).
+- [Charlie / ClearView voice booking agent](https://github.com/robona-pk/Voice-Booking-Agent---ClearView), [case study](https://www.prernakapoor.site/case-studies/charlie-voice-booking-agent/): a voice agent that books at-home eye tests for customers who would rather call than use an app (FastAPI, SQLite, voice APIs, state machine).
+
+## Skills
+
+Discovery and customer research; roadmaps, PRDs and GTM; activation and feature adoption; lifecycle and retention; funnel optimisation, CRO and A/B testing; SQL and BigQuery; cohort and behavioural segmentation; event tracking and product dashboards; Python automation; LLM products (prompts, retrieval, guardrails, evals); AI-assisted prototyping.
+
+## Links
+
+- [Portfolio](https://www.prernakapoor.site/)
+- [LinkedIn](https://www.linkedin.com/in/kapoor-prerna/)
+- [GitHub](https://github.com/robona-pk)
+- [Resume (PDF)](https://www.prernakapoor.site/prerna-kapoor-resume.pdf)
+- Email: alternate.prerna@gmail.com

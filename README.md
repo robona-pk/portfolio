@@ -10,8 +10,8 @@ I focus on the moments where high-intent users disengage: an abandoned booking, 
 Owned growth initiatives across Lenskart@Home, an O2O eyewear experience spanning home trials, store ownership, and post-purchase journeys.
 
 Selected outcomes:
-- Initiatives contributed **₹6Cr+ in incremental annualised revenue**
-- A personalised home-trial experience generated **₹1.8Cr annualised incremental revenue** across five cities
+- Initiatives contributed **₹21Cr+ in incremental annualised revenue**
+- A personalised home-trial experience, launched pan-India, generated **₹17Cr annualised incremental revenue**
 - A three-week, pan-India pilot improved completed home-trial bookings by **7%** versus the weekly baseline
 - Territory ownership and 48-hour check-ins improved NPS for the called cohort from **41 to 60** in one month
 

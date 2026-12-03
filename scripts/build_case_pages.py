@@ -25,7 +25,7 @@ CASES = [
     {
         "n": 1, "slug": "home-trials", "org": "Lenskart",
         "title": "Personalised Home Trials at Lenskart@Home",
-        "description": "Four in five Lenskart Home Trial visitors left at step one. Discovery calls showed they were rejecting a kit they had no say over. How Prerna Kapoor redesigned it: ₹1.8Cr impact.",
+        "description": "Four in five Lenskart Home Trial visitors left at step one. Discovery calls showed they were rejecting a kit they had no say over. How Prerna Kapoor redesigned it: ₹17Cr impact.",
     },
     {
         "n": 2, "slug": "lenskart-o2o", "org": "Lenskart",

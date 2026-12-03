@@ -1353,7 +1353,7 @@ footer p{color:var(--t3)!important}
 .case-modal .cs-quote.cs-quote-sm p,.cs-quote.cs-quote-sm p{font-size:clamp(1.05rem,1.6vw,1.25rem)!important;line-height:1.5!important}
 
 /* ════════ SPACE ROCK ════════
-   Calm by default. "Friday Mode" plays Tame Impala (YouTube) and the page moves with it.
+   Calm by default. "Friday Mode" plays a song (YouTube) and the page moves with it.
    Performance: every animation here touches only transform or opacity (GPU-composited),
    nothing is re-blurred or re-painted per frame, and no JS runs per frame. */
 :root{--beat:.96s} /* a slow, soft breath; it never fights the song's own rhythm */
@@ -1505,3 +1505,4 @@ body.amped .np-eq i:nth-child(2){animation-duration:.5s}body.amped .np-eq i:nth-
 }
 
 .nav-logo{display:inline-flex!important;align-items:center;line-height:0}.nav-planet{width:32px;height:24px;overflow:visible;display:block}.nav-planet .np-body{fill:var(--s)}.nav-planet .np-ring{fill:none;stroke:var(--t1);stroke-width:1.5;stroke-linecap:round}.nav-planet g{transform-box:view-box;transform-origin:16px 12px;transform:rotate(-18deg);transition:transform .5s cubic-bezier(.22,.61,.36,1)}.nav-logo:hover .nav-planet g,.nav-logo:focus-visible .nav-planet g{transform:rotate(-34deg)}@media (prefers-reduced-motion:reduce){.nav-planet g{transition:none}}@media (min-width:641px){.nav-planet{width:38px;height:28.5px}}
+a.cc-cta{text-decoration:none}

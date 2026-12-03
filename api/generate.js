@@ -9,14 +9,14 @@ const FACT_LIBRARY = Object.freeze(Object.fromEntries(
 // Version the public cache key alongside the approved evidence contracts.
 // A deployment with changed evidence increments this value, so a response can
 // never outlive the knowledge and validation rules that produced it.
-const EVIDENCE_CACHE_VERSION = '2026-12-03.3'; // must equal RAG_CONFIG.rulesVersion in index.html
+const EVIDENCE_CACHE_VERSION = '2026-12-04.1'; // must equal RAG_CONFIG.rulesVersion in index.html
 const EVIDENCE_CACHE_TTL_SECONDS = 86400;
 const EVIDENCE_CACHE_STALE_SECONDS = 604800;
 
 const SOURCE_LIBRARY = Object.freeze({
   'Lenskart@Home case study': {
-    answer: 'At Lenskart, Prerna helped reposition home trials from an eye-test-led journey into a fashion-forward way to try frames at home. Her initiatives contributed ₹21Cr+ in annualised revenue, including ₹17Cr from the pan-India Home Trials launch; a pan-India pilot lifted bookings 7%.',
-    text: 'At Lenskart, Prerna helped reposition Lenskart@Home from an eye-test-led feature into a more fashion-forward way to try frames at home. She owned growth initiatives across this O2O experience, including home trials, store ownership, and post-purchase journeys. Her initiatives contributed more than ₹21Cr in incremental annualised revenue. A personalised home-trial experience, launched pan-India, generated ₹17Cr annualised incremental revenue. A three-week pan-India pilot drove 7 percent incremental home-trial bookings versus the weekly baseline. Territory ownership and 48-hour check-ins improved NPS for the called cohort from 41 to 60 in one month.'
+    answer: 'At Lenskart, Prerna helped reposition home trials from an eye-test-led journey into a fashion-forward way to try frames at home. Her initiatives contributed ₹21Cr+ in annualised revenue, including ₹17Cr from the pan-India Home Trials launch; a three-week pilot in five cities drove 7% incremental bookings.',
+    text: 'At Lenskart, Prerna helped reposition Lenskart@Home from an eye-test-led feature into a more fashion-forward way to try frames at home. She owned growth initiatives across this O2O experience, including home trials, store ownership, and post-purchase journeys. Her initiatives contributed more than ₹21Cr in incremental annualised revenue. A personalised home-trial experience, launched pan-India, generated ₹17Cr annualised incremental revenue. A three-week pilot in five cities drove 7 percent incremental home-trial bookings versus the weekly baseline. Territory ownership and 48-hour check-ins improved NPS for the called cohort from 41 to 60 in one month.'
   },
   'Bajaj Finserv Health case study': {
     answer: 'At Bajaj Finserv Health, Prerna built a ₹28L diabetes wellness business, grew Health Files 8x, improved consultations by lifting doctor-search CTR 18%, and automated insurance pre-authorisation with OCR + NER—raising throughput 26% and saving ₹17L annually.',
@@ -131,8 +131,8 @@ const SOURCE_LIBRARY = Object.freeze({
     text: 'Prerna is interested in Product Manager and Senior Product Manager roles. She values end-to-end ownership and work that turns adoption problems into measurable customer and business outcomes, especially in B2C and AI-enabled products.'
   },
   'Work · Lenskart impact': {
-    answer: 'At Lenskart, Prerna’s initiatives contributed ₹21Cr+ in incremental annualised revenue, including ₹17Cr from the pan-India Home Trials launch; a pan-India pilot drove 7% incremental home-trial bookings.',
-    text: 'At Lenskart, Prerna owned growth initiatives across Lenskart@Home. Her initiatives contributed more than ₹21Cr in incremental annualised revenue. The pan-India Home Trials launch generated ₹17Cr in annualised incremental revenue, and a pan-India pilot drove 7 percent incremental home-trial bookings.'
+    answer: 'At Lenskart, Prerna’s initiatives contributed ₹21Cr+ in incremental annualised revenue, including ₹17Cr from the pan-India Home Trials launch; a three-week pilot in five cities drove 7% incremental home-trial bookings.',
+    text: 'At Lenskart, Prerna owned growth initiatives across Lenskart@Home. Her initiatives contributed more than ₹21Cr in incremental annualised revenue. The pan-India Home Trials launch generated ₹17Cr in annualised incremental revenue, and a three-week pilot in five cities drove 7 percent incremental home-trial bookings. Weekly Home Trial bookings rose 25% after the pan-India launch.'
   },
   'Work · Bajaj Finserv Health impact': {
     answer: 'At Bajaj Finserv Health, outcomes from Prerna’s work included ₹28L from a new wellness business, 8x Health Files adoption, an 18% doctor-listing CTR lift, and 26% higher pre-authorisation throughput.',

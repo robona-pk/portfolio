@@ -114,8 +114,8 @@ window.ASK_PRERNA_KNOWLEDGE = {
     },
     {
       id: 'lenskart-impact', source: 'Work · Lenskart impact', topics: ['lenskart', 'experience'],
-      answer: 'At Lenskart, Prerna’s initiatives contributed ₹21Cr+ in incremental annualised revenue, including ₹17Cr from the pan-India Home Trials launch; a pan-India pilot drove 7% incremental home-trial bookings.',
-      facts: 'At Lenskart, Prerna owned growth initiatives across Lenskart@Home. Her initiatives contributed more than ₹21Cr in incremental annualised revenue. The pan-India Home Trials launch generated ₹17Cr in annualised incremental revenue, and a pan-India pilot drove 7 percent incremental home-trial bookings.'
+      answer: 'At Lenskart, Prerna’s initiatives contributed ₹21Cr+ in incremental annualised revenue, including ₹17Cr from the pan-India Home Trials launch; a three-week pilot in five cities drove 7% incremental home-trial bookings.',
+      facts: 'At Lenskart, Prerna owned growth initiatives across Lenskart@Home. Her initiatives contributed more than ₹21Cr in incremental annualised revenue. The pan-India Home Trials launch generated ₹17Cr in annualised incremental revenue, and a three-week pilot in five cities drove 7 percent incremental home-trial bookings. Weekly Home Trial bookings rose 25% after the pan-India launch.'
     },
     {
       id: 'bajaj-impact', source: 'Work · Bajaj Finserv Health impact', topics: ['bajaj', 'experience'],

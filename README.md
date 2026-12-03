@@ -12,7 +12,7 @@ Owned growth initiatives across Lenskart@Home, an O2O eyewear experience spannin
 Selected outcomes:
 - Initiatives contributed **₹21Cr+ in incremental annualised revenue**
 - A personalised home-trial experience, launched pan-India, generated **₹17Cr annualised incremental revenue**
-- A three-week, pan-India pilot drove **7%** incremental home-trial bookings versus the weekly baseline
+- A three-week pilot in five cities drove **7%** incremental home-trial bookings versus the weekly baseline
 - Territory ownership and 48-hour check-ins improved NPS for the called cohort from **41 to 60** in one month
 
 ### Bajaj Finserv Health

@@ -1524,5 +1524,3 @@ a.cc-cta{text-decoration:none}
 .cs-opt.yes .cs-opt-v{color:var(--s)}
 .cs-opt p{grid-column:1/-1;margin:0;font-size:.85rem;color:var(--t2);line-height:1.6}
 @media(max-width:640px){.cs-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.cs-facts>div:nth-child(2n){border-right:0}.cs-facts>div:nth-child(-n+2){border-bottom:1px solid var(--border)}}
-
-.rag-src{margin-top:.55rem;font-size:.66rem;color:var(--t3)}.rag-src summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:.3rem}.rag-src summary::-webkit-details-marker{display:none}.rag-src summary::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7}.rag-src summary:hover,.rag-src summary:focus-visible{color:var(--t2);outline:none}.rag-src ul{list-style:none;margin:.35rem 0 0;padding:0 0 0 .6rem;border-left:1px solid rgba(201,178,255,.18);display:grid;gap:.15rem}

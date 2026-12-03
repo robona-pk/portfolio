@@ -153,7 +153,7 @@ body.case-page-body{min-height:100vh;padding:clamp(1rem,4vw,3rem) clamp(.75rem,3
       </div>
   <dl class="cs-facts cs-new"><div><dt>Role</dt><dd>Product Manager</dd></div><div><dt>Company</dt><dd>Lenskart</dd></div><div><dt>Scope</dt><dd>Online orders + store network</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl>
   <div class="cs-sec cs-tldr cs-new"><span class="cs-lbl">TL;DR</span><ul class="cs-rl"><li>Online return rate was 18% vs 3–4% for in-store orders: online customers had no post-purchase touchpoint.</li><li>Compared four attribution approaches and chose drive-time polygons: one accountable store per address.</li><li>Stores got a territory view and 48-hour check-in calls: <strong>NPS 41 → 60</strong> for the called cohort.</li></ul></div>
-  <div class="case-toc" role="navigation" aria-label="On this page"><span>On this page</span><ol><li><a href="#the-problem">The Problem</a></li><li><a href="#which-store-gets-which-order">Which Store Gets Which Order?</a></li><li><a href="#the-solution-polygon-attribution">The Solution: Polygon Attribution</a></li><li><a href="#the-dashboard-one-book-of-business">The Dashboard: One Book of Business</a></li><li><a href="#what-i-did">What I Did</a></li><li><a href="#what-i-d-do-differently">What I&#39;d Do Differently</a></li></ol></div>
+  <div class="case-toc" role="navigation" aria-label="On this page"><span>On this page</span><ol><li><a href="#the-problem">The Problem</a></li><li><a href="#which-store-gets-which-order">Which Store Gets Which Order?</a></li><li><a href="#the-solution-polygon-attribution">The Solution: Polygon Attribution</a></li><li><a href="#the-dashboard-one-book-of-business">The Dashboard: One Book of Business</a></li><li><a href="#what-i-did">What I Did</a></li></ol></div>
 
 
       <div class="cs-sec">
@@ -217,7 +217,8 @@ body.case-page-body{min-height:100vh;padding:clamp(1rem,4vw,3rem) clamp(.75rem,3
         <p>The goal was never to find the store a customer <em>prefers</em>. It's to find the store best <em>positioned</em> to physically serve them.</p>
       </div>
 
-      <div class="cs-sec">
+      <aside class="case-mid-cta" aria-label="Get in touch"><span>Working on a similar problem?</span><a href="https://www.linkedin.com/in/kapoor-prerna/" target="_blank" rel="noopener" data-cta="case-mid-cta">Let&#8217;s talk &#8599;</a></aside>
+  <div class="cs-sec">
         <span class="cs-lbl" id="the-solution-polygon-attribution">The Solution: Polygon Attribution</span>
         <p class="cs-p">Polygon attribution swaps the radius rule for drive-time territories. From Walmart's hex-grid catchment model we took one idea: build territories from tiles. Instead of sizing by store capacity, tiles are sized to roughly a 20-minute drive time. Territories change only when the store network does, so ownership stays auditable and targets explainable.</p>
       </div>
@@ -227,8 +228,7 @@ body.case-page-body{min-height:100vh;padding:clamp(1rem,4vw,3rem) clamp(.75rem,3
         <div><div class="cs-callout-lbl">Decision</div><p><strong class="cs-callout-lead">Accountability over preference.</strong> 25% of customers bought from stores 5km+ away, so the assigned store won&#39;t always be the one they&#39;d pick (not yet measured). But without one owner per address, there are no fair targets and no one owns the 48-hour check-in.</p></div>
       </div>
 
-      <aside class="case-mid-cta" aria-label="Get in touch"><span>Working on a similar problem?</span><a href="https://www.linkedin.com/in/kapoor-prerna/" target="_blank" rel="noopener" data-cta="case-mid-cta">Let&#8217;s talk &#8599;</a></aside>
-  <div class="cs-sec">
+      <div class="cs-sec">
         <span class="cs-lbl" id="the-dashboard-one-book-of-business">The Dashboard: One Book of Business</span>
         <p class="cs-p">Every store got a &#8220;Your Territory&#8221; view in its POS: its polygon, online and walk-in orders together, one set of targets. Plus two tools to act on it:</p>
       </div>
@@ -252,7 +252,6 @@ body.case-page-body{min-height:100vh;padding:clamp(1rem,4vw,3rem) clamp(.75rem,3
         </div>
       </div>
   <div class="cs-sec cs-new"><span class="cs-lbl" id="what-i-did">What I Did</span><ul class="cs-rl"><li>Evaluated four store-attribution approaches and their failure modes</li><li>Built the drive-time polygon attribution engine</li><li>Shipped the &#8220;Your Territory&#8221; view in store POS</li><li>Launched 48-hour post-delivery check-in calls</li></ul></div>
-  <div class="cs-sec cs-new cs-retro" data-draft="true"><span class="cs-lbl" id="what-i-d-do-differently">What I&#39;d Do Differently</span><p class="cs-p">Measure the preference cost from day one. 25% of customers buy from stores 5km+ away, and we haven&#39;t yet measured how often the assigned store isn&#39;t the one they&#39;d choose.</p></div>
 </article>
   </div>
 </main>

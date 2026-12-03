@@ -81,6 +81,7 @@
 }
 </script>
 <link rel="preload" as="image" href="assets/growth-workbench-3d-960.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/prerna-portfolio-bot-256.webp" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -1438,7 +1439,7 @@ footer p{color:var(--t3)!important}
 .case-modal .cs-quote.cs-quote-sm p,.cs-quote.cs-quote-sm p{font-size:clamp(1.05rem,1.6vw,1.25rem)!important;line-height:1.5!important}
 
 /* ════════ SPACE ROCK ════════
-   Calm by default. "Friday Mode" plays Tame Impala (YouTube) and the page moves with it.
+   Calm by default. "Friday Mode" plays a song (YouTube) and the page moves with it.
    Performance: every animation here touches only transform or opacity (GPU-composited),
    nothing is re-blurred or re-painted per frame, and no JS runs per frame. */
 :root{--beat:.96s} /* a slow, soft breath; it never fights the song's own rhythm */
@@ -1590,6 +1591,7 @@ body.amped .np-eq i:nth-child(2){animation-duration:.5s}body.amped .np-eq i:nth-
 }
 
 .nav-logo{display:inline-flex!important;align-items:center;line-height:0}.nav-planet{width:32px;height:24px;overflow:visible;display:block}.nav-planet .np-body{fill:var(--s)}.nav-planet .np-ring{fill:none;stroke:var(--t1);stroke-width:1.5;stroke-linecap:round}.nav-planet g{transform-box:view-box;transform-origin:16px 12px;transform:rotate(-18deg);transition:transform .5s cubic-bezier(.22,.61,.36,1)}.nav-logo:hover .nav-planet g,.nav-logo:focus-visible .nav-planet g{transform:rotate(-34deg)}@media (prefers-reduced-motion:reduce){.nav-planet g{transition:none}}@media (min-width:641px){.nav-planet{width:38px;height:28.5px}}
+a.cc-cta{text-decoration:none}
 </style>
 <script src="assets/posthog-attribution.js"></script>
 <script>
@@ -1612,7 +1614,7 @@ body.amped .np-eq i:nth-child(2){animation-duration:.5s}body.amped .np-eq i:nth-
 
 <nav>
   <a href="#hero" class="nav-logo" aria-label="Prerna Kapoor, back to top"><svg class="nav-planet" viewBox="0 0 32 24" width="32" height="24" aria-hidden="true" focusable="false"><g><path class="np-ring" d="M2 12A14 4.2 0 0 1 30 12"/><circle class="np-body" cx="16" cy="12" r="6.5"/><path class="np-ring" d="M2 12A14 4.2 0 0 0 30 12"/></g></svg></a>
-  <button class="amp" id="ampKnob" type="button" aria-pressed="false" aria-label="Friday Mode: play Feels Like We Only Go Backwards by Tame Impala" title="Friday Mode. This one goes to 11.">
+  <button class="amp" id="ampKnob" type="button" aria-pressed="false" title="Friday Mode. This one goes to 11.">
     <span class="amp-dial" aria-hidden="true"><span class="amp-cap"></span></span>
     <span class="amp-label"><b>Friday Mode</b><small id="ampState">off</small></span>
   </button>
@@ -1720,7 +1722,7 @@ body.amped .np-eq i:nth-child(2){animation-duration:.5s}body.amped .np-eq i:nth-
         <div class="cc-metric">&#8377;1.8Cr</div>
         <div class="cc-title">Personalised Home Trials</div>
         <p class="cc-teaser">To understand why users were dropping off the Home Trial landing page, we conducted customer calls with people who had shown intent but hadn&#39;t completed a booking.</p>
-        <span class="cc-cta">Read full case study <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M6 1l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <a class="cc-cta" href="/case-studies/home-trials/" tabindex="-1" aria-hidden="true" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey){event.stopPropagation()}else{event.preventDefault()}">Read full case study <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M6 1l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
       <div class="case-card reveal" data-case="2" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Truly Omnichannel Experience for Customers" onclick="openCase(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCase(2);}">
         <div class="cc-top">
@@ -1732,7 +1734,7 @@ body.amped .np-eq i:nth-child(2){animation-duration:.5s}body.amped .np-eq i:nth-
         <div class="cc-metric">19-point NPS increase</div>
         <div class="cc-title">Online-to-Offline (O2O) Journey</div>
         <p class="cc-teaser">When a Lenskart customer buys in-store, they have a natural point of contact; they know exactly where to go for repairs, exchanges, or questions. Online customers have no such anchor.</p>
-        <span class="cc-cta">Read full case study <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M6 1l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <a class="cc-cta" href="/case-studies/lenskart-o2o/" tabindex="-1" aria-hidden="true" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey){event.stopPropagation()}else{event.preventDefault()}">Read full case study <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M6 1l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
       <div class="case-card reveal" data-case="3" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Smart Health Reports: Rebuilding a Dormant Feature" onclick="openCase(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCase(3);}">
         <div class="cc-top">
@@ -1744,7 +1746,7 @@ body.amped .np-eq i:nth-child(2){animation-duration:.5s}body.amped .np-eq i:nth-
         <div class="cc-metric">8&#215; Health Files Adoption</div>
         <div class="cc-title">Smart Health Reports: Rebuilding a Dormant Feature</div>
         <p class="cc-teaser">A dormant Health Files upload became a useful report experience that people returned to.</p>
-        <span class="cc-cta">Read full case study <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M6 1l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <a class="cc-cta" href="/case-studies/smart-health-reports/" tabindex="-1" aria-hidden="true" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey){event.stopPropagation()}else{event.preventDefault()}">Read full case study <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M6 1l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
       <div class="case-card reveal" data-case="4" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Doctor Quality Score &amp; Listing Reorder" onclick="openCase(4)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCase(4);}">
         <div class="cc-top">
@@ -1756,7 +1758,7 @@ body.amped .np-eq i:nth-child(2){animation-duration:.5s}body.amped .np-eq i:nth-
         <div class="cc-metric">+18% CTR</div>
         <div class="cc-title">Doctor Quality Score &amp; Listing Reorder</div>
         <p class="cc-teaser">Doctor search was effectively random. The best doctors were buried.</p>
-        <span class="cc-cta">Read full case study <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M6 1l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <a class="cc-cta" href="/case-studies/doctor-quality-score/" tabindex="-1" aria-hidden="true" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey){event.stopPropagation()}else{event.preventDefault()}">Read full case study <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M6 1l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
         </div>
 </div>
@@ -1785,7 +1787,7 @@ body.amped .np-eq i:nth-child(2){animation-duration:.5s}body.amped .np-eq i:nth-
       </header>
       <p class="aip-desc">A voice agent that books at-home eye tests for customers who would rather call than use an app.</p>
       <div class="aip-actions">
-        <a class="aip-btn" href="#case-5" onclick="openCase(5);return false;">Case study</a>
+        <a class="aip-btn" href="/case-studies/charlie-voice-booking-agent/" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey)return true;openCase(5);return false;">Case study</a>
         <a class="aip-link" href="https://docs.google.com/videos/d/1ODUBoZVEVvevSUnQqDwE0KWQi2xAfvQpcNDs6XvWNaM/edit?usp=sharing" target="_blank" rel="noopener">Watch demo ↗</a>
         <a class="aip-link" href="https://github.com/robona-pk/Voice-Booking-Agent---ClearView" target="_blank" rel="noopener">View source ↗</a>
       </div>
@@ -2349,7 +2351,7 @@ body.amped .np-eq i:nth-child(2){animation-duration:.5s}body.amped .np-eq i:nth-
 <div class="rag-launcher">
   <span class="rag-nudge">Ask me anything</span>
   <button class="rag-launch" id="ragLaunch" type="button" aria-label="Ask Mira about Prerna's work" aria-haspopup="dialog" aria-controls="ragModal">
-    <img src="assets/prerna-portfolio-bot-256.webp" alt="A small ivory and amber portfolio assistant robot" decoding="async">
+    <img src="assets/prerna-portfolio-bot-256.webp" alt="A small ivory and amber portfolio assistant robot" decoding="async" fetchpriority="high">
   </button>
 </div>
 <div class="rag-modal" id="ragModal" role="dialog" aria-modal="false" aria-labelledby="ragTitle" aria-hidden="true">
@@ -2403,9 +2405,9 @@ body.amped .np-eq i:nth-child(2){animation-duration:.5s}body.amped .np-eq i:nth-
   </div>
 </div>
 <div class="np" id="nowPlaying" hidden>
-  <div class="np-top"><span class="np-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="np-title" title="Tame Impala, Feels Like We Only Go Backwards">Tame Impala &#183; Feels Like We Only Go Backwards</span><button class="np-close" id="npClose" type="button" aria-label="Turn Friday Mode off">&#215;</button><button class="np-resize" id="npResize" type="button" aria-label="Resize player: drag, or use arrow keys" title="Drag to resize"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 1h7v7M11 1 6.5 5.5M1 4v7h7"/></svg></button></div>
+  <div class="np-top"><span class="np-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="np-title"></span><button class="np-close" id="npClose" type="button" aria-label="Turn Friday Mode off">&#215;</button><button class="np-resize" id="npResize" type="button" aria-label="Resize player: drag, or use arrow keys" title="Drag to resize"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 1h7v7M11 1 6.5 5.5M1 4v7h7"/></svg></button></div>
   <div class="np-slot"><div id="videoSlot"></div></div>
-  <p class="np-fail">Couldn&#39;t load the video. <a href="https://www.youtube.com/watch?v=wycjnCCgUes" target="_blank" rel="noopener">Watch Feels Like We Only Go Backwards on YouTube &#8599;</a></p>
+  <p class="np-fail">Couldn&#39;t load the video. <a href="https://www.youtube.com/watch?v=wycjnCCgUes" target="_blank" rel="noopener" class="np-fail-link">Watch on YouTube &#8599;</a></p>
 </div>
 <footer>
   <div class="foot-in"><p>&#169; 2026 PRERNA KAPOOR &#183; PRODUCT MANAGER &#183; BENGALURU</p></div>

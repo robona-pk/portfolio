@@ -1,4 +1,4 @@
-/* Space rock: the amp knob plays Tame Impala's "Feels Like We Only Go Backwards"
+/* Space rock: the amp knob plays the Friday Mode song
    (official video, YouTube privacy-enhanced player) and the page moves with it.
    Performance rules: nothing runs per frame in JS. All motion is CSS animation on
    transform/opacity only, so scrolling stays smooth. YouTube loads on first click only. */
@@ -11,7 +11,7 @@
   const closeBtn = document.getElementById('npClose');
   if (!knob || !player || !slot) return;
 
-  const VIDEO_ID = 'wycjnCCgUes'; // Tame Impala - Feels Like We Only Go Backwards (official video)
+  const VIDEO_ID = 'wycjnCCgUes'; // official video
   const SONG = 'Feels Like We Only Go Backwards';
   let yt = null, ready = false, loading = false, startedAt = 0, pending = false;
 
@@ -48,7 +48,15 @@
     });
   }
   addEventListener('scroll', () => { if (!depthTimer) depthTimer = setTimeout(checkDepth, 250); }, { passive: true });
-  function showPlayer(on) { player.hidden = !on; body.classList.toggle('np-open', on); if (on) checkWide(); }
+  // The song stays out of the page source (and out of search/AI indexes) so Friday Mode
+  // remains a surprise; its name is written in only when the player opens.
+  function revealSong() {
+    const title = player.querySelector('.np-title');
+    if (title && !title.textContent) { title.textContent = 'Tame Impala \u00b7 ' + SONG; title.title = 'Tame Impala, ' + SONG; }
+    const fail = player.querySelector('.np-fail-link');
+    if (fail && !fail.dataset.named) { fail.textContent = 'Watch ' + SONG + ' on YouTube \u2197'; fail.dataset.named = '1'; }
+  }
+  function showPlayer(on) { if (on) revealSong(); player.hidden = !on; body.classList.toggle('np-open', on); if (on) checkWide(); }
 
   /* Resizable player: drag the corner grip or use arrow keys. YouTube requires a
      player at least 200px tall, so height never drops below that (CSS handles it). */

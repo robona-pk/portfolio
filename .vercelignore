@@ -1,0 +1,7 @@
+# Internal notes stay in the repo but are not deployed to prernakapoor.site.
+README.md
+TELEMETRY.md
+evaluations/
+product-work/
+scripts/
+case-studies/*.md

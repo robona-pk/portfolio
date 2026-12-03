@@ -114,8 +114,8 @@ window.ASK_PRERNA_KNOWLEDGE = {
     },
     {
       id: 'lenskart-impact', source: 'Work · Lenskart impact', topics: ['lenskart', 'experience'],
-      answer: 'At Lenskart, Prerna’s initiatives contributed ₹21Cr+ in incremental annualised revenue, including ₹17Cr from the pan-India Home Trials launch; a pan-India pilot lifted completed home-trial bookings by 7%.',
-      facts: 'At Lenskart, Prerna owned growth initiatives across Lenskart@Home. Her initiatives contributed more than ₹21Cr in incremental annualised revenue. The pan-India Home Trials launch generated ₹17Cr in annualised incremental revenue, and a pan-India pilot improved completed home-trial bookings by 7 percent.'
+      answer: 'At Lenskart, Prerna’s initiatives contributed ₹21Cr+ in incremental annualised revenue, including ₹17Cr from the pan-India Home Trials launch; a pan-India pilot drove 7% incremental home-trial bookings.',
+      facts: 'At Lenskart, Prerna owned growth initiatives across Lenskart@Home. Her initiatives contributed more than ₹21Cr in incremental annualised revenue. The pan-India Home Trials launch generated ₹17Cr in annualised incremental revenue, and a pan-India pilot drove 7 percent incremental home-trial bookings.'
     },
     {
       id: 'bajaj-impact', source: 'Work · Bajaj Finserv Health impact', topics: ['bajaj', 'experience'],
@@ -143,7 +143,7 @@ window.ASK_PRERNA_KNOWLEDGE = {
         {
           id: 'resume-lenskart', source: 'Resume · Lenskart', topics: ['lenskart', 'experience', 'product_skills'],
           answer: 'At Lenskart, Prerna leads strategy for Lenskart@Home and has delivered growth work across conversion, customer journeys, pricing, retention, store attribution, and lead routing.',
-          text: 'At Lenskart, Prerna tripled booking funnel conversion from 1.1% to 3.5% through structured experimentation. She transformed an at-home eye-test journey into an eyewear home trial and launched it pan-India after a 3-week pilot lifted completed bookings 7%. She established channel-specific pricing, launched lens-only ordering, pioneered a deterministic store-attribution engine that recovered 3.7% of lost demand at zero CAC, lifted NPS from 41 to 60 with post-delivery calls, and built a customer-value lead-routing model that lifted average transaction value 10% and generated ₹50L in two months.'
+          text: 'At Lenskart, Prerna tripled booking funnel conversion from 1.1% to 3.5% through structured experimentation. She transformed an at-home eye-test journey into an eyewear home trial and launched it pan-India after a 3-week pilot drove 7% incremental bookings. She established channel-specific pricing, launched lens-only ordering, pioneered a deterministic store-attribution engine that recovered 3.7% of lost demand at zero CAC, lifted NPS from 41 to 60 with post-delivery calls, and built a customer-value lead-routing model that lifted average transaction value 10% and generated ₹50L in two months.'
         },
         // These chunks follow the original resume bullets. They are source
         // passages for semantic retrieval, not cards written for likely questions.

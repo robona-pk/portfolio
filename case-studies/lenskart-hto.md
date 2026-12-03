@@ -13,11 +13,11 @@ In a typical week, **80% of Home Trial landing-page visitors dropped off at step
 
 ## Hypothesis and experiment
 
-**Hypothesis:** Giving customers control over the frames in their trial would improve completed Home Trial bookings, even before adding inventory complexity.
+**Hypothesis:** Giving customers control over the frames in their trial would improve incremental Home Trial bookings, even before adding inventory complexity.
 
-**Pilot:** A **three-week, pan-India pilot** reused existing product-listing surfaces so customers could select frames from the agent’s existing kit. The primary metric was completed Home Trial booking conversion among landing-page visitors, compared with the weekly baseline.
+**Pilot:** A **three-week, pan-India pilot** reused existing product-listing surfaces so customers could select frames from the agent’s existing kit. The primary metric was incremental Home Trial bookings among landing-page visitors, compared with the weekly baseline.
 
-**Result:** Completed Home Trial bookings increased **7%** during the pilot. This validated that control—not simply more frame variety—was the lever worth scaling.
+**Result:** Incremental Home Trial bookings rose **7%** during the pilot. This validated that control—not simply more frame variety—was the lever worth scaling.
 
 ## Product approach
 

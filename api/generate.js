@@ -9,14 +9,14 @@ const FACT_LIBRARY = Object.freeze(Object.fromEntries(
 // Version the public cache key alongside the approved evidence contracts.
 // A deployment with changed evidence increments this value, so a response can
 // never outlive the knowledge and validation rules that produced it.
-const EVIDENCE_CACHE_VERSION = '2026-11-25.1'; // must equal RAG_CONFIG.rulesVersion in index.html
+const EVIDENCE_CACHE_VERSION = '2026-12-03.1'; // must equal RAG_CONFIG.rulesVersion in index.html
 const EVIDENCE_CACHE_TTL_SECONDS = 86400;
 const EVIDENCE_CACHE_STALE_SECONDS = 604800;
 
 const SOURCE_LIBRARY = Object.freeze({
   'Lenskart@Home case study': {
-    answer: 'At Lenskart, Prerna helped reposition home trials from an eye-test-led journey into a fashion-forward way to try frames at home. Her initiatives contributed ₹6Cr+ in annualised revenue, including ₹1.8Cr from personalisation; a pan-India pilot lifted bookings 7%.',
-    text: 'At Lenskart, Prerna helped reposition Lenskart@Home from an eye-test-led feature into a more fashion-forward way to try frames at home. She owned growth initiatives across this O2O experience, including home trials, store ownership, and post-purchase journeys. Her initiatives contributed more than ₹6Cr in incremental annualised revenue. A personalised home-trial experience generated ₹1.8Cr annualised incremental revenue across five cities. A three-week pan-India pilot improved completed home-trial bookings by 7 percent versus the weekly baseline. Territory ownership and 48-hour check-ins improved NPS for the called cohort from 41 to 60 in one month.'
+    answer: 'At Lenskart, Prerna helped reposition home trials from an eye-test-led journey into a fashion-forward way to try frames at home. Her initiatives contributed ₹21Cr+ in annualised revenue, including ₹17Cr from the pan-India Home Trials launch; a pan-India pilot lifted bookings 7%.',
+    text: 'At Lenskart, Prerna helped reposition Lenskart@Home from an eye-test-led feature into a more fashion-forward way to try frames at home. She owned growth initiatives across this O2O experience, including home trials, store ownership, and post-purchase journeys. Her initiatives contributed more than ₹21Cr in incremental annualised revenue. A personalised home-trial experience, launched pan-India, generated ₹17Cr annualised incremental revenue. A three-week pan-India pilot improved completed home-trial bookings by 7 percent versus the weekly baseline. Territory ownership and 48-hour check-ins improved NPS for the called cohort from 41 to 60 in one month.'
   },
   'Bajaj Finserv Health case study': {
     answer: 'At Bajaj Finserv Health, Prerna built a ₹28L diabetes wellness business, grew Health Files 8x, improved consultations by lifting doctor-search CTR 18%, and automated insurance pre-authorisation with OCR + NER—raising throughput 26% and saving ₹17L annually.',
@@ -39,8 +39,8 @@ const SOURCE_LIBRARY = Object.freeze({
     text: 'Prerna Kapoor is a Growth and Adoption Product Manager with 5+ years improving activation, conversion, retention, and revenue across e-commerce, health-tech, and insurance. She partners with design, engineering, operations, and commercial teams from discovery through iteration. Alongside her core roles, she builds AI-enabled product experiments.'
   },
   'Profile · Overview': {
-    answer: 'Prerna is a Growth and Adoption Product Manager with 5+ years across e-commerce, health-tech, and insurance. Her work includes ₹6Cr+ in annualised impact at Lenskart and a ₹28L 0→1 wellness business at Bajaj Finserv Health.',
-    text: 'Prerna Kapoor is a Growth and Adoption Product Manager with 5+ years of product experience across e-commerce, health-tech, and insurance. Her documented work includes ₹6Cr+ incremental annualised impact at Lenskart and a ₹28L zero-to-one wellness business at Bajaj Finserv Health.'
+    answer: 'Prerna is a Growth and Adoption Product Manager with 5+ years across e-commerce, health-tech, and insurance. Her work includes ₹21Cr+ in annualised impact at Lenskart and a ₹28L 0→1 wellness business at Bajaj Finserv Health.',
+    text: 'Prerna Kapoor is a Growth and Adoption Product Manager with 5+ years of product experience across e-commerce, health-tech, and insurance. Her documented work includes ₹21Cr+ incremental annualised impact at Lenskart and a ₹28L zero-to-one wellness business at Bajaj Finserv Health.'
   },
   'Profile · Work style': {
     answer: 'Prerna starts with data and customer conversations to understand where a journey is breaking. She turns the insight into a hypothesis, validates it through the smallest useful experiment, and iterates using customer and business outcomes.',
@@ -48,11 +48,11 @@ const SOURCE_LIBRARY = Object.freeze({
   },
   'Resume · Professional summary': {
     answer: 'Prerna is a Product Manager with 5+ years scaling consumer products across e-commerce and health-tech, with documented commercial impact at Lenskart and Bajaj Finserv Health.',
-    text: 'Product Manager with 5+ years’ experience scaling consumer products across e-commerce and health-tech. At Lenskart, Prerna leads strategy for Lenskart@Home, an ₹84Cr+ ARR omnichannel business, driving ₹6Cr+ in annualised revenue via growth and conversion initiatives. Previously she owned a ₹13Cr ARR doctor-consultation vertical at Bajaj Finserv Health, delivering ₹1.5Cr+ in annualised revenue impact. She also built AI/ML-powered insurance pre-authorisation automation, saving ₹17L annually.'
+    text: 'Product Manager with 5+ years’ experience scaling consumer products across e-commerce and health-tech. At Lenskart, Prerna leads strategy for Lenskart@Home, an ₹84Cr+ ARR omnichannel business, driving ₹21Cr+ in annualised revenue via growth and conversion initiatives. Previously she owned a ₹13Cr ARR doctor-consultation vertical at Bajaj Finserv Health, delivering ₹1.5Cr+ in annualised revenue impact. She also built AI/ML-powered insurance pre-authorisation automation, saving ₹17L annually.'
   },
   'Resume · Lenskart': {
     answer: 'At Lenskart, Prerna leads strategy for Lenskart@Home and has delivered growth work across conversion, customer journeys, pricing, retention, store attribution, and lead routing.',
-    text: 'At Lenskart, Prerna tripled booking funnel conversion from 1.1% to 3.5% through structured experimentation. She transformed an at-home eye-test journey into an eyewear home trial and scaled it across five cities, increasing bookings 7%. She established channel-specific pricing, launched lens-only ordering, pioneered a deterministic store-attribution engine that recovered 3.7% of lost demand at zero CAC, lifted NPS from 41 to 60 with post-delivery calls, and built a customer-value lead-routing model that lifted average transaction value 10% and generated ₹50L in two months.'
+    text: 'At Lenskart, Prerna tripled booking funnel conversion from 1.1% to 3.5% through structured experimentation. She transformed an at-home eye-test journey into an eyewear home trial and launched it pan-India after a 3-week pilot lifted completed bookings 7%. She established channel-specific pricing, launched lens-only ordering, pioneered a deterministic store-attribution engine that recovered 3.7% of lost demand at zero CAC, lifted NPS from 41 to 60 with post-delivery calls, and built a customer-value lead-routing model that lifted average transaction value 10% and generated ₹50L in two months.'
   },
   'Resume · Bajaj — Product outcomes': {
     answer: 'At Bajaj Finserv Health, Prerna improved doctor-search CTR 18%, generated ₹7L+ incremental MRR from personalised health insights, and grew Health ID and partner-led journeys.',
@@ -91,8 +91,8 @@ const SOURCE_LIBRARY = Object.freeze({
     text: 'Prerna works across design, engineering, operations, and commercial teams. Her documented examples include resolving a product-design disagreement through a less disruptive experiment and securing operations leadership support by addressing inventory-accountability constraints.'
   },
   'Profile · Commercial impact': {
-    answer: 'Prerna’s documented impact includes ₹6Cr+ in annualised impact at Lenskart, a ₹28L 0→1 wellness business, 8x Health Files adoption, and measurable conversion, customer-experience, and operational improvements.',
-    text: 'Prerna’s documented product work includes measurable revenue, adoption, conversion, customer-experience, and operational outcomes at Lenskart and Bajaj Finserv Health. Published outcomes include ₹6Cr+ in annualised impact at Lenskart and a ₹28L zero-to-one wellness business at Bajaj Finserv Health.'
+    answer: 'Prerna’s documented impact includes ₹21Cr+ in annualised impact at Lenskart, a ₹28L 0→1 wellness business, 8x Health Files adoption, and measurable conversion, customer-experience, and operational improvements.',
+    text: 'Prerna’s documented product work includes measurable revenue, adoption, conversion, customer-experience, and operational outcomes at Lenskart and Bajaj Finserv Health. Published outcomes include ₹21Cr+ in annualised impact at Lenskart and a ₹28L zero-to-one wellness business at Bajaj Finserv Health.'
   },
   'Profile · Tools': {
     answer: 'Prerna uses SQL, BigQuery, GA4, Firebase, CleverTap, Tableau, Power BI, PostHog, and Python. Her builder toolkit includes Figma, Codex, Claude Code, GitHub, Vercel, and Gemini.',
@@ -131,8 +131,8 @@ const SOURCE_LIBRARY = Object.freeze({
     text: 'Prerna is interested in Product Manager and Senior Product Manager roles. She values end-to-end ownership and work that turns adoption problems into measurable customer and business outcomes, especially in B2C and AI-enabled products.'
   },
   'Work · Lenskart impact': {
-    answer: 'At Lenskart, Prerna’s initiatives contributed ₹6Cr+ in incremental annualised revenue, including ₹1.8Cr from personalisation; a pan-India pilot lifted completed home-trial bookings by 7%.',
-    text: 'At Lenskart, Prerna owned growth initiatives across Lenskart@Home. Her initiatives contributed more than ₹6Cr in incremental annualised revenue. Personalisation generated ₹1.8Cr annualised incremental revenue, and a pan-India pilot improved completed home-trial bookings by 7 percent.'
+    answer: 'At Lenskart, Prerna’s initiatives contributed ₹21Cr+ in incremental annualised revenue, including ₹17Cr from the pan-India Home Trials launch; a pan-India pilot lifted completed home-trial bookings by 7%.',
+    text: 'At Lenskart, Prerna owned growth initiatives across Lenskart@Home. Her initiatives contributed more than ₹21Cr in incremental annualised revenue. The pan-India Home Trials launch generated ₹17Cr in annualised incremental revenue, and a pan-India pilot improved completed home-trial bookings by 7 percent.'
   },
   'Work · Bajaj Finserv Health impact': {
     answer: 'At Bajaj Finserv Health, outcomes from Prerna’s work included ₹28L from a new wellness business, 8x Health Files adoption, an 18% doctor-listing CTR lift, and 26% higher pre-authorisation throughput.',

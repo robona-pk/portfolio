@@ -31,9 +31,9 @@ I worked across:
 
 ## Scale and outcomes
 
-The production experience enabled customers to browse inventory from their nearby Lenskart store and select frames for their home trial. It is now live **pan-India** and has contributed **₹1.8Cr in incremental annualised revenue** through higher Home Trial bookings.
+The production experience enabled customers to browse inventory from their nearby Lenskart store and select frames for their home trial. It is now live **pan-India** and has contributed **₹17Cr in incremental annualised revenue**, from about 1,500 extra Home Trial appointments a week.
 
-This work is one component of **₹6Cr+ in incremental annualised revenue** from multiple Lenskart@Home initiatives.
+This work is one component of **₹21Cr+ in incremental annualised revenue** from multiple Lenskart@Home initiatives.
 
 ## O2O ownership and retention
 

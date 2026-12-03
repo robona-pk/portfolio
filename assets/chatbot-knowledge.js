@@ -18,7 +18,7 @@ window.ASK_PRERNA_KNOWLEDGE = {
     lifePhilosophy: 'Prerna’s life philosophy is simple: devotion to her future self must exceed attachment to her past. For her, that means choosing discipline, growth, and new perspectives over staying comfortable.',
     personalProfile: 'People may experience Prerna as energetic and persistent. She cares about meaningful problems, learns from people and new perspectives, and prefers steady progress to quick wins. Those are the values she tries to bring to work and life.',
     answerScope: 'I can help you explore Prerna’s experience, PM approach, skills, strengths, education, career interests, location, hobbies, life philosophy, and documented work at Lenskart or Bajaj Finserv Health. Try asking about her product style, measurable impact, or interests outside work. And if you’re curious, flip on Friday Mode at the top of the page.',
-    workOverview: 'Prerna has 5+ years in product across e-commerce, health-tech, and insurance. Her work includes ₹6Cr+ in annualised impact at Lenskart and a ₹28L 0→1 wellness business at Bajaj Finserv Health. Ask about either company or how she approaches product problems.',
+    workOverview: 'Prerna has 5+ years in product across e-commerce, health-tech, and insurance. Her work includes ₹21Cr+ in annualised impact at Lenskart and a ₹28L 0→1 wellness business at Bajaj Finserv Health. Ask about either company or how she approaches product problems.',
     productManagerStyle: 'Prerna starts with data and customer conversations to understand where a journey is breaking. She turns the insight into a hypothesis, validates it through the smallest useful experiment, and then iterates using customer and business outcomes.',
     skillset: 'Prerna’s toolkit spans discovery, research, roadmaps, GTM, funnels, A/B testing, lifecycle and retention. She analyses with SQL, BigQuery, GA4, Firebase, PostHog and cohorts, and prototypes with Python, Gemini, Codex, GitHub and Vercel.',
     tools: 'Prerna uses SQL, BigQuery, GA4, Firebase, CleverTap, Tableau, Power BI, PostHog, and Python. For design and building, she works with Figma, Notion, Jira, Codex, Claude Code, GitHub, Vercel, Google Apps Script, and Gemini.',
@@ -44,8 +44,8 @@ window.ASK_PRERNA_KNOWLEDGE = {
   factCards: [
     {
       id: 'profile-overview', source: 'Profile · Overview', topics: ['profile', 'experience', 'career'], retrievalHints: ['who is prerna', 'what does she do', 'bring to the table', 'value', 'candidate', 'hire', 'companies'],
-      answer: 'Prerna is a Growth and Adoption Product Manager with 5+ years across e-commerce, health-tech, and insurance. Her work includes ₹6Cr+ in annualised impact at Lenskart and a ₹28L 0→1 wellness business at Bajaj Finserv Health.',
-      facts: 'Prerna Kapoor is a Growth and Adoption Product Manager with 5+ years of product experience across e-commerce, health-tech, and insurance. Her documented work includes ₹6Cr+ incremental annualised impact at Lenskart and a ₹28L zero-to-one wellness business at Bajaj Finserv Health.'
+      answer: 'Prerna is a Growth and Adoption Product Manager with 5+ years across e-commerce, health-tech, and insurance. Her work includes ₹21Cr+ in annualised impact at Lenskart and a ₹28L 0→1 wellness business at Bajaj Finserv Health.',
+      facts: 'Prerna Kapoor is a Growth and Adoption Product Manager with 5+ years of product experience across e-commerce, health-tech, and insurance. Her documented work includes ₹21Cr+ incremental annualised impact at Lenskart and a ₹28L zero-to-one wellness business at Bajaj Finserv Health.'
     },
     {
       id: 'work-style', source: 'Profile · Work style', topics: ['work_style', 'product_skills'], retrievalHints: ['job', 'at work', 'performance', 'operator', 'pm', 'product manager', 'works'],
@@ -114,8 +114,8 @@ window.ASK_PRERNA_KNOWLEDGE = {
     },
     {
       id: 'lenskart-impact', source: 'Work · Lenskart impact', topics: ['lenskart', 'experience'],
-      answer: 'At Lenskart, Prerna’s initiatives contributed ₹6Cr+ in incremental annualised revenue, including ₹1.8Cr from personalisation; a pan-India pilot lifted completed home-trial bookings by 7%.',
-      facts: 'At Lenskart, Prerna owned growth initiatives across Lenskart@Home. Her initiatives contributed more than ₹6Cr in incremental annualised revenue. Personalisation generated ₹1.8Cr annualised incremental revenue, and a pan-India pilot improved completed home-trial bookings by 7 percent.'
+      answer: 'At Lenskart, Prerna’s initiatives contributed ₹21Cr+ in incremental annualised revenue, including ₹17Cr from the pan-India Home Trials launch; a pan-India pilot lifted completed home-trial bookings by 7%.',
+      facts: 'At Lenskart, Prerna owned growth initiatives across Lenskart@Home. Her initiatives contributed more than ₹21Cr in incremental annualised revenue. The pan-India Home Trials launch generated ₹17Cr in annualised incremental revenue, and a pan-India pilot improved completed home-trial bookings by 7 percent.'
     },
     {
       id: 'bajaj-impact', source: 'Work · Bajaj Finserv Health impact', topics: ['bajaj', 'experience'],
@@ -138,12 +138,12 @@ window.ASK_PRERNA_KNOWLEDGE = {
         {
           id: 'resume-summary', source: 'Resume · Professional summary', topics: ['profile', 'experience', 'ai'],
           answer: 'Prerna is a Product Manager with 5+ years scaling consumer products across e-commerce and health-tech, with documented commercial impact at Lenskart and Bajaj Finserv Health.',
-          text: 'Product Manager with 5+ years’ experience scaling consumer products across e-commerce and health-tech. At Lenskart, Prerna leads strategy for Lenskart@Home, an ₹84Cr+ ARR omnichannel business, driving ₹6Cr+ in annualised revenue via growth and conversion initiatives. Previously she owned a ₹13Cr ARR doctor-consultation vertical at Bajaj Finserv Health, delivering ₹1.5Cr+ in annualised revenue impact. She also built AI/ML-powered insurance pre-authorisation automation, saving ₹17L annually.'
+          text: 'Product Manager with 5+ years’ experience scaling consumer products across e-commerce and health-tech. At Lenskart, Prerna leads strategy for Lenskart@Home, an ₹84Cr+ ARR omnichannel business, driving ₹21Cr+ in annualised revenue via growth and conversion initiatives. Previously she owned a ₹13Cr ARR doctor-consultation vertical at Bajaj Finserv Health, delivering ₹1.5Cr+ in annualised revenue impact. She also built AI/ML-powered insurance pre-authorisation automation, saving ₹17L annually.'
         },
         {
           id: 'resume-lenskart', source: 'Resume · Lenskart', topics: ['lenskart', 'experience', 'product_skills'],
           answer: 'At Lenskart, Prerna leads strategy for Lenskart@Home and has delivered growth work across conversion, customer journeys, pricing, retention, store attribution, and lead routing.',
-          text: 'At Lenskart, Prerna tripled booking funnel conversion from 1.1% to 3.5% through structured experimentation. She transformed an at-home eye-test journey into an eyewear home trial and scaled it across five cities, increasing bookings 7%. She established channel-specific pricing, launched lens-only ordering, pioneered a deterministic store-attribution engine that recovered 3.7% of lost demand at zero CAC, lifted NPS from 41 to 60 with post-delivery calls, and built a customer-value lead-routing model that lifted average transaction value 10% and generated ₹50L in two months.'
+          text: 'At Lenskart, Prerna tripled booking funnel conversion from 1.1% to 3.5% through structured experimentation. She transformed an at-home eye-test journey into an eyewear home trial and launched it pan-India after a 3-week pilot lifted completed bookings 7%. She established channel-specific pricing, launched lens-only ordering, pioneered a deterministic store-attribution engine that recovered 3.7% of lost demand at zero CAC, lifted NPS from 41 to 60 with post-delivery calls, and built a customer-value lead-routing model that lifted average transaction value 10% and generated ₹50L in two months.'
         },
         // These chunks follow the original resume bullets. They are source
         // passages for semantic retrieval, not cards written for likely questions.

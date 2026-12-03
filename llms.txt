@@ -6,13 +6,13 @@ All facts below come from her portfolio site, https://www.prernakapoor.site/.
 
 ## Experience
 
-- Lenskart (2025): Product Manager, Lenskart@Home. Funnel, online-to-offline (O2O) and AI-led growth for an at-home eyewear business with ₹84Cr+ ARR; ₹6Cr+ annualised revenue added.
+- Lenskart (2025): Product Manager, Lenskart@Home. Funnel, online-to-offline (O2O) and AI-led growth for an at-home eyewear business with ₹84Cr+ ARR; ₹21Cr+ annualised revenue added.
 - Bajaj Finserv Health (2021–2024): Product Manager. Grew the ₹14Cr ARR doctor-consultation vertical by 11.6%, launched the wellness vertical 0→1 with BALIC, and brought AI into pre-authorisation at Vidal; ₹1.5Cr+ annualised revenue added.
 - Education: Biotechnology Engineering, SRM Institute of Science and Technology, Kattankulathur.
 
 ## Case studies
 
-- [Personalised Home Trials (Lenskart@Home)](https://www.prernakapoor.site/case-studies/home-trials/): ₹1.8Cr impact.
+- [Personalised Home Trials (Lenskart@Home)](https://www.prernakapoor.site/case-studies/home-trials/): ₹17Cr impact.
 - [Online-to-Offline (O2O) Journey (Lenskart)](https://www.prernakapoor.site/case-studies/lenskart-o2o/): 19-point NPS increase.
 - [Smart Health Reports: Rebuilding a Dormant Feature (Bajaj Finserv Health)](https://www.prernakapoor.site/case-studies/smart-health-reports/): 8× Health Files adoption.
 - [Doctor Quality Score & Listing Reorder (Bajaj Finserv Health)](https://www.prernakapoor.site/case-studies/doctor-quality-score/): +18% CTR.

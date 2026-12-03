@@ -9,9 +9,9 @@ This section documents selected product work from my PM experience and independe
 ### Lenskart — Lenskart@Home
 **Focus:** Growth · Conversion · Customer Experience · Retention
 
-How funnel and customer-experience problems in an O2O eyewear journey became product solutions that contributed to ₹6Cr+ in incremental annualised revenue.
+How funnel and customer-experience problems in an O2O eyewear journey became product solutions that contributed to ₹21Cr+ in incremental annualised revenue.
 
-Covers the site's case studies **01 Personalised Home Trials** (₹1.8Cr) and **02 Online-to-Offline (O2O) Journey** (NPS 41 → 60).
+Covers the site's case studies **01 Personalised Home Trials** (₹17Cr) and **02 Online-to-Offline (O2O) Journey** (NPS 41 → 60).
 
 [Read the case study →](./lenskart-hto.md)
 

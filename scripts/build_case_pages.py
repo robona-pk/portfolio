@@ -33,7 +33,7 @@ CASES = [
         "description": "Online orders were returned at 18% against 3–4% in store. Prerna Kapoor made every Lenskart store accountable for a territory and attributed each online order to one store: a 19-point NPS increase.",
     },
     {
-        "n": 3, "slug": "smart-health-reports", "metric": "8× Health Files adoption", "org": "Bajaj Finserv Health",
+        "n": 3, "slug": "smart-health-reports", "metric": "8× active users", "org": "Bajaj Finserv Health",
         "title": "Smart Health Reports at Bajaj Finserv Health",
         "description": "Health Files had become a document locker nobody asked for. Prerna Kapoor rebuilt it around lab reports customers could actually understand: 8× Health Files adoption.",
     },

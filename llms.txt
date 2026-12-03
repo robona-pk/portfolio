@@ -14,7 +14,7 @@ All facts below come from her portfolio site, https://www.prernakapoor.site/.
 
 - [Personalised Home Trials (Lenskart@Home)](https://www.prernakapoor.site/case-studies/home-trials/): ₹17Cr impact.
 - [Online-to-Offline (O2O) Journey (Lenskart)](https://www.prernakapoor.site/case-studies/lenskart-o2o/): 19-point NPS increase.
-- [Smart Health Reports: Rebuilding a Dormant Feature (Bajaj Finserv Health)](https://www.prernakapoor.site/case-studies/smart-health-reports/): 8× Health Files adoption.
+- [Smart Health Reports (Bajaj Finserv Health)](https://www.prernakapoor.site/case-studies/smart-health-reports/): 8× active Health Files users.
 - [Doctor Quality Score & Listing Reorder (Bajaj Finserv Health)](https://www.prernakapoor.site/case-studies/doctor-quality-score/): +18% CTR.
 
 ## Independent AI products

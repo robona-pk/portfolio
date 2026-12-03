@@ -2200,12 +2200,12 @@ a.cc-cta{text-decoration:none}
         <div class="cs-title">Doctor Quality Score &amp; Listing Reorder</div>
       </div>
   <dl class="cs-facts cs-new"><div><dt>Role</dt><dd>Product Manager</dd></div><div><dt>Company</dt><dd>Bajaj Finserv Health</dd></div><div><dt>Scope</dt><dd>Doctor search &amp; listings</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl>
-  <div class="cs-sec cs-tldr cs-new"><span class="cs-lbl">TL;DR</span><ul class="cs-rl"><li>Doctor listings had no real ranking; unreliable doctors ranked level with reliable ones.</li><li>Two-layer model: experience, ratings and fair fees, multiplied by a trust gate for attendance and profile quality.</li><li><strong>+18% CTR</strong> on listings and <strong>11.6% annual revenue lift</strong>.</li></ul></div>
+  <div class="cs-sec cs-tldr cs-new"><span class="cs-lbl">TL;DR</span><ul class="cs-rl"><li>Doctor listings had no quality ranking: doctors with high no-show rates ranked as high as reliable ones.</li><li>Two-layer model: experience, ratings and fair fees, multiplied by a trust gate for attendance and profile quality.</li><li><strong>+18% CTR</strong> on listings and <strong>11.6% annual revenue lift</strong>.</li></ul></div>
 
 
       <div class="cs-sec">
         <span class="cs-lbl">The Problem</span>
-        <p class="cs-p">Doctor listings had no real ranking. Doctors who missed appointments ranked level with reliable ones, and profiles missing a degree, experience or even a photo could show up in the first few scrolls.</p>
+        <p class="cs-p">Doctor listings had no real ranking. Doctors with high no-show rates ranked as high as reliable ones, and profiles missing a degree, experience or even a photo could show up in the first few scrolls.</p>
       </div>
 
       <div class="cs-sec">
@@ -2303,7 +2303,7 @@ a.cc-cta{text-decoration:none}
       <div class="cs-sec">
         <p class="cs-p">More clicks on the reordered listings lifted overall conversion, which drove the revenue gain.</p>
       </div>
-  <div class="cs-sec cs-new"><span class="cs-lbl">What We Considered</span><div class="cs-opts"><div class="cs-opt no"><div class="cs-opt-name">Rank by experience and ratings alone</div><span class="cs-opt-v">Not chosen</span><p>Doctors who missed appointments would still rank level with reliable ones.</p></div><div class="cs-opt no"><div class="cs-opt-name">Add attendance as one more weighted signal</div><span class="cs-opt-v">Not chosen</span><p>Reliability has to gate visibility, not just nudge it. Good reviews can&#39;t make up for no-shows.</p></div><div class="cs-opt yes"><div class="cs-opt-name">Trust gate (0.6–1.0) over a core preference score</div><span class="cs-opt-v">Chosen</span><p>Poor attendance or a weak profile pulls the whole score down.</p></div><div class="cs-opt no"><div class="cs-opt-name">Gender as a ranking signal</div><span class="cs-opt-v">Not chosen</span><p>Measurable in some specialties, but unfair to doctors. It became a patient-controlled filter instead.</p></div></div></div>
+  <div class="cs-sec cs-new"><span class="cs-lbl">What We Considered</span><div class="cs-opts"><div class="cs-opt no"><div class="cs-opt-name">Rank by experience and ratings alone</div><span class="cs-opt-v">Not chosen</span><p>Doctors with high no-show rates would still rank as high as reliable ones.</p></div><div class="cs-opt no"><div class="cs-opt-name">Add attendance as one more weighted signal</div><span class="cs-opt-v">Not chosen</span><p>Reliability has to gate visibility, not just nudge it. Good reviews can&#39;t make up for no-shows.</p></div><div class="cs-opt yes"><div class="cs-opt-name">Trust gate (0.6–1.0) over a core preference score</div><span class="cs-opt-v">Chosen</span><p>Poor attendance or a weak profile pulls the whole score down.</p></div><div class="cs-opt no"><div class="cs-opt-name">Gender as a ranking signal</div><span class="cs-opt-v">Not chosen</span><p>Measurable in some specialties, but unfair to doctors. It became a patient-controlled filter instead.</p></div></div></div>
   <div class="cs-sec cs-new"><span class="cs-lbl">What I Did</span><ul class="cs-rl"><li>Identified the signals patients weigh, from behavioural data and interviews</li><li>Designed the two-layer scoring model and the Fair Fees Index</li><li>Led the profile-quality clean-up across the directory</li><li>Made the call to keep gender out of the score</li></ul></div>
   <div class="cs-sec cs-new cs-retro" data-draft="true"><span class="cs-lbl">What I&#39;d Do Differently</span><p class="cs-p">Treat the 45/35/20 weights as an experiment from launch: A/B them against alternatives instead of shipping one hypothesis.</p></div>
 </article>

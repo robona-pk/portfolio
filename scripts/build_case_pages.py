@@ -25,12 +25,12 @@ CASES = [
     {
         "n": 1, "slug": "home-trials", "metric": "₹17Cr annualised revenue", "org": "Lenskart",
         "title": "Personalised Home Trials at Lenskart@Home",
-        "description": "Four in five Lenskart Home Trial visitors left at step one. Discovery calls showed they were rejecting a kit they had no say over. How Prerna Kapoor redesigned it: ₹17Cr impact.",
+        "description": "80% of Lenskart Home Trial visitors dropped at step one. Discovery calls showed users were rejecting a fixed, non-personalised kit. How Prerna Kapoor personalised it: ₹17Cr annualised revenue.",
     },
     {
         "n": 2, "slug": "lenskart-o2o", "metric": "19-point NPS increase", "org": "Lenskart",
         "title": "Online-to-Offline (O2O) Journey at Lenskart",
-        "description": "Online orders were returned at 18% against 3–4% in store. Prerna Kapoor made every Lenskart store accountable for a territory and attributed each online order to one store: a 19-point NPS increase.",
+        "description": "Online return rate was 18% vs 3–4% for in-store orders. Prerna Kapoor made every Lenskart store accountable for a territory and attributed each online order to one store: a 19-point NPS increase.",
     },
     {
         "n": 3, "slug": "smart-health-reports", "metric": "8× active users", "org": "Bajaj Finserv Health",
@@ -40,7 +40,7 @@ CASES = [
     {
         "n": 4, "slug": "doctor-quality-score", "metric": "+18% CTR", "org": "Bajaj Finserv Health",
         "title": "Doctor Quality Score & Listing Reorder at Bajaj Finserv Health",
-        "description": "Doctor listings had no real ranking. Prerna Kapoor built a quality score from the signals patients actually weigh and reordered the listings: +18% CTR.",
+        "description": "Doctor search had no ranking logic. Prerna Kapoor built a quality score from the signals patients actually weigh and reordered the listings: +18% CTR.",
     },
     {
         "n": 5, "slug": "charlie-voice-booking-agent", "metric": "Voice booking prototype", "org": None,

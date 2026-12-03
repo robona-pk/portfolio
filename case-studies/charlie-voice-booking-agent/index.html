@@ -92,6 +92,26 @@ body.case-page-body{min-height:100vh;padding:clamp(1rem,4vw,3rem) clamp(.75rem,3
 .case-page-more a{color:var(--t1);text-decoration:none;border-bottom:1px solid rgba(201,178,255,.35)}
 .case-page-more a:hover,.case-page-more a:focus-visible{border-bottom-color:currentColor}
 .case-page-cta{display:flex;flex-wrap:wrap;gap:1.25rem}
+.case-toc{padding:1rem 2.5rem 1.25rem;border-bottom:1px solid var(--border);font-size:.82rem}
+.case-toc>span{display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin-bottom:.5rem}
+.case-toc ol{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem .5rem;margin:0;padding:0}
+.case-toc a{display:inline-block;color:var(--t2);text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:.25rem .7rem}
+.case-toc a:hover,.case-toc a:focus-visible{color:var(--t1);border-color:rgba(201,178,255,.5)}
+.case-page .cs-lbl[id]{scroll-margin-top:1.5rem}
+.case-mid-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;margin:0;padding:1rem 2.5rem;border-bottom:1px solid var(--border);background:rgba(201,178,255,.05);font-size:.88rem;color:var(--t2)}
+.case-mid-cta a{color:var(--t1);text-decoration:none;border-bottom:1px solid rgba(201,178,255,.45)}
+.case-pn{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:2rem}
+.case-pn a{display:block;padding:1rem 1.1rem;border:1px solid var(--border);border-radius:8px;text-decoration:none;border-bottom:1px solid var(--border)}
+.case-pn a:hover,.case-pn a:focus-visible{border-color:rgba(201,178,255,.5)}
+.case-pn small{display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin-bottom:.3rem}
+.case-pn strong{display:block;color:var(--t1);font-weight:500;font-size:.92rem;line-height:1.4}
+.case-pn .next{text-align:right;grid-column:2}
+.case-rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.75rem;list-style:none;margin-bottom:1.8rem}
+.case-rel a{display:block;height:100%;padding:1rem 1.1rem;border:1px solid var(--border);border-radius:8px;border-bottom:1px solid var(--border)}
+.case-rel a:hover,.case-rel a:focus-visible{border-color:rgba(201,178,255,.5)}
+.case-rel small{display:block;color:var(--impact,#F3C77A);font-size:.8rem;margin-bottom:.3rem}
+.case-rel span{color:var(--t1);font-size:.88rem;line-height:1.45}
+@media(max-width:640px){.case-toc,.case-mid-cta{padding-left:1.25rem;padding-right:1.25rem}.case-pn{grid-template-columns:1fr}.case-pn .next{grid-column:1;text-align:left}}
 </style>
 <script src="/assets/posthog-attribution.js"></script>
 <script>
@@ -129,14 +149,18 @@ body.case-page-body{min-height:100vh;padding:clamp(1rem,4vw,3rem) clamp(.75rem,3
     <div class="cs-metric cs-metric-text cs-metric-long">Charlie</div>
     <h1 class="cs-title">A voice agent that turns intent into a confirmed home appointment</h1>
   </div>
+  <dl class="cs-facts cs-new"><div><dt>Role</dt><dd>Product + build</dd></div><div><dt>Type</dt><dd>Independent project</dd></div><div><dt>Stack</dt><dd>FastAPI · SQLite · Voice APIs</dd></div><div><dt>Status</dt><dd>Prototype</dd></div></dl>
+  <div class="cs-sec cs-tldr cs-new"><span class="cs-lbl">TL;DR</span><ul class="cs-rl"><li>Some customers would rather call than use an app to book a home eye test or frame trial.</li><li>Charlie is a voice agent; a deterministic state machine owns every booking decision.</li><li>Working prototype with a recorded end-to-end booking demo.</li></ul></div>
+  <div class="case-toc" role="navigation" aria-label="On this page"><span>On this page</span><ol><li><a href="#problem-statement">Problem statement</a></li><li><a href="#the-booking-flow">The booking flow</a></li><li><a href="#how-charlie-works">How Charlie works</a></li><li><a href="#where-charlie-fits-next">Where Charlie fits next</a></li><li><a href="#what-we-considered">What We Considered</a></li><li><a href="#what-i-did">What I Did</a></li><li><a href="#what-i-d-do-differently">What I&#39;d Do Differently</a></li></ol></div>
+
 
   <div class="cs-sec">
-    <span class="cs-lbl">Problem statement</span>
+    <span class="cs-lbl" id="problem-statement">Problem statement</span>
     <p class="cs-p">Senior citizens and other less tech-confident customers may want a home eye test or frame trial, but would rather call than use an app. Charlie lets them speak naturally and books the visit for them. The challenge: feel reassuringly simple while keeping every booking precise.</p>
   </div>
 
   <div class="cs-sec">
-    <span class="cs-lbl">The booking flow</span>
+    <span class="cs-lbl" id="the-booking-flow">The booking flow</span>
     <p class="cs-p">Voice is only the interface. Every step is explicit, validated and traceable.</p>
   </div>
   <div class="cv-flow" aria-label="ClearView booking flowchart">
@@ -148,7 +172,7 @@ body.case-page-body{min-height:100vh;padding:clamp(1rem,4vw,3rem) clamp(.75rem,3
   </div>
 
   <div class="cs-sec">
-    <span class="cs-lbl">How Charlie works</span>
+    <span class="cs-lbl" id="how-charlie-works">How Charlie works</span>
     <p class="cs-p">A deterministic state machine owns every booking decision. An optional model only helps interpret what the caller just said.</p>
   </div>
   <div class="cv-system-flow" aria-label="Charlie system flowchart">
@@ -161,8 +185,9 @@ body.case-page-body{min-height:100vh;padding:clamp(1rem,4vw,3rem) clamp(.75rem,3
     <div class="cv-system-node"><div class="cv-service-icons" aria-label="Booking API and database"><span class="cv-service-icon">API</span><span class="cv-service-arrow" aria-hidden="true">→</span><span class="cv-service-icon">DB</span></div><h4>Booking services</h4><p>Check, slot, confirm</p></div>
   </div>
 
+  <aside class="case-mid-cta" aria-label="Get in touch"><span>Working on a similar problem?</span><a href="https://www.linkedin.com/in/kapoor-prerna/" target="_blank" rel="noopener" data-cta="case-mid-cta">Let&#8217;s talk &#8599;</a></aside>
   <div class="cs-sec">
-    <span class="cs-lbl">Where Charlie fits next</span>
+    <span class="cs-lbl" id="where-charlie-fits-next">Where Charlie fits next</span>
     <p class="cs-p">The same pattern fits any app where a customer must complete a real-world task and would prefer a guided, phone-first route.</p>
   </div>
   <div class="cv-use-grid" aria-label="Applications for Charlie">
@@ -176,16 +201,20 @@ body.case-page-body{min-height:100vh;padding:clamp(1rem,4vw,3rem) clamp(.75rem,3
     <div class="cv-demo-copy"><strong>Watch Charlie complete a booking</strong><p>From service selection to a confirmed appointment.</p></div>
     <a class="cv-demo-link" href="https://docs.google.com/videos/d/1ODUBoZVEVvevSUnQqDwE0KWQi2xAfvQpcNDs6XvWNaM/edit?usp=sharing" target="_blank" rel="noopener">Watch demo ↗</a>
   </div>
+  <div class="cs-sec cs-new"><span class="cs-lbl" id="what-we-considered">What We Considered</span><div class="cs-opts"><div class="cs-opt no"><div class="cs-opt-name">Let a language model run the whole call</div><span class="cs-opt-v">Not chosen</span><p>Bookings need to be exact: a real slot, a valid pincode, explicit consent.</p></div><div class="cs-opt yes"><div class="cs-opt-name">State machine owns decisions; a model only interprets speech</div><span class="cs-opt-v">Chosen</span><p>Every step is explicit, validated and traceable, while the caller can still speak naturally.</p></div></div></div>
+  <div class="cs-sec cs-new"><span class="cs-lbl" id="what-i-did">What I Did</span><ul class="cs-rl"><li>Designed the booking flow and the state machine</li><li>Built it end to end: FastAPI, SQLite, voice APIs</li><li>Recorded a full booking demo</li></ul></div>
+  <div class="cs-sec cs-new cs-retro" data-draft="true"><span class="cs-lbl" id="what-i-d-do-differently">What I&#39;d Do Differently</span><p class="cs-p">Put Charlie in front of real callers sooner. A prototype proves the flow, not how the voice feels to someone who&#39;d rather call.</p></div>
 </article>
   </div>
 </main>
 <section class="case-page-more" aria-label="More from Prerna Kapoor">
-  <h2>More case studies</h2>
-  <ul>
-      <li><a href="/case-studies/home-trials/">Personalised Home Trials at Lenskart@Home</a></li>
-      <li><a href="/case-studies/lenskart-o2o/">Online-to-Offline (O2O) Journey at Lenskart</a></li>
-      <li><a href="/case-studies/smart-health-reports/">Smart Health Reports at Bajaj Finserv Health</a></li>
-      <li><a href="/case-studies/doctor-quality-score/">Doctor Quality Score &amp; Listing Reorder at Bajaj Finserv Health</a></li>
+  <div class="case-pn" role="navigation" aria-label="Previous and next case studies"><a class="prev" href="/case-studies/doctor-quality-score/"><small>&larr; Previous</small><strong>Doctor Quality Score &amp; Listing Reorder at Bajaj Finserv Health</strong></a></div>
+  <h2>Related case studies</h2>
+  <ul class="case-rel">
+      <li><a href="/case-studies/home-trials/"><small>₹17Cr annualised revenue</small><span>Personalised Home Trials at Lenskart@Home</span></a></li>
+      <li><a href="/case-studies/lenskart-o2o/"><small>19-point NPS increase</small><span>Online-to-Offline (O2O) Journey at Lenskart</span></a></li>
+      <li><a href="/case-studies/smart-health-reports/"><small>8× Health Files adoption</small><span>Smart Health Reports at Bajaj Finserv Health</span></a></li>
+      <li><a href="/case-studies/doctor-quality-score/"><small>+18% CTR</small><span>Doctor Quality Score &amp; Listing Reorder at Bajaj Finserv Health</span></a></li>
   </ul>
   <div class="case-page-cta">
     <a href="https://www.linkedin.com/in/kapoor-prerna/" target="_blank" rel="noopener" data-cta="get-in-touch">Get in touch on LinkedIn &#8599;</a>

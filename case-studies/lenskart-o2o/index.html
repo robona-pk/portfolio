@@ -96,6 +96,26 @@ body.case-page-body{min-height:100vh;padding:clamp(1rem,4vw,3rem) clamp(.75rem,3
 .case-page-more a{color:var(--t1);text-decoration:none;border-bottom:1px solid rgba(201,178,255,.35)}
 .case-page-more a:hover,.case-page-more a:focus-visible{border-bottom-color:currentColor}
 .case-page-cta{display:flex;flex-wrap:wrap;gap:1.25rem}
+.case-toc{padding:1rem 2.5rem 1.25rem;border-bottom:1px solid var(--border);font-size:.82rem}
+.case-toc>span{display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin-bottom:.5rem}
+.case-toc ol{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem .5rem;margin:0;padding:0}
+.case-toc a{display:inline-block;color:var(--t2);text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:.25rem .7rem}
+.case-toc a:hover,.case-toc a:focus-visible{color:var(--t1);border-color:rgba(201,178,255,.5)}
+.case-page .cs-lbl[id]{scroll-margin-top:1.5rem}
+.case-mid-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;margin:0;padding:1rem 2.5rem;border-bottom:1px solid var(--border);background:rgba(201,178,255,.05);font-size:.88rem;color:var(--t2)}
+.case-mid-cta a{color:var(--t1);text-decoration:none;border-bottom:1px solid rgba(201,178,255,.45)}
+.case-pn{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:2rem}
+.case-pn a{display:block;padding:1rem 1.1rem;border:1px solid var(--border);border-radius:8px;text-decoration:none;border-bottom:1px solid var(--border)}
+.case-pn a:hover,.case-pn a:focus-visible{border-color:rgba(201,178,255,.5)}
+.case-pn small{display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin-bottom:.3rem}
+.case-pn strong{display:block;color:var(--t1);font-weight:500;font-size:.92rem;line-height:1.4}
+.case-pn .next{text-align:right;grid-column:2}
+.case-rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.75rem;list-style:none;margin-bottom:1.8rem}
+.case-rel a{display:block;height:100%;padding:1rem 1.1rem;border:1px solid var(--border);border-radius:8px;border-bottom:1px solid var(--border)}
+.case-rel a:hover,.case-rel a:focus-visible{border-color:rgba(201,178,255,.5)}
+.case-rel small{display:block;color:var(--impact,#F3C77A);font-size:.8rem;margin-bottom:.3rem}
+.case-rel span{color:var(--t1);font-size:.88rem;line-height:1.45}
+@media(max-width:640px){.case-toc,.case-mid-cta{padding-left:1.25rem;padding-right:1.25rem}.case-pn{grid-template-columns:1fr}.case-pn .next{grid-column:1;text-align:left}}
 </style>
 <script src="/assets/posthog-attribution.js"></script>
 <script>
@@ -131,9 +151,13 @@ body.case-page-body{min-height:100vh;padding:clamp(1rem,4vw,3rem) clamp(.75rem,3
         <div class="cs-metric">19-point NPS increase</div>
         <h1 class="cs-title">Online-to-Offline (O2O) Journey<span class="cs-title-sub">Truly Omnichannel Experience for Customers</span></h1>
       </div>
+  <dl class="cs-facts cs-new"><div><dt>Role</dt><dd>Product Manager</dd></div><div><dt>Company</dt><dd>Lenskart</dd></div><div><dt>Scope</dt><dd>Online orders + store network</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl>
+  <div class="cs-sec cs-tldr cs-new"><span class="cs-lbl">TL;DR</span><ul class="cs-rl"><li>Online orders came back at 18% vs 3–4% in store, because online customers had no store to turn to.</li><li>Compared four attribution approaches and chose drive-time polygons: one accountable store per address.</li><li>Stores got a territory view and 48-hour check-in calls: <strong>NPS 41 → 60</strong> for the called cohort.</li></ul></div>
+  <div class="case-toc" role="navigation" aria-label="On this page"><span>On this page</span><ol><li><a href="#the-problem">The Problem</a></li><li><a href="#which-store-gets-which-order">Which Store Gets Which Order?</a></li><li><a href="#the-solution-polygon-attribution">The Solution: Polygon Attribution</a></li><li><a href="#the-dashboard-one-book-of-business">The Dashboard: One Book of Business</a></li><li><a href="#what-i-did">What I Did</a></li><li><a href="#what-i-d-do-differently">What I&#39;d Do Differently</a></li></ol></div>
+
 
       <div class="cs-sec">
-        <span class="cs-lbl">The Problem</span>
+        <span class="cs-lbl" id="the-problem">The Problem</span>
         <p class="cs-p">In-store, a staff member can nudge a customer toward a repair or exchange when the fit feels off. Online customers get no one. Something feels wrong, so they return it.</p>
       </div>
 
@@ -153,7 +177,7 @@ body.case-page-body{min-height:100vh;padding:clamp(1rem,4vw,3rem) clamp(.75rem,3
       </div>
 
       <div class="cs-sec">
-        <span class="cs-lbl">Which Store Gets Which Order?</span>
+        <span class="cs-lbl" id="which-store-gets-which-order">Which Store Gets Which Order?</span>
         <p class="cs-p">To make stores accountable, every online order had to be attributed to one store. We looked at three approaches first:</p>
       </div>
       <div class="cs-rejected">
@@ -194,7 +218,7 @@ body.case-page-body{min-height:100vh;padding:clamp(1rem,4vw,3rem) clamp(.75rem,3
       </div>
 
       <div class="cs-sec">
-        <span class="cs-lbl">The Solution: Polygon Attribution</span>
+        <span class="cs-lbl" id="the-solution-polygon-attribution">The Solution: Polygon Attribution</span>
         <p class="cs-p">Polygon attribution swaps the radius rule for drive-time territories. From Walmart's hex-grid catchment model we took one idea: build territories from tiles. Instead of sizing by store capacity, tiles are sized to roughly a 20-minute drive time. Territories change only when the store network does, so ownership stays auditable and targets explainable.</p>
       </div>
 
@@ -203,8 +227,9 @@ body.case-page-body{min-height:100vh;padding:clamp(1rem,4vw,3rem) clamp(.75rem,3
         <div><div class="cs-callout-lbl">Decision</div><p><strong class="cs-callout-lead">Accountability over preference.</strong> 25% of customers bought from stores 5km+ away, so the assigned store won&#39;t always be the one they&#39;d pick (not yet measured). But without one owner per address, there are no fair targets and no one owns the 48-hour check-in.</p></div>
       </div>
 
-      <div class="cs-sec">
-        <span class="cs-lbl">The Dashboard: One Book of Business</span>
+      <aside class="case-mid-cta" aria-label="Get in touch"><span>Working on a similar problem?</span><a href="https://www.linkedin.com/in/kapoor-prerna/" target="_blank" rel="noopener" data-cta="case-mid-cta">Let&#8217;s talk &#8599;</a></aside>
+  <div class="cs-sec">
+        <span class="cs-lbl" id="the-dashboard-one-book-of-business">The Dashboard: One Book of Business</span>
         <p class="cs-p">Every store got a &#8220;Your Territory&#8221; view in its POS: its polygon, online and walk-in orders together, one set of targets. Plus two tools to act on it:</p>
       </div>
 
@@ -226,16 +251,19 @@ body.case-page-body{min-height:100vh;padding:clamp(1rem,4vw,3rem) clamp(.75rem,3
           <div class="cs-stat-hero-l">Online customer NPS in one month where the assigned store did the 48-hour check-in. The no-call control cohort stayed low. Return-rate impact is still being measured.</div>
         </div>
       </div>
-    </article>
+  <div class="cs-sec cs-new"><span class="cs-lbl" id="what-i-did">What I Did</span><ul class="cs-rl"><li>Evaluated four store-attribution approaches and their failure modes</li><li>Built the drive-time polygon attribution engine</li><li>Shipped the &#8220;Your Territory&#8221; view in store POS</li><li>Launched 48-hour post-delivery check-in calls</li></ul></div>
+  <div class="cs-sec cs-new cs-retro" data-draft="true"><span class="cs-lbl" id="what-i-d-do-differently">What I&#39;d Do Differently</span><p class="cs-p">Measure the preference cost from day one. 25% of customers buy from stores 5km+ away, and we haven&#39;t yet measured how often the assigned store isn&#39;t the one they&#39;d choose.</p></div>
+</article>
   </div>
 </main>
 <section class="case-page-more" aria-label="More from Prerna Kapoor">
-  <h2>More case studies</h2>
-  <ul>
-      <li><a href="/case-studies/home-trials/">Personalised Home Trials at Lenskart@Home</a></li>
-      <li><a href="/case-studies/smart-health-reports/">Smart Health Reports at Bajaj Finserv Health</a></li>
-      <li><a href="/case-studies/doctor-quality-score/">Doctor Quality Score &amp; Listing Reorder at Bajaj Finserv Health</a></li>
-      <li><a href="/case-studies/charlie-voice-booking-agent/">Charlie: a Voice Agent for At-Home Eye Test Bookings</a></li>
+  <div class="case-pn" role="navigation" aria-label="Previous and next case studies"><a class="prev" href="/case-studies/home-trials/"><small>&larr; Previous</small><strong>Personalised Home Trials at Lenskart@Home</strong></a><a class="next" href="/case-studies/smart-health-reports/"><small>Next &rarr;</small><strong>Smart Health Reports at Bajaj Finserv Health</strong></a></div>
+  <h2>Related case studies</h2>
+  <ul class="case-rel">
+      <li><a href="/case-studies/home-trials/"><small>₹17Cr annualised revenue</small><span>Personalised Home Trials at Lenskart@Home</span></a></li>
+      <li><a href="/case-studies/smart-health-reports/"><small>8× Health Files adoption</small><span>Smart Health Reports at Bajaj Finserv Health</span></a></li>
+      <li><a href="/case-studies/doctor-quality-score/"><small>+18% CTR</small><span>Doctor Quality Score &amp; Listing Reorder at Bajaj Finserv Health</span></a></li>
+      <li><a href="/case-studies/charlie-voice-booking-agent/"><small>Voice booking prototype</small><span>Charlie: a Voice Agent for At-Home Eye Test Bookings</span></a></li>
   </ul>
   <div class="case-page-cta">
     <a href="https://www.linkedin.com/in/kapoor-prerna/" target="_blank" rel="noopener" data-cta="get-in-touch">Get in touch on LinkedIn &#8599;</a>

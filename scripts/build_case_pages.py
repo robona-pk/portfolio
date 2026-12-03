@@ -23,27 +23,27 @@ OG_IMAGE = f"{SITE}/assets/og-image.jpg"
 
 CASES = [
     {
-        "n": 1, "slug": "home-trials", "org": "Lenskart",
+        "n": 1, "slug": "home-trials", "metric": "₹17Cr annualised revenue", "org": "Lenskart",
         "title": "Personalised Home Trials at Lenskart@Home",
         "description": "Four in five Lenskart Home Trial visitors left at step one. Discovery calls showed they were rejecting a kit they had no say over. How Prerna Kapoor redesigned it: ₹17Cr impact.",
     },
     {
-        "n": 2, "slug": "lenskart-o2o", "org": "Lenskart",
+        "n": 2, "slug": "lenskart-o2o", "metric": "19-point NPS increase", "org": "Lenskart",
         "title": "Online-to-Offline (O2O) Journey at Lenskart",
         "description": "Online orders were returned at 18% against 3–4% in store. Prerna Kapoor made every Lenskart store accountable for a territory and attributed each online order to one store: a 19-point NPS increase.",
     },
     {
-        "n": 3, "slug": "smart-health-reports", "org": "Bajaj Finserv Health",
+        "n": 3, "slug": "smart-health-reports", "metric": "8× Health Files adoption", "org": "Bajaj Finserv Health",
         "title": "Smart Health Reports at Bajaj Finserv Health",
         "description": "Health Files had become a document locker nobody asked for. Prerna Kapoor rebuilt it around lab reports customers could actually understand: 8× Health Files adoption.",
     },
     {
-        "n": 4, "slug": "doctor-quality-score", "org": "Bajaj Finserv Health",
+        "n": 4, "slug": "doctor-quality-score", "metric": "+18% CTR", "org": "Bajaj Finserv Health",
         "title": "Doctor Quality Score & Listing Reorder at Bajaj Finserv Health",
         "description": "Doctor listings had no real ranking. Prerna Kapoor built a quality score from the signals patients actually weigh and reordered the listings: +18% CTR.",
     },
     {
-        "n": 5, "slug": "charlie-voice-booking-agent", "org": None,
+        "n": 5, "slug": "charlie-voice-booking-agent", "metric": "Voice booking prototype", "org": None,
         "title": "Charlie: a Voice Agent for At-Home Eye Test Bookings",
         "description": "A product experiment by Prerna Kapoor: Charlie is a voice agent that books at-home eye tests and frame trials for customers who would rather call than use an app.",
     },
@@ -101,6 +101,44 @@ def extract_article(src, n):
     a = re.sub(r'href="#case-(\d)"', case_link, a)
     a = re.sub(r'href="#(?!case-)([^"]+)"', r'href="/#\1"', a)
     a = re.sub(r'(src|srcset)="assets/', r'\1="/assets/', a)
+    return add_page_navigation(a)
+
+
+def slugify(text):
+    return re.sub(r"[^a-z0-9]+", "-", html.unescape(text).lower()).strip("-")
+
+
+MID_CTA = (
+    '<aside class="case-mid-cta" aria-label="Get in touch">'
+    '<span>Working on a similar problem?</span>'
+    '<a href="https://www.linkedin.com/in/kapoor-prerna/" target="_blank" rel="noopener" data-cta="case-mid-cta">Let&#8217;s talk &#8599;</a>'
+    '</aside>'
+)
+
+
+def add_page_navigation(a):
+    """Anchor ids on section labels, an "On this page" list after the TL;DR,
+    and a get-in-touch line halfway through. Pages only, not the modal."""
+    labels = []
+
+    def anchor(m):
+        text = re.sub(r"<[^>]+>", "", m.group(1)).strip()
+        if text == "TL;DR":
+            return m.group(0)
+        sid = slugify(text)
+        labels.append((sid, text))
+        return f'<span class="cs-lbl" id="{sid}">{m.group(1)}</span>'
+
+    a = re.sub(r'<span class="cs-lbl">(.*?)</span>', anchor, a, flags=re.S)
+    if labels:
+        items = "".join(f'<li><a href="#{sid}">{t}</a></li>' for sid, t in labels)
+        toc = f'<div class="case-toc" role="navigation" aria-label="On this page"><span>On this page</span><ol>{items}</ol></div>'
+        a = re.sub(r'(<div class="cs-sec cs-tldr[^"]*">.*?</div>)', lambda m: m.group(1) + "\n  " + toc, a, count=1, flags=re.S)
+        mid = labels[len(labels) // 2][0]
+        idx = a.find(f'id="{mid}"')
+        start = a.rfind('<div class="cs-sec', 0, idx)
+        if start != -1:
+            a = a[:start] + MID_CTA + "\n  " + a[start:]
     return a
 
 
@@ -116,6 +154,26 @@ body.case-page-body{min-height:100vh;padding:clamp(1rem,4vw,3rem) clamp(.75rem,3
 .case-page-more a{color:var(--t1);text-decoration:none;border-bottom:1px solid rgba(201,178,255,.35)}
 .case-page-more a:hover,.case-page-more a:focus-visible{border-bottom-color:currentColor}
 .case-page-cta{display:flex;flex-wrap:wrap;gap:1.25rem}
+.case-toc{padding:1rem 2.5rem 1.25rem;border-bottom:1px solid var(--border);font-size:.82rem}
+.case-toc>span{display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin-bottom:.5rem}
+.case-toc ol{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem .5rem;margin:0;padding:0}
+.case-toc a{display:inline-block;color:var(--t2);text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:.25rem .7rem}
+.case-toc a:hover,.case-toc a:focus-visible{color:var(--t1);border-color:rgba(201,178,255,.5)}
+.case-page .cs-lbl[id]{scroll-margin-top:1.5rem}
+.case-mid-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;margin:0;padding:1rem 2.5rem;border-bottom:1px solid var(--border);background:rgba(201,178,255,.05);font-size:.88rem;color:var(--t2)}
+.case-mid-cta a{color:var(--t1);text-decoration:none;border-bottom:1px solid rgba(201,178,255,.45)}
+.case-pn{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:2rem}
+.case-pn a{display:block;padding:1rem 1.1rem;border:1px solid var(--border);border-radius:8px;text-decoration:none;border-bottom:1px solid var(--border)}
+.case-pn a:hover,.case-pn a:focus-visible{border-color:rgba(201,178,255,.5)}
+.case-pn small{display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin-bottom:.3rem}
+.case-pn strong{display:block;color:var(--t1);font-weight:500;font-size:.92rem;line-height:1.4}
+.case-pn .next{text-align:right;grid-column:2}
+.case-rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.75rem;list-style:none;margin-bottom:1.8rem}
+.case-rel a{display:block;height:100%;padding:1rem 1.1rem;border:1px solid var(--border);border-radius:8px;border-bottom:1px solid var(--border)}
+.case-rel a:hover,.case-rel a:focus-visible{border-color:rgba(201,178,255,.5)}
+.case-rel small{display:block;color:var(--impact,#F3C77A);font-size:.8rem;margin-bottom:.3rem}
+.case-rel span{color:var(--t1);font-size:.88rem;line-height:1.45}
+@media(max-width:640px){.case-toc,.case-mid-cta{padding-left:1.25rem;padding-right:1.25rem}.case-pn{grid-template-columns:1fr}.case-pn .next{grid-column:1;text-align:left}}
 """
 
 
@@ -151,8 +209,18 @@ def build_page(case, article, posthog, highlight_fn, fonts_link):
     }
     e = html.escape
     more = "\n".join(
-        f'      <li><a href="/case-studies/{c["slug"]}/">{e(c["title"])}</a></li>' for c in others
+        f'      <li><a href="/case-studies/{c["slug"]}/"><small>{e(c["metric"])}</small><span>{e(c["title"])}</span></a></li>'
+        for c in others
     )
+    i = [c["n"] for c in CASES].index(case["n"])
+    prev_c = CASES[i - 1] if i > 0 else None
+    next_c = CASES[i + 1] if i + 1 < len(CASES) else None
+    pn = ""
+    if prev_c:
+        pn += f'<a class="prev" href="/case-studies/{prev_c["slug"]}/"><small>&larr; Previous</small><strong>{e(prev_c["title"])}</strong></a>'
+    if next_c:
+        pn += f'<a class="next" href="/case-studies/{next_c["slug"]}/"><small>Next &rarr;</small><strong>{e(next_c["title"])}</strong></a>'
+    pn = f'<div class="case-pn" role="navigation" aria-label="Previous and next case studies">{pn}</div>' 
     return f"""<!DOCTYPE html>
 <html lang="en" class="theme-eclipse">
 <head>
@@ -203,8 +271,9 @@ def build_page(case, article, posthog, highlight_fn, fonts_link):
   </div>
 </main>
 <section class="case-page-more" aria-label="More from Prerna Kapoor">
-  <h2>More case studies</h2>
-  <ul>
+  {pn}
+  <h2>Related case studies</h2>
+  <ul class="case-rel">
 {more}
   </ul>
   <div class="case-page-cta">

@@ -1610,6 +1610,26 @@ a.cc-cta{text-decoration:none}
     }
   });
 </script>
+<style>
+/* case-study upgrades (preprod) */
+.cc-decision{margin:.15rem 0 0;font-size:.8rem;line-height:1.55;color:var(--t1)}
+.cc-decision span{display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--s);font-weight:600;margin-bottom:.15rem}
+.cs-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-bottom:1px solid var(--border)}
+.cs-facts>div{padding:1rem 1.25rem;border-right:1px solid var(--border)}.cs-facts>div:last-child{border-right:0}
+.cs-facts dt{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin-bottom:.3rem}
+.cs-facts dd{margin:0;font-size:.86rem;color:var(--t1);font-weight:500;line-height:1.4}
+.cs-tldr .cs-rl li{color:var(--t1)}.cs-tldr strong,.cs-tldr b{font-weight:600}
+.cs-opts{display:grid;gap:.6rem}
+.cs-opt{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;padding:.85rem 1rem;border:1px solid var(--border);border-left:3px solid rgba(255,255,255,.18);border-radius:6px}
+.cs-opt.yes{border-left-color:var(--s)}.cs-opt.test{border-left-color:rgba(201,178,255,.55)}
+.cs-opt-name{font-size:.9rem;color:var(--t1);font-weight:600}
+.cs-opt-v{font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);align-self:center;white-space:nowrap}
+.cs-opt.yes .cs-opt-v{color:var(--s)}
+.cs-opt p{grid-column:1/-1;margin:0;font-size:.85rem;color:var(--t2);line-height:1.6}
+@media(max-width:640px){.cs-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.cs-facts>div:nth-child(2n){border-right:0}.cs-facts>div:nth-child(-n+2){border-bottom:1px solid var(--border)}}
+</style>
+<style>.rag-src{margin-top:.55rem;font-size:.66rem;color:var(--t3)}.rag-src summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:.3rem}.rag-src summary::-webkit-details-marker{display:none}.rag-src summary::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7}.rag-src summary:hover,.rag-src summary:focus-visible{color:var(--t2);outline:none}.rag-src ul{list-style:none;margin:.35rem 0 0;padding:0 0 0 .6rem;border-left:1px solid rgba(201,178,255,.18);display:grid;gap:.15rem}
+</style>
 </head>
 <body>
 <div id="starfield" aria-hidden="true"><i class="st st1"></i><i class="st st2"></i><i class="st st3"></i></div>
@@ -1724,6 +1744,7 @@ a.cc-cta{text-decoration:none}
         <div class="cc-metric">&#8377;17Cr</div>
         <div class="cc-title">Personalised Home Trials</div>
         <p class="cc-teaser">To understand why users were dropping off the Home Trial landing page, we conducted customer calls with people who had shown intent but hadn&#39;t completed a booking.</p>
+        <p class="cc-decision"><span>Decision</span>Let customers pick their frames instead of adding more frames to the kit.</p>
         <a class="cc-cta" href="/case-studies/home-trials/" tabindex="-1" aria-hidden="true" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey){event.stopPropagation()}else{event.preventDefault()}">Read full case study <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M6 1l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
       <div class="case-card reveal" data-case="2" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Truly Omnichannel Experience for Customers" onclick="openCase(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCase(2);}">
@@ -1736,6 +1757,7 @@ a.cc-cta{text-decoration:none}
         <div class="cc-metric">19-point NPS increase</div>
         <div class="cc-title">Online-to-Offline (O2O) Journey</div>
         <p class="cc-teaser">When a Lenskart customer buys in-store, they have a natural point of contact; they know exactly where to go for repairs, exchanges, or questions. Online customers have no such anchor.</p>
+        <p class="cc-decision"><span>Decision</span>One accountable store per address, even when it isn&#39;t the store a customer would pick.</p>
         <a class="cc-cta" href="/case-studies/lenskart-o2o/" tabindex="-1" aria-hidden="true" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey){event.stopPropagation()}else{event.preventDefault()}">Read full case study <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M6 1l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
       <div class="case-card reveal" data-case="3" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Smart Health Reports: Rebuilding a Dormant Feature" onclick="openCase(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCase(3);}">
@@ -1748,6 +1770,7 @@ a.cc-cta{text-decoration:none}
         <div class="cc-metric">8&#215; Health Files Adoption</div>
         <div class="cc-title">Smart Health Reports: Rebuilding a Dormant Feature</div>
         <p class="cc-teaser">A dormant Health Files upload became a useful report experience that people returned to.</p>
+        <p class="cc-decision"><span>Decision</span>Make reports explain themselves instead of polishing the upload flow.</p>
         <a class="cc-cta" href="/case-studies/smart-health-reports/" tabindex="-1" aria-hidden="true" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey){event.stopPropagation()}else{event.preventDefault()}">Read full case study <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M6 1l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
       <div class="case-card reveal" data-case="4" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Doctor Quality Score &amp; Listing Reorder" onclick="openCase(4)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCase(4);}">
@@ -1760,6 +1783,7 @@ a.cc-cta{text-decoration:none}
         <div class="cc-metric">+18% CTR</div>
         <div class="cc-title">Doctor Quality Score &amp; Listing Reorder</div>
         <p class="cc-teaser">Doctor search was effectively random. The best doctors were buried.</p>
+        <p class="cc-decision"><span>Decision</span>Reliability gates the ranking. Gender stays a patient filter, never a score.</p>
         <a class="cc-cta" href="/case-studies/doctor-quality-score/" tabindex="-1" aria-hidden="true" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey){event.stopPropagation()}else{event.preventDefault()}">Read full case study <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M6 1l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
         </div>
@@ -1812,6 +1836,9 @@ a.cc-cta{text-decoration:none}
     <div class="cs-metric cs-metric-text cs-metric-long">Charlie</div>
     <div class="cs-title">A voice agent that turns intent into a confirmed home appointment</div>
   </div>
+  <dl class="cs-facts cs-new"><div><dt>Role</dt><dd>Product + build</dd></div><div><dt>Type</dt><dd>Independent project</dd></div><div><dt>Stack</dt><dd>FastAPI · SQLite · Voice APIs</dd></div><div><dt>Status</dt><dd>Prototype</dd></div></dl>
+  <div class="cs-sec cs-tldr cs-new"><span class="cs-lbl">TL;DR</span><ul class="cs-rl"><li>Some customers would rather call than use an app to book a home eye test or frame trial.</li><li>Charlie is a voice agent; a deterministic state machine owns every booking decision.</li><li>Working prototype with a recorded end-to-end booking demo.</li></ul></div>
+
 
   <div class="cs-sec">
     <span class="cs-lbl">Problem statement</span>
@@ -1859,6 +1886,9 @@ a.cc-cta{text-decoration:none}
     <div class="cv-demo-copy"><strong>Watch Charlie complete a booking</strong><p>From service selection to a confirmed appointment.</p></div>
     <a class="cv-demo-link" href="https://docs.google.com/videos/d/1ODUBoZVEVvevSUnQqDwE0KWQi2xAfvQpcNDs6XvWNaM/edit?usp=sharing" target="_blank" rel="noopener">Watch demo ↗</a>
   </div>
+  <div class="cs-sec cs-new"><span class="cs-lbl">What We Considered</span><div class="cs-opts"><div class="cs-opt no"><div class="cs-opt-name">Let a language model run the whole call</div><span class="cs-opt-v">Not chosen</span><p>Bookings need to be exact: a real slot, a valid pincode, explicit consent.</p></div><div class="cs-opt yes"><div class="cs-opt-name">State machine owns decisions; a model only interprets speech</div><span class="cs-opt-v">Chosen</span><p>Every step is explicit, validated and traceable, while the caller can still speak naturally.</p></div></div></div>
+  <div class="cs-sec cs-new"><span class="cs-lbl">What I Did</span><ul class="cs-rl"><li>Designed the booking flow and the state machine</li><li>Built it end to end: FastAPI, SQLite, voice APIs</li><li>Recorded a full booking demo</li></ul></div>
+  <div class="cs-sec cs-new cs-retro" data-draft="true"><span class="cs-lbl">What I&#39;d Do Differently</span><p class="cs-p">Put Charlie in front of real callers sooner. A prototype proves the flow, not how the voice feels to someone who&#39;d rather call.</p></div>
 </article>
 <article class="case" id="case-detail-1">
       <div class="cs-hd">
@@ -1870,6 +1900,9 @@ a.cc-cta{text-decoration:none}
         <div class="cs-metric">&#8377;17Cr</div>
         <div class="cs-title">Personalised Home Trials</div>
       </div>
+  <dl class="cs-facts cs-new"><div><dt>Role</dt><dd>Product Manager</dd></div><div><dt>Company</dt><dd>Lenskart@Home</dd></div><div><dt>Scope</dt><dd>Pan-India</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl>
+  <div class="cs-sec cs-tldr cs-new"><span class="cs-lbl">TL;DR</span><ul class="cs-rl"><li>4 in 5 Home Trial visitors left at step one. Discovery calls showed they were rejecting a kit they had no say over.</li><li>A 3-week pan-India pilot let customers choose from the same ~150 frames: <strong>+7% completed bookings</strong>, no backend change.</li><li>Launched pan-India on nearest-store inventory: <strong>~1,500 extra appointments a week, ₹17Cr annualised</strong>.</li></ul></div>
+
 
       <div class="cs-sec">
         <span class="cs-lbl">The Problem</span>
@@ -1950,7 +1983,10 @@ a.cc-cta{text-decoration:none}
         <p class="cs-key">That raised a harder question first: which store owns which customer?</p>
         <p class="cs-p"><a href="#case-2" onclick="openCase(2);return false;" style="color:var(--s);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem">Wanna see how we solved that? <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M6 1l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
       </div>
-    </article>
+  <div class="cs-sec cs-new"><span class="cs-lbl">What We Considered</span><div class="cs-opts"><div class="cs-opt no"><div class="cs-opt-name">Add more frames to the kit</div><span class="cs-opt-v">Not chosen</span><p>Customers weren&#39;t asking for more variety in the kit. They wanted a say in what came.</p></div><div class="cs-opt test"><div class="cs-opt-name">Let customers choose from the same ~150 frames</div><span class="cs-opt-v">Piloted</span><p>Tested choice without changing inventory or the backend. Bookings rose 7%.</p></div><div class="cs-opt yes"><div class="cs-opt-name">Let customers choose from their nearest store&#39;s inventory</div><span class="cs-opt-v">Launched</span><p>Scaled the proven lever using stock that already existed near each customer.</p></div></div></div>
+  <div class="cs-sec cs-new"><span class="cs-lbl">What I Did</span><ul class="cs-rl"><li>Ran discovery calls with customers who showed intent but didn&#39;t book</li><li>Traced online return reasons: 30% avoidable with a home trial</li><li>Designed and ran the 3-week pan-India pilot against the weekly baseline</li><li>Took it to a pan-India launch on nearby-store inventory</li></ul></div>
+  <div class="cs-sec cs-new cs-retro" data-draft="true"><span class="cs-lbl">What I&#39;d Do Differently</span><p class="cs-p">Run the store-inventory version as the pilot itself. The ~150-frame test proved choice mattered, but store inventory is where the revenue came from.</p></div>
+</article>
   <article class="case" id="case-detail-2">
       <div class="cs-hd">
         <div class="cs-hd-top">
@@ -1962,6 +1998,9 @@ a.cc-cta{text-decoration:none}
         <div class="cs-metric">19-point NPS increase</div>
         <div class="cs-title">Online-to-Offline (O2O) Journey<span class="cs-title-sub">Truly Omnichannel Experience for Customers</span></div>
       </div>
+  <dl class="cs-facts cs-new"><div><dt>Role</dt><dd>Product Manager</dd></div><div><dt>Company</dt><dd>Lenskart</dd></div><div><dt>Scope</dt><dd>Online orders + store network</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl>
+  <div class="cs-sec cs-tldr cs-new"><span class="cs-lbl">TL;DR</span><ul class="cs-rl"><li>Online orders came back at 18% vs 3–4% in store, because online customers had no store to turn to.</li><li>Compared four attribution approaches and chose drive-time polygons: one accountable store per address.</li><li>Stores got a territory view and 48-hour check-in calls: <strong>NPS 41 → 60</strong> for the called cohort.</li></ul></div>
+
 
       <div class="cs-sec">
         <span class="cs-lbl">The Problem</span>
@@ -2057,7 +2096,9 @@ a.cc-cta{text-decoration:none}
           <div class="cs-stat-hero-l">Online customer NPS in one month where the assigned store did the 48-hour check-in. The no-call control cohort stayed low. Return-rate impact is still being measured.</div>
         </div>
       </div>
-    </article><article class="case" id="case-detail-3">
+  <div class="cs-sec cs-new"><span class="cs-lbl">What I Did</span><ul class="cs-rl"><li>Evaluated four store-attribution approaches and their failure modes</li><li>Built the drive-time polygon attribution engine</li><li>Shipped the &#8220;Your Territory&#8221; view in store POS</li><li>Launched 48-hour post-delivery check-in calls</li></ul></div>
+  <div class="cs-sec cs-new cs-retro" data-draft="true"><span class="cs-lbl">What I&#39;d Do Differently</span><p class="cs-p">Measure the preference cost from day one. 25% of customers buy from stores 5km+ away, and we haven&#39;t yet measured how often the assigned store isn&#39;t the one they&#39;d choose.</p></div>
+</article><article class="case" id="case-detail-3">
       <div class="cs-hd">
         <div class="cs-hd-top">
           <span class="cs-num">03</span>
@@ -2069,6 +2110,9 @@ a.cc-cta{text-decoration:none}
         <div class="cs-metric cs-metric-long">8&#215; Health Files adoption</div>
         <div class="cs-title">Smart Health Reports: Rebuilding a Dormant Feature</div>
       </div>
+  <dl class="cs-facts cs-new"><div><dt>Role</dt><dd>Product Manager</dd></div><div><dt>Company</dt><dd>Bajaj Finserv Health</dd></div><div><dt>Scope</dt><dd>Health Files &amp; lab reports</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl>
+  <div class="cs-sec cs-tldr cs-new"><span class="cs-lbl">TL;DR</span><ul class="cs-rl"><li>Health Files was a dormant upload feature that had become a document locker.</li><li>Built OCR + LOINC mapping to explain every lab parameter in plain English, scoped to the packages covering 80% of parameters.</li><li><strong>8× active Health Files users</strong> in three months and <strong>₹7L incremental MRR</strong>.</li></ul></div>
+
 
       <div class="cs-sec">
         <span class="cs-lbl">The Dead Feature</span>
@@ -2145,7 +2189,10 @@ a.cc-cta{text-decoration:none}
         <span class="cs-callout-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>
         <div><div class="cs-callout-lbl">Evidence</div><p>75% of customers googled out-of-range values the moment a report arrived. We replaced that anxious searching with plain-language context and an optional route to care.</p></div>
       </div>
-    </article>
+  <div class="cs-sec cs-new"><span class="cs-lbl">What We Considered</span><div class="cs-opts"><div class="cs-opt no"><div class="cs-opt-name">Polish the upload flow</div><span class="cs-opt-v">Not chosen</span><p>Upload wasn&#39;t the problem. Customers saw no reason to share reports with a platform that did nothing with them.</p></div><div class="cs-opt no"><div class="cs-opt-name">Explain every lab package at once</div><span class="cs-opt-v">Deferred</span><p>The long tail would have delayed launch for little coverage.</p></div><div class="cs-opt yes"><div class="cs-opt-name">Start with the top 20% of packages</div><span class="cs-opt-v">Chosen</span><p>They cover 80% of parameters, so most customers got explained reports first.</p></div></div></div>
+  <div class="cs-sec cs-new"><span class="cs-lbl">What I Did</span><ul class="cs-rl"><li>Researched why customers weren&#39;t using Health Files</li><li>Scoped the OCR → LOINC pipeline by Pareto</li><li>Shipped plain-English parameter explanations with history trends</li><li>Surfaced health-service recommendations inside the report (₹7L MRR)</li></ul></div>
+  <div class="cs-sec cs-new cs-retro" data-draft="true"><span class="cs-lbl">What I&#39;d Do Differently</span><p class="cs-p">Test the plain-English explanations with doctors as well as customers before scaling beyond the top packages.</p></div>
+</article>
 
 <article class="case" id="case-detail-4">
       <div class="cs-hd">
@@ -2158,6 +2205,9 @@ a.cc-cta{text-decoration:none}
         <div class="cs-metric">+18% CTR</div>
         <div class="cs-title">Doctor Quality Score &amp; Listing Reorder</div>
       </div>
+  <dl class="cs-facts cs-new"><div><dt>Role</dt><dd>Product Manager</dd></div><div><dt>Company</dt><dd>Bajaj Finserv Health</dd></div><div><dt>Scope</dt><dd>Doctor search &amp; listings</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl>
+  <div class="cs-sec cs-tldr cs-new"><span class="cs-lbl">TL;DR</span><ul class="cs-rl"><li>Doctor listings had no real ranking; unreliable doctors ranked level with reliable ones.</li><li>Two-layer model: experience, ratings and fair fees, multiplied by a trust gate for attendance and profile quality.</li><li><strong>+18% CTR</strong> on listings and <strong>11.6% annual revenue lift</strong>.</li></ul></div>
+
 
       <div class="cs-sec">
         <span class="cs-lbl">The Problem</span>
@@ -2259,7 +2309,10 @@ a.cc-cta{text-decoration:none}
       <div class="cs-sec">
         <p class="cs-p">More clicks on the reordered listings lifted overall conversion, which drove the revenue gain.</p>
       </div>
-    </article>
+  <div class="cs-sec cs-new"><span class="cs-lbl">What We Considered</span><div class="cs-opts"><div class="cs-opt no"><div class="cs-opt-name">Rank by experience and ratings alone</div><span class="cs-opt-v">Not chosen</span><p>Doctors who missed appointments would still rank level with reliable ones.</p></div><div class="cs-opt no"><div class="cs-opt-name">Add attendance as one more weighted signal</div><span class="cs-opt-v">Not chosen</span><p>Reliability has to gate visibility, not just nudge it. Good reviews can&#39;t make up for no-shows.</p></div><div class="cs-opt yes"><div class="cs-opt-name">Trust gate (0.6–1.0) over a core preference score</div><span class="cs-opt-v">Chosen</span><p>Poor attendance or a weak profile pulls the whole score down.</p></div><div class="cs-opt no"><div class="cs-opt-name">Gender as a ranking signal</div><span class="cs-opt-v">Not chosen</span><p>Measurable in some specialties, but unfair to doctors. It became a patient-controlled filter instead.</p></div></div></div>
+  <div class="cs-sec cs-new"><span class="cs-lbl">What I Did</span><ul class="cs-rl"><li>Identified the signals patients weigh, from behavioural data and interviews</li><li>Designed the two-layer scoring model and the Fair Fees Index</li><li>Led the profile-quality clean-up across the directory</li><li>Made the call to keep gender out of the score</li></ul></div>
+  <div class="cs-sec cs-new cs-retro" data-draft="true"><span class="cs-lbl">What I&#39;d Do Differently</span><p class="cs-p">Treat the 45/35/20 weights as an experiment from launch: A/B them against alternatives instead of shipping one hypothesis.</p></div>
+</article>
 </div>
 
 <!-- CASE STUDY MODAL -->
@@ -3053,7 +3106,7 @@ approvedInterviewPrepDocuments.forEach(document => (document.sections || []).for
 const RAG_CONFIG = Object.freeze({
   // Must equal EVIDENCE_CACHE_VERSION in api/generate.js: the server rejects shared-cache
   // requests with any other value, which breaks every open-ended question.
-  rulesVersion: '2026-12-03.1',
+  rulesVersion: '2026-12-03.2',
   retrievalModel: 'Gemini evidence selection (server-side)',
   generationModel: 'gemini-3.5-flash-lite',
   comparisonModel: 'onnx-community/Qwen2.5-0.5B-Instruct',
@@ -3218,6 +3271,10 @@ const motivationAnswer = 'What motivates Prerna most is the feeling that she is 
 const hiringQuestion = /\b(why (should|would).{0,24}\b(hire|choose|consider|interview|shortlist)|why hire|fit for|good fit|bring(?:s)? to (?:the )?table|what (?:value|strengths?|qualities|capabilities) (?:does|would|can) (?:prerna|she) (?:bring|add|offer)|what (?:does|would|can) (?:prerna|she) (?:bring|add|offer))\b/i;
 const cultureFitQuestion = /\b(?:will|would|can|could|does|is) (?:prerna|she).{0,18}\bfit\b.{0,24}\b(?:culture|team|environment|company|organisation|organization)\b|\b(?:fast[- ]paced|fast moving|high[- ]growth|startup|ambiguous|demanding|dynamic) (?:culture|team|environment|company|organisation|organization)\b|\b(?:is|does|can|could|would) (?:prerna|she).{0,16}\b(?:fast[- ]paced|fast moving|adaptable|agile|comfortable with (?:pace|ambiguity)|move quickly|work quickly|handle (?:pace|ambiguity))\b|\b(?:describe|see|consider) (?:prerna|her) as.{0,12}\b(?:fast[- ]paced|fast moving|adaptable|agile)\b/i;
 const hiringAnswer = 'Prerna brings 5+ years across e-commerce, health-tech, and insurance, with ₹21Cr+ impact at Lenskart and a ₹28L 0→1 business at Bajaj. What differentiates her is commercial ownership, curiosity, and hands-on AI experiments beyond her core role.';
+// DRAFT for Prerna's approval (preprod only). Hiring pitch with proof, plus an honest weakness line.
+const hiringPitchQuestion = /\b(?:why (?:should|would|do|must).{0,30}\b(?:hire|choose|pick|consider|interview|shortlist)\b|why hire|hire (?:you|her|prerna) over|(?:you|her|prerna) over (?:another|other|a different)|what makes (?:you|her|prerna) (?:different|stand out|better)|convince me)/i;
+const hiringPitchAnswer = 'Three reasons, each backed by shipped work. She turns drop-off into revenue: customer calls on why 4 in 5 Home Trial visitors left led to a pan-India launch worth ₹17Cr a year. She designs the system, not just the screen: drive-time store attribution gave every address one accountable store, and check-in calls built on it lifted NPS from 41 to 60. And she builds AI herself, including me and Charlie, a voice booking agent. Across 5+ years in e-commerce, health-tech and insurance, that adds up to ₹21Cr+ at Lenskart and a ₹28L 0→1 business at Bajaj. Whether she fits your team is your call, and a short conversation is the quickest way to find out.';
+const hiringWeaknessAddon = 'On weaknesses: I won’t make one up. That answer should come from Prerna, not from me, so ask her directly.';
 const undocumentedBehaviourQuestion = /\b(conflict|disagreement|failure|failed|mistake|feedback|pressure|stress|difficult (situation|conversation)|challenge)\b/i;
 const failureQuestion = /\b(biggest|major|professional)?\s*(failure|failed|mistake|setback)\b/i;
 const failureAnswer = 'This portfolio focuses on documented work rather than interview stories, so I would not invent a failure example. It does show how Prerna tests, learns, and iterates. For a deeper conversation about setbacks and lessons, ask her directly.';
@@ -3818,6 +3875,11 @@ async function localRagAnswer(question, originalQuestion = question, runtimeOpti
     citations: [], action: { label: 'Contact Prerna', href: '#contact' }, policyOnly: true
   };
   if (fridayModeQuestion.test(question)) return { answer: fridayModeAnswer, citations: [], policyOnly: true };
+  if (hiringPitchQuestion.test(question) && /\b(you|her|prerna|she)\b/i.test(question)) return {
+    answer: weaknessesQuestion.test(question) ? `${hiringPitchAnswer} ${hiringWeaknessAddon}` : hiringPitchAnswer,
+    citations: ['Profile · Recruiter value proposition', 'Work · Lenskart impact', 'Work · Bajaj Finserv Health impact', 'Project · Mira architecture'],
+    action: { label: 'Let’s talk', href: '#contact' }, policyOnly: true
+  };
   if (failureQuestion.test(question)) return {
     answer: failureAnswer,
     citations: [],
@@ -3908,6 +3970,8 @@ const policyControlledAnswers = new Set([
   problemSolvingAnswer,
   motivationAnswer,
   hiringAnswer,
+  hiringPitchAnswer,
+  `${hiringPitchAnswer} ${hiringWeaknessAddon}`,
   personalProfileAnswer,
   homeTrialPilotAnswer,
   lenskartCustomerAnswer,
@@ -4585,6 +4649,18 @@ function appendRagMessage(kind, text, citations = [], action = null, requestId =
   const copy = document.createElement('div');
   copy.textContent = text;
   message.appendChild(copy);
+  const sourceList = kind === 'bot' ? [...new Set((citations || []).filter(Boolean))] : [];
+  if (sourceList.length) {
+    const src = document.createElement('details');
+    src.className = 'rag-src';
+    const sum = document.createElement('summary');
+    sum.textContent = `Answered from ${sourceList.length} approved source${sourceList.length > 1 ? 's' : ''}`;
+    src.appendChild(sum);
+    const ul = document.createElement('ul');
+    sourceList.slice(0, 6).forEach(label => { const li = document.createElement('li'); li.textContent = label; ul.appendChild(li); });
+    src.appendChild(ul);
+    message.appendChild(src);
+  }
   if (action) {
     const link = document.createElement('a');
     link.className = 'rag-action';

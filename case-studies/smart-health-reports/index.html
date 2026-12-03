@@ -96,6 +96,26 @@ body.case-page-body{min-height:100vh;padding:clamp(1rem,4vw,3rem) clamp(.75rem,3
 .case-page-more a{color:var(--t1);text-decoration:none;border-bottom:1px solid rgba(201,178,255,.35)}
 .case-page-more a:hover,.case-page-more a:focus-visible{border-bottom-color:currentColor}
 .case-page-cta{display:flex;flex-wrap:wrap;gap:1.25rem}
+.case-toc{padding:1rem 2.5rem 1.25rem;border-bottom:1px solid var(--border);font-size:.82rem}
+.case-toc>span{display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin-bottom:.5rem}
+.case-toc ol{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem .5rem;margin:0;padding:0}
+.case-toc a{display:inline-block;color:var(--t2);text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:.25rem .7rem}
+.case-toc a:hover,.case-toc a:focus-visible{color:var(--t1);border-color:rgba(201,178,255,.5)}
+.case-page .cs-lbl[id]{scroll-margin-top:1.5rem}
+.case-mid-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;margin:0;padding:1rem 2.5rem;border-bottom:1px solid var(--border);background:rgba(201,178,255,.05);font-size:.88rem;color:var(--t2)}
+.case-mid-cta a{color:var(--t1);text-decoration:none;border-bottom:1px solid rgba(201,178,255,.45)}
+.case-pn{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:2rem}
+.case-pn a{display:block;padding:1rem 1.1rem;border:1px solid var(--border);border-radius:8px;text-decoration:none;border-bottom:1px solid var(--border)}
+.case-pn a:hover,.case-pn a:focus-visible{border-color:rgba(201,178,255,.5)}
+.case-pn small{display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin-bottom:.3rem}
+.case-pn strong{display:block;color:var(--t1);font-weight:500;font-size:.92rem;line-height:1.4}
+.case-pn .next{text-align:right;grid-column:2}
+.case-rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.75rem;list-style:none;margin-bottom:1.8rem}
+.case-rel a{display:block;height:100%;padding:1rem 1.1rem;border:1px solid var(--border);border-radius:8px;border-bottom:1px solid var(--border)}
+.case-rel a:hover,.case-rel a:focus-visible{border-color:rgba(201,178,255,.5)}
+.case-rel small{display:block;color:var(--impact,#F3C77A);font-size:.8rem;margin-bottom:.3rem}
+.case-rel span{color:var(--t1);font-size:.88rem;line-height:1.45}
+@media(max-width:640px){.case-toc,.case-mid-cta{padding-left:1.25rem;padding-right:1.25rem}.case-pn{grid-template-columns:1fr}.case-pn .next{grid-column:1;text-align:left}}
 </style>
 <script src="/assets/posthog-attribution.js"></script>
 <script>
@@ -132,9 +152,13 @@ body.case-page-body{min-height:100vh;padding:clamp(1rem,4vw,3rem) clamp(.75rem,3
         <div class="cs-metric cs-metric-long">8&#215; Health Files adoption</div>
         <h1 class="cs-title">Smart Health Reports: Rebuilding a Dormant Feature</h1>
       </div>
+  <dl class="cs-facts cs-new"><div><dt>Role</dt><dd>Product Manager</dd></div><div><dt>Company</dt><dd>Bajaj Finserv Health</dd></div><div><dt>Scope</dt><dd>Health Files &amp; lab reports</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl>
+  <div class="cs-sec cs-tldr cs-new"><span class="cs-lbl">TL;DR</span><ul class="cs-rl"><li>Health Files was a dormant upload feature that had become a document locker.</li><li>Built OCR + LOINC mapping to explain every lab parameter in plain English, scoped to the packages covering 80% of parameters.</li><li><strong>8× active Health Files users</strong> in three months and <strong>₹7L incremental MRR</strong>.</li></ul></div>
+  <div class="case-toc" role="navigation" aria-label="On this page"><span>On this page</span><ol><li><a href="#the-dead-feature">The Dead Feature</a></li><li><a href="#the-technical-challenge">The Technical Challenge</a></li><li><a href="#the-product">The Product</a></li><li><a href="#outcome">Outcome</a></li><li><a href="#what-we-considered">What We Considered</a></li><li><a href="#what-i-did">What I Did</a></li><li><a href="#what-i-d-do-differently">What I&#39;d Do Differently</a></li></ol></div>
+
 
       <div class="cs-sec">
-        <span class="cs-lbl">The Dead Feature</span>
+        <span class="cs-lbl" id="the-dead-feature">The Dead Feature</span>
         <p class="cs-p">Health Files let customers upload lab reports. Almost nobody did. Instead of polishing the upload flow, we asked customers why.</p>
       </div>
 
@@ -149,7 +173,7 @@ body.case-page-body{min-height:100vh;padding:clamp(1rem,4vw,3rem) clamp(.75rem,3
       </div>
 
       <div class="cs-sec">
-        <span class="cs-lbl">The Technical Challenge</span>
+        <span class="cs-lbl" id="the-technical-challenge">The Technical Challenge</span>
         <p class="cs-p">Every lab names, formats and measures the same parameter differently. We had to standardise before we could explain anything.</p>
       </div>
       <div class="cs-process">
@@ -180,8 +204,9 @@ body.case-page-body{min-height:100vh;padding:clamp(1rem,4vw,3rem) clamp(.75rem,3
         <div><div class="cs-callout-lbl">Decision</div><p><strong class="cs-callout-lead">Scope by Pareto.</strong> The top 20% of AHC packages cover 80% of parameters, so we built those packages first and deferred the long tail.</p></div>
       </div>
 
-      <div class="cs-sec">
-        <span class="cs-lbl">The Product</span>
+      <aside class="case-mid-cta" aria-label="Get in touch"><span>Working on a similar problem?</span><a href="https://www.linkedin.com/in/kapoor-prerna/" target="_blank" rel="noopener" data-cta="case-mid-cta">Let&#8217;s talk &#8599;</a></aside>
+  <div class="cs-sec">
+        <span class="cs-lbl" id="the-product">The Product</span>
         <p class="cs-p">Each parameter in plain English: what it means, where you stand, what's critical and how to improve, plus a trend across every past report.</p>
       </div>
 
@@ -196,7 +221,7 @@ body.case-page-body{min-height:100vh;padding:clamp(1rem,4vw,3rem) clamp(.75rem,3
       </div>
 
       <div class="cs-results">
-        <span class="cs-lbl">Outcome</span>
+        <span class="cs-lbl" id="outcome">Outcome</span>
         <ul class="cs-rl">
           <li>Active Health Files users grew 8&#215; within three months of launch.</li>
           <li>A dormant upload flow became a report people came back to.</li>
@@ -208,16 +233,20 @@ body.case-page-body{min-height:100vh;padding:clamp(1rem,4vw,3rem) clamp(.75rem,3
         <span class="cs-callout-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>
         <div><div class="cs-callout-lbl">Evidence</div><p>75% of customers googled out-of-range values the moment a report arrived. We replaced that anxious searching with plain-language context and an optional route to care.</p></div>
       </div>
-    </article>
+  <div class="cs-sec cs-new"><span class="cs-lbl" id="what-we-considered">What We Considered</span><div class="cs-opts"><div class="cs-opt no"><div class="cs-opt-name">Polish the upload flow</div><span class="cs-opt-v">Not chosen</span><p>Upload wasn&#39;t the problem. Customers saw no reason to share reports with a platform that did nothing with them.</p></div><div class="cs-opt no"><div class="cs-opt-name">Explain every lab package at once</div><span class="cs-opt-v">Deferred</span><p>The long tail would have delayed launch for little coverage.</p></div><div class="cs-opt yes"><div class="cs-opt-name">Start with the top 20% of packages</div><span class="cs-opt-v">Chosen</span><p>They cover 80% of parameters, so most customers got explained reports first.</p></div></div></div>
+  <div class="cs-sec cs-new"><span class="cs-lbl" id="what-i-did">What I Did</span><ul class="cs-rl"><li>Researched why customers weren&#39;t using Health Files</li><li>Scoped the OCR → LOINC pipeline by Pareto</li><li>Shipped plain-English parameter explanations with history trends</li><li>Surfaced health-service recommendations inside the report (₹7L MRR)</li></ul></div>
+  <div class="cs-sec cs-new cs-retro" data-draft="true"><span class="cs-lbl" id="what-i-d-do-differently">What I&#39;d Do Differently</span><p class="cs-p">Test the plain-English explanations with doctors as well as customers before scaling beyond the top packages.</p></div>
+</article>
   </div>
 </main>
 <section class="case-page-more" aria-label="More from Prerna Kapoor">
-  <h2>More case studies</h2>
-  <ul>
-      <li><a href="/case-studies/home-trials/">Personalised Home Trials at Lenskart@Home</a></li>
-      <li><a href="/case-studies/lenskart-o2o/">Online-to-Offline (O2O) Journey at Lenskart</a></li>
-      <li><a href="/case-studies/doctor-quality-score/">Doctor Quality Score &amp; Listing Reorder at Bajaj Finserv Health</a></li>
-      <li><a href="/case-studies/charlie-voice-booking-agent/">Charlie: a Voice Agent for At-Home Eye Test Bookings</a></li>
+  <div class="case-pn" role="navigation" aria-label="Previous and next case studies"><a class="prev" href="/case-studies/lenskart-o2o/"><small>&larr; Previous</small><strong>Online-to-Offline (O2O) Journey at Lenskart</strong></a><a class="next" href="/case-studies/doctor-quality-score/"><small>Next &rarr;</small><strong>Doctor Quality Score &amp; Listing Reorder at Bajaj Finserv Health</strong></a></div>
+  <h2>Related case studies</h2>
+  <ul class="case-rel">
+      <li><a href="/case-studies/home-trials/"><small>₹17Cr annualised revenue</small><span>Personalised Home Trials at Lenskart@Home</span></a></li>
+      <li><a href="/case-studies/lenskart-o2o/"><small>19-point NPS increase</small><span>Online-to-Offline (O2O) Journey at Lenskart</span></a></li>
+      <li><a href="/case-studies/doctor-quality-score/"><small>+18% CTR</small><span>Doctor Quality Score &amp; Listing Reorder at Bajaj Finserv Health</span></a></li>
+      <li><a href="/case-studies/charlie-voice-booking-agent/"><small>Voice booking prototype</small><span>Charlie: a Voice Agent for At-Home Eye Test Bookings</span></a></li>
   </ul>
   <div class="case-page-cta">
     <a href="https://www.linkedin.com/in/kapoor-prerna/" target="_blank" rel="noopener" data-cta="get-in-touch">Get in touch on LinkedIn &#8599;</a>

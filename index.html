@@ -1619,13 +1619,6 @@ a.cc-cta{text-decoration:none}
 .cs-facts dt{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin-bottom:.3rem}
 .cs-facts dd{margin:0;font-size:.86rem;color:var(--t1);font-weight:500;line-height:1.4}
 .cs-tldr .cs-rl li{color:var(--t1)}.cs-tldr strong,.cs-tldr b{font-weight:600}
-.cs-opts{display:grid;gap:.6rem}
-.cs-opt{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;padding:.85rem 1rem;border:1px solid var(--border);border-left:3px solid rgba(255,255,255,.18);border-radius:6px}
-.cs-opt.yes{border-left-color:var(--s)}.cs-opt.test{border-left-color:rgba(201,178,255,.55)}
-.cs-opt-name{font-size:.9rem;color:var(--t1);font-weight:600}
-.cs-opt-v{font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);align-self:center;white-space:nowrap}
-.cs-opt.yes .cs-opt-v{color:var(--s)}
-.cs-opt p{grid-column:1/-1;margin:0;font-size:.85rem;color:var(--t2);line-height:1.6}
 @media(max-width:640px){.cs-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.cs-facts>div:nth-child(2n){border-right:0}.cs-facts>div:nth-child(-n+2){border-bottom:1px solid var(--border)}}
 </style>
 </head>
@@ -1884,9 +1877,7 @@ a.cc-cta{text-decoration:none}
     <div class="cv-demo-copy"><strong>Watch Charlie complete a booking</strong><p>From service selection to a confirmed appointment.</p></div>
     <a class="cv-demo-link" href="https://docs.google.com/videos/d/1ODUBoZVEVvevSUnQqDwE0KWQi2xAfvQpcNDs6XvWNaM/edit?usp=sharing" target="_blank" rel="noopener">Watch demo ↗</a>
   </div>
-  <div class="cs-sec cs-new"><span class="cs-lbl">What We Considered</span><div class="cs-opts"><div class="cs-opt no"><div class="cs-opt-name">Let a language model run the whole call</div><span class="cs-opt-v">Not chosen</span><p>Bookings need to be exact: a real slot, a valid pincode, explicit consent.</p></div><div class="cs-opt yes"><div class="cs-opt-name">State machine owns decisions; a model only interprets speech</div><span class="cs-opt-v">Chosen</span><p>Every step is explicit, validated and traceable, while the caller can still speak naturally.</p></div></div></div>
   <div class="cs-sec cs-new"><span class="cs-lbl">What I Did</span><ul class="cs-rl"><li>Designed the booking flow and the state machine</li><li>Built it end to end: FastAPI, SQLite, voice APIs</li><li>Recorded a full booking demo</li></ul></div>
-  <div class="cs-sec cs-new cs-retro" data-draft="true"><span class="cs-lbl">What I&#39;d Do Differently</span><p class="cs-p">Put Charlie in front of real callers sooner. A prototype proves the flow, not how the voice feels to someone who&#39;d rather call.</p></div>
 </article>
 <article class="case" id="case-detail-1">
       <div class="cs-hd">
@@ -2185,7 +2176,6 @@ a.cc-cta{text-decoration:none}
         <div><div class="cs-callout-lbl">Evidence</div><p>75% of customers googled out-of-range values the moment a report arrived. We replaced that anxious searching with plain-language context and an optional route to care.</p></div>
       </div>
   <div class="cs-sec cs-new"><span class="cs-lbl">What I Did</span><ul class="cs-rl"><li>Researched why customers weren&#39;t using Health Files</li><li>Scoped the OCR → LOINC pipeline by Pareto</li><li>Shipped plain-English parameter explanations with history trends</li><li>Surfaced health-service recommendations inside the report (₹7L MRR)</li></ul></div>
-  <div class="cs-sec cs-new cs-retro" data-draft="true"><span class="cs-lbl">What I&#39;d Do Differently</span><p class="cs-p">Test the plain-English explanations with doctors as well as customers before scaling beyond the top packages.</p></div>
 </article>
 
 <article class="case" id="case-detail-4">
@@ -2304,7 +2294,6 @@ a.cc-cta{text-decoration:none}
         <p class="cs-p">More clicks on the reordered listings lifted overall conversion, which drove the revenue gain.</p>
       </div>
   <div class="cs-sec cs-new"><span class="cs-lbl">What I Did</span><ul class="cs-rl"><li>Identified the signals patients weigh, from behavioural data and interviews</li><li>Designed the two-layer scoring model and the Fair Fees Index</li><li>Led the profile-quality clean-up across the directory</li><li>Made the call to keep gender out of the score</li></ul></div>
-  <div class="cs-sec cs-new cs-retro" data-draft="true"><span class="cs-lbl">What I&#39;d Do Differently</span><p class="cs-p">Treat the 45/35/20 weights as an experiment from launch: A/B them against alternatives instead of shipping one hypothesis.</p></div>
 </article>
 </div>
 

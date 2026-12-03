@@ -151,7 +151,7 @@ body.case-page-body{min-height:100vh;padding:clamp(1rem,4vw,3rem) clamp(.75rem,3
   </div>
   <dl class="cs-facts cs-new"><div><dt>Role</dt><dd>Product + build</dd></div><div><dt>Type</dt><dd>Independent project</dd></div><div><dt>Stack</dt><dd>FastAPI · SQLite · Voice APIs</dd></div><div><dt>Status</dt><dd>Prototype</dd></div></dl>
   <div class="cs-sec cs-tldr cs-new"><span class="cs-lbl">TL;DR</span><ul class="cs-rl"><li>Some customers would rather call than use an app to book a home eye test or frame trial.</li><li>Charlie is a voice agent; a deterministic state machine owns every booking decision.</li><li>Working prototype with a recorded end-to-end booking demo.</li></ul></div>
-  <div class="case-toc" role="navigation" aria-label="On this page"><span>On this page</span><ol><li><a href="#problem-statement">Problem statement</a></li><li><a href="#the-booking-flow">The booking flow</a></li><li><a href="#how-charlie-works">How Charlie works</a></li><li><a href="#where-charlie-fits-next">Where Charlie fits next</a></li><li><a href="#what-we-considered">What We Considered</a></li><li><a href="#what-i-did">What I Did</a></li><li><a href="#what-i-d-do-differently">What I&#39;d Do Differently</a></li></ol></div>
+  <div class="case-toc" role="navigation" aria-label="On this page"><span>On this page</span><ol><li><a href="#problem-statement">Problem statement</a></li><li><a href="#the-booking-flow">The booking flow</a></li><li><a href="#how-charlie-works">How Charlie works</a></li><li><a href="#where-charlie-fits-next">Where Charlie fits next</a></li><li><a href="#what-i-did">What I Did</a></li></ol></div>
 
 
   <div class="cs-sec">
@@ -171,6 +171,7 @@ body.case-page-body{min-height:100vh;padding:clamp(1rem,4vw,3rem) clamp(.75rem,3
     <div class="cv-flow-step"><span class="cv-flow-node">05</span><strong>Learn from demand</strong><p>Uncovered areas can join a waitlist.</p></div>
   </div>
 
+  <aside class="case-mid-cta" aria-label="Get in touch"><span>Working on a similar problem?</span><a href="https://www.linkedin.com/in/kapoor-prerna/" target="_blank" rel="noopener" data-cta="case-mid-cta">Let&#8217;s talk &#8599;</a></aside>
   <div class="cs-sec">
     <span class="cs-lbl" id="how-charlie-works">How Charlie works</span>
     <p class="cs-p">A deterministic state machine owns every booking decision. An optional model only helps interpret what the caller just said.</p>
@@ -185,7 +186,6 @@ body.case-page-body{min-height:100vh;padding:clamp(1rem,4vw,3rem) clamp(.75rem,3
     <div class="cv-system-node"><div class="cv-service-icons" aria-label="Booking API and database"><span class="cv-service-icon">API</span><span class="cv-service-arrow" aria-hidden="true">→</span><span class="cv-service-icon">DB</span></div><h4>Booking services</h4><p>Check, slot, confirm</p></div>
   </div>
 
-  <aside class="case-mid-cta" aria-label="Get in touch"><span>Working on a similar problem?</span><a href="https://www.linkedin.com/in/kapoor-prerna/" target="_blank" rel="noopener" data-cta="case-mid-cta">Let&#8217;s talk &#8599;</a></aside>
   <div class="cs-sec">
     <span class="cs-lbl" id="where-charlie-fits-next">Where Charlie fits next</span>
     <p class="cs-p">The same pattern fits any app where a customer must complete a real-world task and would prefer a guided, phone-first route.</p>
@@ -201,9 +201,7 @@ body.case-page-body{min-height:100vh;padding:clamp(1rem,4vw,3rem) clamp(.75rem,3
     <div class="cv-demo-copy"><strong>Watch Charlie complete a booking</strong><p>From service selection to a confirmed appointment.</p></div>
     <a class="cv-demo-link" href="https://docs.google.com/videos/d/1ODUBoZVEVvevSUnQqDwE0KWQi2xAfvQpcNDs6XvWNaM/edit?usp=sharing" target="_blank" rel="noopener">Watch demo ↗</a>
   </div>
-  <div class="cs-sec cs-new"><span class="cs-lbl" id="what-we-considered">What We Considered</span><div class="cs-opts"><div class="cs-opt no"><div class="cs-opt-name">Let a language model run the whole call</div><span class="cs-opt-v">Not chosen</span><p>Bookings need to be exact: a real slot, a valid pincode, explicit consent.</p></div><div class="cs-opt yes"><div class="cs-opt-name">State machine owns decisions; a model only interprets speech</div><span class="cs-opt-v">Chosen</span><p>Every step is explicit, validated and traceable, while the caller can still speak naturally.</p></div></div></div>
   <div class="cs-sec cs-new"><span class="cs-lbl" id="what-i-did">What I Did</span><ul class="cs-rl"><li>Designed the booking flow and the state machine</li><li>Built it end to end: FastAPI, SQLite, voice APIs</li><li>Recorded a full booking demo</li></ul></div>
-  <div class="cs-sec cs-new cs-retro" data-draft="true"><span class="cs-lbl" id="what-i-d-do-differently">What I&#39;d Do Differently</span><p class="cs-p">Put Charlie in front of real callers sooner. A prototype proves the flow, not how the voice feels to someone who&#39;d rather call.</p></div>
 </article>
   </div>
 </main>

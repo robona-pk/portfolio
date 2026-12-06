@@ -1,5 +1,7 @@
 # Prerna Kapoor — Growth & Adoption Product Manager
 
+**Live site:** [prernakapoor.site](https://www.prernakapoor.site/?utm_source=github&utm_medium=readme&utm_campaign=evergreen&utm_content=portfolio_repo)
+
 Growth & Adoption Product Manager with 5+ years of experience building and scaling digital products across **activation, conversion, retention, customer experience, and revenue growth**.
 
 I focus on the moments where high-intent users disengage: an abandoned booking, an unclear choice, an unread report, or a post-purchase issue. I use customer research, behavioural data, and fast experiments to turn those moments into durable product-growth loops.

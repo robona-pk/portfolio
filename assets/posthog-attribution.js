@@ -14,7 +14,7 @@
  *   source  = LinkedIn, Google, ChatGPT, Perplexity, GitHub, Resume, Direct, ...
  *             (UTM source wins; otherwise the referring site; unknown sites
  *             keep their domain so nothing is hidden)
- *   channel = Social, Search, AI, Email, Owned, Referral, Direct
+ *   channel = Social, Search, AI, Email, Owned, Content, Job search, Offline, Referral, Direct
  *
  * The session_ prefix keeps these from colliding with the utm_* / $referrer
  * properties posthog-js already manages. Missing values are null, and an empty
@@ -56,7 +56,10 @@
     [/^(email|gmail|mail|signature|outlook)/, 'Email'], [/^(chatgpt|openai)/, 'ChatGPT'],
     [/^perplexity/, 'Perplexity'], [/^gemini/, 'Gemini'], [/^(claude|anthropic)/, 'Claude'],
     [/^copilot/, 'Copilot'], [/^google/, 'Google'], [/^bing/, 'Bing'],
-    [/^whatsapp/, 'WhatsApp'], [/^(twitter|x$|x\.com)/, 'X'], [/^(naukri|instahyre|wellfound|cutshort)/, 'Job board']
+    [/^whatsapp/, 'WhatsApp'], [/^(twitter|x$|x\.com)/, 'X'],
+    [/^(job_application|naukri|instahyre|wellfound|cutshort)/, 'Job application'],
+    [/^medium/, 'Medium'], [/^substack/, 'Substack'], [/^(hackernews|hn$)/, 'Hacker News'],
+    [/^topmate/, 'Topmate'], [/^(meetup|talk)/, 'Meetup']
   ];
   var REF_DOMAINS = [
     [/(^|\.)linkedin\.com$|^lnkd\.in$|^com\.linkedin\./, 'LinkedIn'],
@@ -67,13 +70,16 @@
     [/(^|\.)chatgpt\.com$|^chat\.openai\.com$/, 'ChatGPT'], [/(^|\.)perplexity\.ai$/, 'Perplexity'],
     [/(^|\.)claude\.ai$/, 'Claude'], [/^copilot\.microsoft\.com$/, 'Copilot'],
     [/(^|\.)github\.com$/, 'GitHub'], [/^t\.co$|(^|\.)x\.com$|(^|\.)twitter\.com$/, 'X'],
-    [/whatsapp/, 'WhatsApp'], [/(^|\.)naukri\.com$|(^|\.)instahyre\.com$|(^|\.)wellfound\.com$/, 'Job board']
+    [/whatsapp/, 'WhatsApp'], [/(^|\.)naukri\.com$|(^|\.)instahyre\.com$|(^|\.)wellfound\.com$/, 'Job application'],
+    [/(^|\.)medium\.com$/, 'Medium'], [/(^|\.)substack\.com$/, 'Substack'], [/^news\.ycombinator\.com$/, 'Hacker News'],
+    [/(^|\.)topmate\.io$/, 'Topmate']
   ];
   var CHANNELS = {
     LinkedIn: 'Social', X: 'Social', WhatsApp: 'Social',
     Google: 'Search', Bing: 'Search', DuckDuckGo: 'Search',
     ChatGPT: 'AI', Perplexity: 'AI', Gemini: 'AI', Claude: 'AI', Copilot: 'AI',
-    Email: 'Email', GitHub: 'Owned', Resume: 'Owned', 'Job board': 'Referral', Direct: 'Direct'
+    Email: 'Email', GitHub: 'Owned', Resume: 'Owned', Topmate: 'Owned', 'Job application': 'Job search',
+    Medium: 'Content', Substack: 'Content', 'Hacker News': 'Social', Meetup: 'Offline', Direct: 'Direct'
   };
   function classify(utmSource, referringDomain) {
     var src = null;

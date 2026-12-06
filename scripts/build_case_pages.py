@@ -237,7 +237,6 @@ def build_page(case, article, posthog, highlight_fn, fonts_link):
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Prerna Kapoor">
-<meta property="og:url" content="{url}">
 <meta property="og:title" content="{e(case['title'])} — Prerna Kapoor">
 <meta property="og:description" content="{e(case['description'])}">
 <meta property="og:image" content="{OG_IMAGE}">

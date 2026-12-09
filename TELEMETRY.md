@@ -197,11 +197,11 @@ The "Friday Mode" amp knob in the nav plays Tame Impala's "Feels Like We Only Go
 
 **Scroll depth: Friday Mode vs not.** Trends insight on `scroll_depth_reached`, unique users, breakdown by `depth`, then by `friday_mode_used`. Or a funnel: `$pageview` → `scroll_depth_reached` (depth = 50) → (depth = 100), broken down by `friday_mode_used`.
 
-## Running visitor count (footer)
+## Running visit count (footer)
 
-The footer shows the number of unique visitors to prernakapoor.site, refreshed once a day.
+The footer shows the number of visits (PostHog sessions) to prernakapoor.site, refreshed once a day.
 
-- `api/visitors.js` runs one HogQL query against PostHog: distinct `distinct_id`s with a `$pageview` on `prernakapoor.site` or `www.prernakapoor.site`, up to the most recent IST midnight. Preprod, preview and local traffic are not counted.
+- `api/visitors.js` runs one HogQL query against PostHog: distinct `$session_id`s with a `$pageview` on `prernakapoor.site` or `www.prernakapoor.site`, up to the most recent IST midnight. Preprod, preview and local traffic are not counted.
 - Vercel's CDN caches the answer until the next IST midnight, so PostHog is queried about once a day.
 - Server-side Vercel env vars (Production and Preview): `POSTHOG_PERSONAL_API_KEY` (personal API key, `query:read` scope only) and `POSTHOG_PROJECT_ID`. Until both are set, the endpoint returns 503 and the footer stays empty.
-- "Unique visitor" means a browser, so one person on two devices counts twice, and clearing cookies starts a new visitor.
+- A visit is a PostHog session: it ends after 30 minutes of inactivity, so one person returning later counts as a new visit.

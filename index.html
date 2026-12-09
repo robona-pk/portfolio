@@ -2457,19 +2457,19 @@ a.cc-cta{text-decoration:none}
   <div class="foot-in"><p>&#169; 2026 PRERNA KAPOOR &#183; PRODUCT MANAGER &#183; BENGALURU</p><p class="foot-visits" id="footVisits" hidden></p></div>
 </footer>
 <script>
-/* Running visitor count (preprod): unique visitors to prernakapoor.site, refreshed daily via /api/visitors */
+/* Running visit count (preprod): visits (sessions) to prernakapoor.site, refreshed daily via /api/visitors */
 (function () {
   var el = document.getElementById('footVisits');
   if (!el || !window.fetch) return;
   fetch('/api/visitors').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-    if (!d || !(d.visitors > 0)) return;
+    if (!d || !(d.visits > 0)) return;
     var since = '';
     if (d.since) {
       var dt = new Date(d.since + 'T00:00:00');
       if (!isNaN(dt)) since = ' since ' + dt.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
     }
-    el.innerHTML = '<span class="fv-dot" aria-hidden="true"></span><b>' + Number(d.visitors).toLocaleString('en-IN') + '</b> visitors' + since + ' &#183; updated daily';
-    if (d.asOf) el.title = 'Unique visitors up to ' + d.asOf + ' (IST)';
+    el.innerHTML = '<span class="fv-dot" aria-hidden="true"></span><b>' + Number(d.visits).toLocaleString('en-IN') + '</b> visits' + since + ' &#183; updated daily';
+    if (d.asOf) el.title = 'Visits up to ' + d.asOf + ' (IST)';
     el.hidden = false;
   }).catch(function () {});
 })();

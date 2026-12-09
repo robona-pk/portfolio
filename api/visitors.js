@@ -1,4 +1,4 @@
-// Running count of unique visitors to prernakapoor.site, refreshed once a day.
+// Running count of visits (sessions) to prernakapoor.site, refreshed once a day.
 //
 // The count comes from PostHog (the same project the site already reports to)
 // and covers every day up to the most recent IST midnight. Vercel's CDN holds
@@ -38,17 +38,18 @@ export default async function handler(req, res) {
   const cutoff = lastIstMidnight(now);
   const hosts = PRODUCTION_HOSTS.map(host => `'${host}'`).join(', ');
   const query = `
-    SELECT count(DISTINCT distinct_id) AS visitors, min(timestamp) AS first_seen
+    SELECT count(DISTINCT properties.$session_id) AS visits, min(timestamp) AS first_seen
     FROM events
     WHERE event = '$pageview'
       AND properties.$host IN (${hosts})
+      AND properties.$session_id IS NOT NULL
       AND timestamp < fromUnixTimestamp(${cutoff})`;
 
   try {
     const response = await fetch(`${POSTHOG_APP_HOST}/api/projects/${projectId}/query/`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-      body: JSON.stringify({ query: { kind: 'HogQLQuery', query }, name: 'portfolio_visitor_count' }),
+      body: JSON.stringify({ query: { kind: 'HogQLQuery', query }, name: 'portfolio_visit_count' }),
       signal: AbortSignal.timeout(15000)
     });
     if (!response.ok) {
@@ -56,15 +57,15 @@ export default async function handler(req, res) {
       return res.status(502).json({ error: 'Visitor count is unavailable.' });
     }
     const payload = await response.json();
-    const [visitors, firstSeen] = payload?.results?.[0] || [];
-    const count = Number(visitors);
+    const [visits, firstSeen] = payload?.results?.[0] || [];
+    const count = Number(visits);
     if (!Number.isFinite(count)) return res.status(502).json({ error: 'Visitor count is unavailable.' });
 
     const ttl = cutoff + 86400 + REFRESH_GRACE_SECONDS - now;
     res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
     res.setHeader('Vercel-CDN-Cache-Control', `public, s-maxage=${ttl}, stale-while-revalidate=86400`);
     return res.status(200).json({
-      visitors: count,
+      visits: count,
       since: firstSeen ? String(firstSeen).slice(0, 10) : null,
       asOf: istDate(cutoff - 1)
     });

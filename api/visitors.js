@@ -35,6 +35,21 @@ export default async function handler(req, res) {
   }
 
   const now = Math.floor(Date.now() / 1000);
+
+  // TEMP preview-only diagnostic: visits by place.
+  if (process.env.VERCEL_ENV === 'preview' && req.query?.diag === 'geo') {
+    const q = `SELECT properties.$geoip_country_name AS country, properties.$geoip_city_name AS city,
+                 count(DISTINCT properties.$session_id) AS visits, count(DISTINCT distinct_id) AS people,
+                 min(timestamp) AS first_visit, max(timestamp) AS last_visit
+               FROM events WHERE event = '$pageview' AND properties.$host = 'www.prernakapoor.site'
+               GROUP BY country, city ORDER BY visits DESC LIMIT 80`;
+    const r = await fetch(`${POSTHOG_APP_HOST}/api/projects/${projectId}/query/`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+      body: JSON.stringify({ query: { kind: 'HogQLQuery', query: q } })
+    });
+    const j = await r.json().catch(() => ({}));
+    return res.status(r.status).json({ columns: j.columns, results: j.results, error: j.error || j.detail });
+  }
   const cutoff = lastIstMidnight(now);
   const hosts = PRODUCTION_HOSTS.map(host => `'${host}'`).join(', ');
   const query = `

@@ -1,5 +1,6 @@
 /* Mission log easter egg.
-   Open it by clicking the planet logo, or by typing "orbit".
+   Unlock it by catching the shooting star that crosses the hero, clicking the
+   planet logo, or typing "orbit".
    Shows where the portfolio has been read (coverage only, no counts) and how
    cheaply Mira runs. Data comes from /api/orbit (PostHog, refreshed daily).
    Nothing loads until the egg is opened: the map JSON and stats are fetched then. */
@@ -202,9 +203,103 @@
   function retireHints() {
     found = true;
     try { localStorage.setItem(FOUND_KEY, '1'); } catch (e) {}
-    document.querySelectorAll('.egg-sat, .egg-hint').forEach(n => n.remove());
+    document.querySelectorAll('.egg-sat, .egg-hint, .egg-shoot, .egg-shoot-tip').forEach(n => n.remove());
+    stopShooting();
   }
+
+  /* Mini game: catch the shooting star. While the hero is on screen, a gold star
+     streaks across it every few seconds with a prompt. Catching it opens the
+     mission log. Stops after the egg is found or after a few passes. */
+  const SHOOT_CSS = `
+  .egg-shoot{position:fixed;left:0;top:0;z-index:850;width:52px;height:52px;margin:-26px 0 0 -26px;padding:0;border:0;background:transparent;cursor:pointer;color:#F2C46D;font-size:26px;line-height:52px;text-align:center;text-shadow:0 0 10px rgba(242,196,109,.95),0 0 24px rgba(242,196,109,.6);will-change:transform;-webkit-tap-highlight-color:transparent}
+  .egg-shoot::after{content:"";position:absolute;top:50%;left:50%;width:130px;height:2px;margin-top:-1px;transform-origin:0 50%;transform:rotate(var(--tail,0deg));background:linear-gradient(90deg,rgba(242,196,109,.75),rgba(242,196,109,0));border-radius:2px;pointer-events:none}
+  .egg-shoot:focus-visible{outline:2px solid #F2C46D;outline-offset:2px;border-radius:50%}
+  .egg-shoot.caught{animation:eggPop .45s ease-out forwards}
+  @keyframes eggPop{to{transform:var(--at) scale(2.4);opacity:0}}
+  .egg-shoot-tip{position:fixed;left:50%;top:84px;z-index:850;transform:translate(-50%,-8px);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--t1);background:rgba(14,10,30,.85);border:1px solid rgba(242,196,109,.45);border-radius:999px;padding:.45rem .95rem;box-shadow:0 8px 30px rgba(0,0,0,.35);white-space:nowrap}
+  .egg-shoot-tip b{color:#F2C46D}
+  .egg-shoot-tip.on{opacity:1;transform:translate(-50%,0)}
+  @media(max-width:640px){.egg-shoot-tip{top:108px;font-size:.62rem;letter-spacing:.1em}}
+  `;
+  let shootTimer = null, shootAnim = null, passes = 0, heroVisible = true, shootEl = null, tipEl = null;
+  const MAX_PASSES = 8, FIRST_DELAY = 3500, GAP = 6500, FLIGHT_MS = 5200;
+  const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function stopShooting() {
+    clearTimeout(shootTimer); shootTimer = null;
+    if (shootAnim) { try { shootAnim.cancel(); } catch (e) {} shootAnim = null; }
+  }
+  function hideStar() {
+    if (shootEl) shootEl.style.visibility = 'hidden';
+    if (tipEl) tipEl.classList.remove('on');
+  }
+  function schedule(delay) {
+    clearTimeout(shootTimer);
+    if (found || passes >= MAX_PASSES) return;
+    shootTimer = setTimeout(fly, delay);
+  }
+  function fly() {
+    if (found || !heroVisible || document.hidden || (overlay && !overlay.hidden)) return schedule(GAP);
+    passes++;
+    const vw = innerWidth, vh = innerHeight;
+    const fromRight = passes % 2 === 1;
+    const x0 = fromRight ? vw + 40 : -40, x1 = fromRight ? -40 : vw + 40;
+    const y0 = vh * (0.2 + Math.random() * 0.08), y1 = vh * (0.42 + Math.random() * 0.1);
+    const angle = Math.atan2(y0 - y1, x0 - x1) * 180 / Math.PI; // tail points back along the path
+    shootEl.style.setProperty('--tail', angle + 'deg');
+    shootEl.classList.remove('caught');
+    shootEl.style.visibility = 'visible';
+    tipEl.classList.add('on');
+    shootAnim = shootEl.animate([
+      { transform: `translate(${x0}px, ${y0}px)` },
+      { transform: `translate(${x1}px, ${y1}px)` }
+    ], { duration: FLIGHT_MS, easing: 'linear', fill: 'forwards' });
+    shootAnim.onfinish = () => { hideStar(); schedule(GAP); };
+    if (passes === 1) track('easter_egg_teased', { egg: 'mission_log', teaser: 'shooting_star' });
+  }
+  function catchStar() {
+    if (!shootAnim) return;
+    const m = new DOMMatrixReadOnly(getComputedStyle(shootEl).transform);
+    shootAnim.cancel(); shootAnim = null;
+    shootEl.style.transform = `translate(${m.m41}px, ${m.m42}px)`;
+    shootEl.style.setProperty('--at', `translate(${m.m41}px, ${m.m42}px)`);
+    shootEl.classList.add('caught');
+    tipEl.classList.remove('on');
+    setTimeout(() => open('shooting_star'), 280);
+  }
+  function startShooting() {
+    if (found) return;
+    const st = document.createElement('style'); st.textContent = SHOOT_CSS; document.head.appendChild(st);
+    shootEl = document.createElement('button');
+    shootEl.type = 'button'; shootEl.className = 'egg-shoot';
+    shootEl.setAttribute('aria-label', 'Catch the shooting star to unlock the mission log');
+    shootEl.textContent = '✦';
+    shootEl.style.visibility = 'hidden';
+    shootEl.addEventListener('click', catchStar);
+    tipEl = document.createElement('div');
+    tipEl.className = 'egg-shoot-tip'; tipEl.setAttribute('aria-hidden', 'true');
+    tipEl.innerHTML = '<b>&#10022;</b> Catch the shooting star to unlock a secret';
+    document.body.append(shootEl, tipEl);
+    if (reduceMotion) {
+      // No flying: park the star in the hero and keep the prompt visible.
+      shootEl.style.visibility = 'visible';
+      shootEl.style.transform = `translate(${innerWidth * 0.62}px, ${innerHeight * 0.3}px)`;
+      shootAnim = { cancel() {} };
+      tipEl.classList.add('on');
+      return;
+    }
+    const hero = document.getElementById('hero');
+    if (hero && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => {
+        heroVisible = e.isIntersecting && e.intersectionRatio > 0.35;
+        if (!heroVisible && shootAnim) { shootAnim.cancel(); shootAnim = null; hideStar(); schedule(GAP); }
+      }, { threshold: [0, 0.35, 0.6] }).observe(hero);
+    }
+    schedule(FIRST_DELAY);
+  }
+
   addHints();
+  startShooting();
 
   // Trigger 1: one click on the planet logo.
   if (logo) {

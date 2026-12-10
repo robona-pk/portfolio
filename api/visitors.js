@@ -35,45 +35,6 @@ export default async function handler(req, res) {
   }
 
   const now = Math.floor(Date.now() / 1000);
-
-  // TEMP preview-only diagnostic: Mira and site metrics, fixed queries only.
-  if (process.env.VERCEL_ENV === 'preview' && req.query?.diag) {
-    const H = "properties.$host = 'www.prernakapoor.site'";
-    const Q = {
-      mira: `SELECT count() AS questions, count(DISTINCT properties.$session_id) AS sessions, count(DISTINCT distinct_id) AS askers,
-               countIf(properties.fallback = true) AS fallbacks, quantile(0.5)(toFloat(properties.total_latency_ms)) AS p50_ms,
-               sum(toFloat(properties.estimated_cost_usd)) AS cost, min(timestamp) AS first
-             FROM events WHERE event = 'portfolio_assistant_response' AND ${H}`,
-      modes: `SELECT properties.answer_mode AS m, properties.security_mode AS sm, count() FROM events
-              WHERE event = 'portfolio_assistant_response' AND ${H} GROUP BY m, sm ORDER BY count() DESC`,
-      helpful: `SELECT event, properties.helpfulness_rating AS r, properties.feedback_reason AS fr, count() FROM events
-                WHERE event IN ('portfolio_assistant_helpfulness','portfolio_assistant_feedback_reason') AND ${H} GROUP BY event, r, fr`,
-      questions: `SELECT lower(trim(properties.user_question)) AS q, count() AS n FROM events
-                  WHERE event = 'portfolio_assistant_response' AND ${H} GROUP BY q ORDER BY n DESC LIMIT 60`,
-      conv: `SELECT properties.conversion_type AS t, properties.assistant_request_id IS NOT NULL AS after_mira,
-               count() AS n, count(DISTINCT properties.$session_id) AS s FROM events
-             WHERE event = 'portfolio_conversion' AND ${H} GROUP BY t, after_mira`,
-      site: `SELECT count(DISTINCT properties.$session_id) AS visits,
-               count(DISTINCT if(event='portfolio_assistant_response', properties.$session_id, NULL)) AS mira_visits,
-               count(DISTINCT if(event='amp_turned_on', properties.$session_id, NULL)) AS friday_visits,
-               count(DISTINCT if(event='case_study_opened', properties.$session_id, NULL)) AS case_visits,
-               count(DISTINCT if(event='resume_opened', properties.$session_id, NULL)) AS resume_visits,
-               count(DISTINCT properties.$geoip_country_name) AS countries,
-               count(DISTINCT properties.$geoip_city_name) AS cities
-             FROM events WHERE ${H}`,
-      geo: `SELECT properties.$geoip_country_name AS c, count(DISTINCT properties.$session_id) AS v FROM events
-            WHERE event = '$pageview' AND ${H} GROUP BY c ORDER BY v DESC LIMIT 20`,
-      events: `SELECT event, count() FROM events WHERE ${H} GROUP BY event ORDER BY count() DESC LIMIT 40`
-    };
-    const q = Q[String(req.query.diag)];
-    if (!q) return res.status(400).json({ error: 'unknown' });
-    const r = await fetch(`${POSTHOG_APP_HOST}/api/projects/${projectId}/query/`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-      body: JSON.stringify({ query: { kind: 'HogQLQuery', query: q } })
-    });
-    const j = await r.json().catch(() => ({}));
-    return res.status(r.status).json({ columns: j.columns, results: j.results, error: j.error || j.detail });
-  }
   const cutoff = lastIstMidnight(now);
   const hosts = PRODUCTION_HOSTS.map(host => `'${host}'`).join(', ');
   const query = `

@@ -40,6 +40,20 @@ export default async function handler(req, res) {
   if (!apiKey || !/^\d+$/.test(projectId)) return res.status(503).json({ error: 'Not configured.' });
 
   const now = Math.floor(Date.now() / 1000);
+
+  // TEMP preview-only diagnostic: what do non-interacting sessions look like?
+  if (process.env.VERCEL_ENV === 'preview' && req.query?.diag === 'bots') {
+    const rows = await hogql(projectId, apiKey, `
+      SELECT country, city, browser, os, ua, count() AS sessions, min(first) AS first_seen, max(first) AS last_seen
+      FROM (
+        SELECT properties.$session_id AS sid, any(properties.$geoip_country_code) AS country, any(properties.$geoip_city_name) AS city,
+               any(properties.$browser) AS browser, any(properties.$os) AS os, any(substring(properties.$raw_user_agent, 1, 90)) AS ua,
+               min(timestamp) AS first, max(if(event IN ${ENGAGED_EVENTS}, 1, 0)) AS eng
+        FROM events WHERE properties.$host IN ${HOSTS} GROUP BY sid)
+      WHERE eng = 0
+      GROUP BY country, city, browser, os, ua ORDER BY sessions DESC LIMIT 60`);
+    return res.status(200).json(rows);
+  }
   const cutoff = lastIstMidnight(now);
   const window = `properties.$host IN ${HOSTS} AND timestamp < fromUnixTimestamp(${cutoff})`;
 

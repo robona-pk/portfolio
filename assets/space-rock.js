@@ -1,5 +1,5 @@
 /* Space rock: the amp knob plays the Friday Mode song
-   (official video, YouTube privacy-enhanced player) and the page moves with it.
+   (official video, standard YouTube embed player) and the page moves with it.
    Performance rules: nothing runs per frame in JS. All motion is CSS animation on
    transform/opacity only, so scrolling stays smooth. YouTube loads on first click only. */
 (() => {
@@ -136,7 +136,7 @@
     loading = true;
     window.onYouTubeIframeAPIReady = () => {
       yt = new YT.Player(slot, {
-        host: 'https://www.youtube-nocookie.com',
+        // Standard host on purpose: VEVO refuses the youtube-nocookie player (error 150).
         videoId: VIDEO_ID, width: '100%', height: '100%',
         playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1, loop: 1, playlist: VIDEO_ID },
         events: {

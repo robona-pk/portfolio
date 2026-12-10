@@ -175,16 +175,17 @@
   .nav-logo{position:relative}
   .egg-sat{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;transform:rotate(-18deg)}
   .egg-sat i{position:absolute;display:block;animation:eggX 2.6s ease-in-out infinite alternate}
-  .egg-sat i::before{content:"";position:absolute;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#F2C46D;box-shadow:0 0 6px 2px rgba(242,196,109,.7);animation:eggY 2.6s ease-in-out -1.3s infinite alternate}
-  @keyframes eggX{from{transform:translateX(-21px)}to{transform:translateX(21px)}}
-  @keyframes eggY{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+  .egg-sat i::before{content:"✦";position:absolute;left:-7px;top:-9px;width:14px;text-align:center;font-size:14px;line-height:18px;color:#F2C46D;text-shadow:0 0 6px rgba(242,196,109,.95),0 0 14px rgba(242,196,109,.55);animation:eggY 2.6s ease-in-out -1.3s infinite alternate,eggTw 1.3s ease-in-out infinite alternate}
+  @keyframes eggX{from{transform:translateX(-27px)}to{transform:translateX(27px)}}
+  @keyframes eggY{from{transform:translateY(-9px)}to{transform:translateY(9px)}}
+  @keyframes eggTw{from{opacity:.65}to{opacity:1}}
   @media(min-width:641px){.foot-in{padding-right:max(3rem,calc(150px + (1200px - 100vw)/2))}}
   @media(max-width:640px){footer{padding-bottom:7.5rem!important}}
   .egg-hint{margin:0;font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
   .egg-hint b{color:#F2C46D;font-weight:600}
   .egg-hint button{all:unset;cursor:pointer;color:var(--t2);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(242,196,109,.5)}
   .egg-hint button:hover,.egg-hint button:focus-visible{color:var(--t1)}
-  @media(prefers-reduced-motion:reduce){.egg-sat i,.egg-sat i::before{animation:none}.egg-sat i{transform:translateX(18px)}}
+  @media(prefers-reduced-motion:reduce){.egg-sat i,.egg-sat i::before{animation:none}.egg-sat i{transform:translateX(24px)}}
   `;
   function addHints() {
     if (found) return;
@@ -193,7 +194,7 @@
     const foot = document.querySelector('footer .foot-in');
     if (foot) {
       const p = document.createElement('p'); p.className = 'egg-hint';
-      p.innerHTML = '<b>&#10022;</b> Something is orbiting the planet up top &middot; <button type="button">open the mission log</button>';
+      p.innerHTML = '<b>&#10022;</b> A star is orbiting the planet up top &middot; <button type="button">open the mission log</button>';
       p.querySelector('button').addEventListener('click', () => open('footer_hint'));
       foot.appendChild(p);
     }

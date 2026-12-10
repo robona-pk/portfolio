@@ -199,7 +199,7 @@ The "Friday Mode" amp knob in the nav plays Tame Impala's "Feels Like We Only Go
 
 ## Mission log easter egg
 
-Opened by three quick clicks on the planet logo, by typing `orbit`, or from the footer hint. Until a visitor finds it, a small gold satellite orbits the logo and the footer carries a hint; both disappear once found (`localStorage` key `pk-egg-found`). Fires `easter_egg_opened` with `egg: mission_log` and `trigger` (`logo_triple_click`, `typed_orbit` or `footer_hint`).
+Opened by three quick clicks on the planet logo, by typing `orbit`, or from the footer hint. Until a visitor finds it, a glowing gold star orbits the logo and the footer carries a hint; both disappear once found (`localStorage` key `pk-egg-found`). Fires `easter_egg_opened` with `egg: mission_log` and `trigger` (`logo_triple_click`, `typed_orbit` or `footer_hint`).
 
 Data comes from `api/orbit.js`, refreshed daily (CDN cache until the next IST midnight), using the same PostHog env vars as the visit counter:
 

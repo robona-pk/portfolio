@@ -5,7 +5,7 @@
    Nothing loads until the egg is opened: the map JSON and stats are fetched then. */
 (() => {
   const logo = document.querySelector('.nav-logo');
-  let built = false, overlay = null, lastFocus = null, dataPromise = null;
+  let built = false, overlay = null, lastFocus = null;
 
   function track(name, props) {
     try { if (window.posthog && posthog.capture) posthog.capture(name, props); } catch (e) {}
@@ -60,9 +60,9 @@
         <div class="orb-map" id="orbMap" aria-hidden="true"></div>
         <ul class="orb-chips" id="orbChips" aria-label="Countries this portfolio has been seen from"></ul>
         <p class="orb-bots" id="orbBots" hidden></p>
-        <div class="orb-sec" id="orbMira">
+        <div class="orb-sec" id="orbMira" hidden>
           <p class="orb-kicker">Mira, built on a shoestring</p>
-          <div class="orb-hero"><span class="orb-big" id="orbPerDollar">&hellip;</span><span class="orb-big-l">questions answered for every $1</span></div>
+          <div class="orb-hero"><span class="orb-big" id="orbPerDollar">~</span><span class="orb-big-l">questions answered for every $1</span></div>
           <p class="orb-note" id="orbPerQ"></p>
         </div>
       </div>`;
@@ -77,13 +77,9 @@
     built = true;
   }
 
-  function loadData() {
-    if (dataPromise) return dataPromise;
-    const map = fetch('/assets/orbit-map.json').then(r => r.json());
-    const stats = fetch('/api/orbit').then(r => (r.ok ? r.json() : null)).catch(() => null);
-    dataPromise = Promise.all([map, stats]);
-    return dataPromise;
-  }
+  let mapPromise = null, statsPromise = null;
+  function loadMap() { return mapPromise || (mapPromise = fetch('/assets/orbit-map.json').then(r => r.json()).catch(() => null)); }
+  function loadStats() { return statsPromise || (statsPromise = fetch('/api/orbit').then(r => (r.ok ? r.json() : null)).catch(() => null)); }
 
   function flag(code) {
     return String.fromCodePoint(...[...code.toUpperCase()].map(c => 0x1F1E6 + c.charCodeAt(0) - 65));
@@ -121,10 +117,13 @@
 
 
   async function fill() {
-    const [geo, stats] = await loadData().catch(() => [null, null]);
     const mapEl = overlay.querySelector('#orbMap');
     const chips = overlay.querySelector('#orbChips');
+    const statsP = loadStats();
+    const geo = await loadMap();
     if (!geo) { mapEl.innerHTML = '<p class="orb-off">The map is offline right now.</p>'; return; }
+    if (!mapEl.firstChild) mapEl.innerHTML = drawMap(geo, []); // dim map straight away
+    const stats = await statsP;
     const visited = (stats && stats.countries) || [];
     mapEl.innerHTML = drawMap(geo, visited);
     const byName = (a, b) => a.name.localeCompare(b.name);
@@ -141,6 +140,7 @@
     if (!m || !m.questionsPerDollar) { miraSec.hidden = true; return; }
     const perDollar = Math.round(m.questionsPerDollar / 100) * 100;
     overlay.querySelector('#orbPerDollar').textContent = '~' + perDollar.toLocaleString('en-IN');
+    miraSec.hidden = false;
     overlay.querySelector('#orbPerQ').textContent =
       `About $${m.costPerQuestionUsd.toFixed(4)} per answer at paid Gemini rates, across every question asked on the live site.`;
   }

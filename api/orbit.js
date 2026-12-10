@@ -1,8 +1,13 @@
 // Data for the "mission log" easter egg, refreshed once a day.
 //
-// 1. Coverage: countries where someone actually used prernakapoor.site
-//    (scrolled, clicked, opened Mira or a case study). Link-preview bots and
-//    crawlers load the page but never interact, so they are left out.
+// 1. Coverage: every country the live site has been seen from, split into
+//    people and bots. Each visit (PostHog session) is classed as:
+//      own    - Prerna's own Claude agents and Claude browser (user agent contains
+//               "Claude"); left out completely.
+//      bot    - a visit with no interaction that comes from a crawler or
+//               link-preview signature: bot/crawler keywords in the user agent,
+//               a headless Linux desktop browser, or a known cloud data-centre town.
+//      person - everything else, including quick visits with no scrolling.
 // 2. Mira economics: how many questions Mira answers per US$1 of model cost,
 //    using the paid-rate estimate recorded on every live answer.
 //
@@ -12,6 +17,7 @@
 
 const POSTHOG_APP_HOST = 'https://us.posthog.com';
 const HOSTS = "('prernakapoor.site', 'www.prernakapoor.site')";
+const DATA_CENTRE_TOWNS = "('Boydton', 'Ashburn', 'Des Moines', 'Council Bluffs', 'Covington', 'Boardman', 'The Dalles', 'Quincy', 'Falkenstein', 'Frankfurt am Main', 'Santa Clara', 'North Charleston')";
 const ENGAGED_EVENTS = "('scroll_depth_reached', '$autocapture', 'engagement_time', 'portfolio_assistant_opened', 'case_study_opened', 'amp_turned_on')";
 const IST_OFFSET_SECONDS = 5.5 * 3600;
 
@@ -41,28 +47,28 @@ export default async function handler(req, res) {
 
   const now = Math.floor(Date.now() / 1000);
 
-  // TEMP preview-only diagnostic: what do non-interacting sessions look like?
-  if (process.env.VERCEL_ENV === 'preview' && req.query?.diag === 'bots') {
-    const rows = await hogql(projectId, apiKey, `
-      SELECT country, city, browser, os, ua, count() AS sessions, min(first) AS first_seen, max(first) AS last_seen
-      FROM (
-        SELECT properties.$session_id AS sid, any(properties.$geoip_country_code) AS country, any(properties.$geoip_city_name) AS city,
-               any(properties.$browser) AS browser, any(properties.$os) AS os, any(substring(properties.$raw_user_agent, 1, 90)) AS ua,
-               min(timestamp) AS first, max(if(event IN ${ENGAGED_EVENTS}, 1, 0)) AS eng
-        FROM events WHERE properties.$host IN ${HOSTS} GROUP BY sid)
-      WHERE eng = 0
-      GROUP BY country, city, browser, os, ua ORDER BY sessions DESC LIMIT 60`);
-    return res.status(200).json(rows);
-  }
   const cutoff = lastIstMidnight(now);
   const window = `properties.$host IN ${HOSTS} AND timestamp < fromUnixTimestamp(${cutoff})`;
 
   try {
     const [countryRows, miraRows] = await Promise.all([
       hogql(projectId, apiKey, `
-        SELECT properties.$geoip_country_code AS code, any(properties.$geoip_country_name) AS name
-        FROM events
-        WHERE ${window} AND event IN ${ENGAGED_EVENTS} AND properties.$geoip_country_code IS NOT NULL
+        SELECT code, any(name) AS name, countIf(kind = 'person') AS people, countIf(kind = 'bot') AS bots
+        FROM (
+          SELECT code, name,
+                 multiIf(ua ILIKE '%claude%', 'own',
+                         eng = 0 AND (ua ILIKE '%bot%' OR ua ILIKE '%crawl%' OR ua ILIKE '%spider%' OR ua ILIKE '%headless%'
+                                      OR ua ILIKE '%compatible;%' OR ua ILIKE '%X11; Linux x86_64%' OR city IN ${DATA_CENTRE_TOWNS}), 'bot',
+                         'person') AS kind
+          FROM (
+            SELECT properties.$session_id AS sid,
+                   any(properties.$geoip_country_code) AS code, any(properties.$geoip_country_name) AS name,
+                   any(properties.$geoip_city_name) AS city, any(properties.$raw_user_agent) AS ua,
+                   max(if(event IN ${ENGAGED_EVENTS}, 1, 0)) AS eng
+            FROM events
+            WHERE ${window} AND properties.$session_id IS NOT NULL
+            GROUP BY sid))
+        WHERE code IS NOT NULL
         GROUP BY code ORDER BY code`),
       hogql(projectId, apiKey, `
         SELECT count() AS questions,
@@ -73,9 +79,12 @@ export default async function handler(req, res) {
         WHERE ${window} AND event = 'portfolio_assistant_response'`)
     ]);
 
-    const countries = countryRows
-      .filter(([code]) => /^[A-Z]{2}$/.test(String(code || '')))
-      .map(([code, name]) => ({ code, name }));
+    const rows = countryRows.filter(([code]) => /^[A-Z]{2}$/.test(String(code || '')));
+    const countries = rows
+      .filter(([, , people, bots]) => Number(people) > 0 || Number(bots) > 0)
+      .map(([code, name, people]) => ({ code, name, seenBy: Number(people) > 0 ? 'people' : 'bots' }));
+    const botVisits = rows.reduce((sum, r) => sum + Number(r[3] || 0), 0);
+    const botCountries = rows.filter(r => Number(r[3]) > 0).length;
     const [questions = 0, modelCalls = 0, costUsd = 0, medianMs = null] = miraRows[0] || [];
     const q = Number(questions), cost = Number(costUsd);
 
@@ -84,6 +93,7 @@ export default async function handler(req, res) {
     res.setHeader('Vercel-CDN-Cache-Control', `public, s-maxage=${ttl}, stale-while-revalidate=86400`);
     return res.status(200).json({
       countries,
+      bots: { visits: botVisits, countries: botCountries },
       mira: {
         questions: q,
         questionsPerDollar: cost > 0 ? Math.floor(q / cost) : null,

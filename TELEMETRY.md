@@ -203,7 +203,7 @@ Opened by three quick clicks on the planet logo, by typing `orbit`, or from the 
 
 Data comes from `api/orbit.js`, refreshed daily (CDN cache until the next IST midnight), using the same PostHog env vars as the visit counter:
 
-- **Coverage map:** countries (ISO code) where a live-site visitor scrolled, clicked, opened Mira or a case study, or turned on Friday Mode. Page loads with no interaction (link-preview bots, crawlers, data-centre traffic) are excluded. No counts are shown.
+- **Coverage map:** every country the live site has been seen from, no counts per country. Each visit (PostHog session) is classed as *own* (user agent contains "Claude": Prerna's Claude agents and Claude browser; excluded entirely), *bot* (no interaction plus a crawler signature: bot/crawler keywords in the user agent, a headless Linux desktop browser, or a known cloud data-centre town such as Ashburn or Council Bluffs), or *person* (everything else, including quick visits without scrolling). People countries show in lavender, bot-only countries in teal, and the panel shows the total number of bot visits.
 - **Mira cost:** questions per US$1 = live-site `portfolio_assistant_response` count ÷ sum of `estimated_cost_usd` (paid-rate estimate). "Answered without calling the AI model" = share of responses with zero estimated cost. Median `total_latency_ms`.
 
 The dotted map (`assets/orbit-map.json`, ~15 KB) is generated offline from Natural Earth 1:50m country shapes and only loads when the egg is opened.

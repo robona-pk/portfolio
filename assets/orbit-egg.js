@@ -26,6 +26,14 @@
   .orb-map svg{display:block;width:100%;height:auto}
   .orb-map .d{fill:rgba(201,178,255,.13)}
   .orb-map .d.lit{fill:var(--s);opacity:0;animation:orbLit .6s ease forwards}
+  .orb-map .d.lit.bot{fill:var(--p,#6FD3CE)}
+  .orb-key{display:inline-flex;align-items:center;gap:.4rem;margin-right:1rem}
+  .orb-key i{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .orb-key .k-p{background:var(--s)}
+  .orb-key .k-b{background:var(--p,#6FD3CE)}
+  .orb-chips li.bot{border-color:rgba(111,211,206,.35);color:var(--p,#6FD3CE);background:rgba(111,211,206,.06)}
+  .orb-bots{font-size:.8rem;color:var(--t2);margin:.7rem 0 0;line-height:1.5}
+  .orb-bots b{color:var(--p,#6FD3CE);font-weight:600}
   .orb-map .ring{fill:none;stroke:#F2C46D;stroke-width:.35;opacity:.0;transform-box:fill-box;transform-origin:center;animation:orbPing 2.8s ease-out infinite}
   .orb-map .core{fill:#F2C46D}
   @keyframes orbLit{to{opacity:1}}
@@ -37,7 +45,6 @@
   .orb-big{font-family:var(--fs,'Sora',sans-serif);font-size:clamp(2rem,5vw,2.8rem);font-weight:700;color:var(--s);letter-spacing:-.02em;line-height:1}
   .orb-big-l{font-size:.95rem;color:var(--t1);font-weight:500}
   .orb-note{font-size:.78rem;color:var(--t3);margin:.15rem 0 0;line-height:1.5}
-  .orb-foot{margin:1.1rem 0 0;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
   .orb-off{font-size:.8rem;color:var(--t3);margin:.6rem 0 0}
   @media(max-width:640px){.orb-card{padding:1.3rem 1.1rem 1.1rem}}
   @media(prefers-reduced-motion:reduce){.orb-map .ring{animation:none;opacity:.6}.orb-map .d.lit{animation:none;opacity:1}.orb-ov,.orb-card{transition:none}}
@@ -55,15 +62,15 @@
         <button type="button" class="orb-x" aria-label="Close mission log">&times;</button>
         <p class="orb-kicker">&#10022; Mission log &middot; you found it</p>
         <h2 class="orb-h" id="orbTitle">Where this portfolio has landed</h2>
-        <p class="orb-sub">Every lit-up country is somewhere a real person has read this site.</p>
+        <p class="orb-sub"><span class="orb-key"><i class="k-p"></i>Read by people</span><span class="orb-key"><i class="k-b"></i>Found by search, AI and link-preview bots</span></p>
         <div class="orb-map" id="orbMap" aria-hidden="true"></div>
-        <ul class="orb-chips" id="orbChips" aria-label="Countries this portfolio has been read from"></ul>
+        <ul class="orb-chips" id="orbChips" aria-label="Countries this portfolio has been seen from"></ul>
+        <p class="orb-bots" id="orbBots" hidden></p>
         <div class="orb-sec" id="orbMira">
           <p class="orb-kicker">Mira, built on a shoestring</p>
           <div class="orb-hero"><span class="orb-big" id="orbPerDollar">&hellip;</span><span class="orb-big-l">questions answered for every $1</span></div>
           <p class="orb-note" id="orbPerQ"></p>
         </div>
-        <p class="orb-foot">Live-site data &middot; refreshed daily &middot; bots and link previews excluded</p>
       </div>`;
     document.body.appendChild(overlay);
     overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
@@ -90,6 +97,7 @@
 
   function drawMap(geo, visited) {
     const lit = new Set(visited.map(c => c.code));
+    const botOnly = new Set(visited.filter(c => c.seenBy === 'bots').map(c => c.code));
     const step = geo.step, r = step * 0.36;
     let dots = '', litDots = '', n = 0;
     const hasDot = new Set();
@@ -100,7 +108,7 @@
           const x = (start + i) * step + off + step / 2;
           if (lit.has(code)) {
             hasDot.add(code);
-            litDots += `<circle class="d lit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="animation-delay:${(Math.min(n++, 400) * 3)}ms"/>`;
+            litDots += `<circle class="d lit${botOnly.has(code) ? ' bot' : ''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="animation-delay:${(Math.min(n++, 400) * 3)}ms"/>`;
           } else {
             dots += `<circle class="d" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`;
           }
@@ -126,9 +134,17 @@
     if (!geo) { mapEl.innerHTML = '<p class="orb-off">The map is offline right now.</p>'; return; }
     const visited = (stats && stats.countries) || [];
     mapEl.innerHTML = drawMap(geo, visited);
-    chips.innerHTML = visited
-      .slice().sort((a, b) => a.name.localeCompare(b.name))
-      .map(c => `<li><span aria-hidden="true">${flag(c.code)}</span> ${c.name}</li>`).join('');
+    const byName = (a, b) => a.name.localeCompare(b.name);
+    const people = visited.filter(c => c.seenBy !== 'bots').sort(byName);
+    const botsOnly = visited.filter(c => c.seenBy === 'bots').sort(byName);
+    chips.innerHTML = people.map(c => `<li><span aria-hidden="true">${flag(c.code)}</span> ${c.name}</li>`).join('') +
+      botsOnly.map(c => `<li class="bot" title="Found by bots"><span aria-hidden="true">${flag(c.code)}</span> ${c.name}</li>`).join('');
+    const b = stats && stats.bots;
+    if (b && b.visits > 0) {
+      const botsEl = overlay.querySelector('#orbBots');
+      botsEl.innerHTML = `&#129302; Plus <b>${b.visits.toLocaleString('en-IN')} visits</b> from search engines, AI crawlers and link-preview bots across ${b.countries} ${b.countries === 1 ? 'country' : 'countries'}. Someone, somewhere, is indexing this.`;
+      botsEl.hidden = false;
+    }
     const m = stats && stats.mira;
     const miraSec = overlay.querySelector('#orbMira');
     if (!m || !m.questionsPerDollar) { miraSec.hidden = true; return; }

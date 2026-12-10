@@ -196,3 +196,14 @@ The "Friday Mode" amp knob in the nav plays Tame Impala's "Feels Like We Only Go
 **Time in each mode.** Trends on `engagement_time`, math = property sum of `seconds_mode_on` and, as a second series, `seconds_mode_off`. Divide by unique users for per-visitor time.
 
 **Scroll depth: Friday Mode vs not.** Trends insight on `scroll_depth_reached`, unique users, breakdown by `depth`, then by `friday_mode_used`. Or a funnel: `$pageview` → `scroll_depth_reached` (depth = 50) → (depth = 100), broken down by `friday_mode_used`.
+
+## Mission log easter egg
+
+Opened by three quick clicks on the planet logo or by typing `orbit`. Fires `easter_egg_opened` with `egg: mission_log` and `trigger` (`logo_triple_click` or `typed_orbit`).
+
+Data comes from `api/orbit.js`, refreshed daily (CDN cache until the next IST midnight), using the same PostHog env vars as the visit counter:
+
+- **Coverage map:** countries (ISO code) where a live-site visitor scrolled, clicked, opened Mira or a case study, or turned on Friday Mode. Page loads with no interaction (link-preview bots, crawlers, data-centre traffic) are excluded. No counts are shown.
+- **Mira cost:** questions per US$1 = live-site `portfolio_assistant_response` count ÷ sum of `estimated_cost_usd` (paid-rate estimate). "Answered without calling the AI model" = share of responses with zero estimated cost. Median `total_latency_ms`.
+
+The dotted map (`assets/orbit-map.json`, ~15 KB) is generated offline from Natural Earth 1:50m country shapes and only loads when the egg is opened.

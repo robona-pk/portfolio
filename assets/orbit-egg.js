@@ -36,14 +36,10 @@
   .orb-hero{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin:.2rem 0 .2rem}
   .orb-big{font-family:var(--fs,'Sora',sans-serif);font-size:clamp(2rem,5vw,2.8rem);font-weight:700;color:var(--s);letter-spacing:-.02em;line-height:1}
   .orb-big-l{font-size:.95rem;color:var(--t1);font-weight:500}
-  .orb-note{font-size:.78rem;color:var(--t3);margin:.15rem 0 .9rem;line-height:1.5}
-  .orb-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
-  .orb-stat{border:1px solid var(--border);border-radius:12px;padding:.75rem .85rem;background:rgba(201,178,255,.04)}
-  .orb-stat b{display:block;font-family:var(--fs,'Sora',sans-serif);font-size:1.15rem;font-weight:600;color:var(--t1)}
-  .orb-stat span{font-size:.72rem;color:var(--t3);line-height:1.4;display:block;margin-top:.2rem}
+  .orb-note{font-size:.78rem;color:var(--t3);margin:.15rem 0 0;line-height:1.5}
   .orb-foot{margin:1.1rem 0 0;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
   .orb-off{font-size:.8rem;color:var(--t3);margin:.6rem 0 0}
-  @media(max-width:640px){.orb-card{padding:1.3rem 1.1rem 1.1rem}.orb-stats{grid-template-columns:1fr}}
+  @media(max-width:640px){.orb-card{padding:1.3rem 1.1rem 1.1rem}}
   @media(prefers-reduced-motion:reduce){.orb-map .ring{animation:none;opacity:.6}.orb-map .d.lit{animation:none;opacity:1}.orb-ov,.orb-card{transition:none}}
   `;
 
@@ -66,11 +62,6 @@
           <p class="orb-kicker">Mira, built on a shoestring</p>
           <div class="orb-hero"><span class="orb-big" id="orbPerDollar">&hellip;</span><span class="orb-big-l">questions answered for every $1</span></div>
           <p class="orb-note" id="orbPerQ"></p>
-          <div class="orb-stats">
-            <div class="orb-stat"><b id="orbNoModel">&hellip;</b><span>answered without calling the AI model: approved answers and a CDN cache come first</span></div>
-            <div class="orb-stat"><b id="orbSpeed">&hellip;</b><span>median time to an answer</span></div>
-            <div class="orb-stat"><b>0</b><span>databases or paid caches: Vercel&#39;s CDN stores approved answers</span></div>
-          </div>
         </div>
         <p class="orb-foot">Live-site data &middot; refreshed daily &middot; bots and link previews excluded</p>
       </div>`;
@@ -127,10 +118,6 @@
     return `<svg viewBox="0 0 ${geo.w} ${geo.h}" preserveAspectRatio="xMidYMid meet"><defs><filter id="orbGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0.9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>${dots}<g filter="url(#orbGlow)">${litDots}</g>${pings}</svg>`;
   }
 
-  function fmtSpeed(ms) {
-    if (ms == null) return '—';
-    return ms < 1000 ? `${(ms / 1000).toFixed(2)}s` : `${(ms / 1000).toFixed(1)}s`;
-  }
 
   async function fill() {
     const [geo, stats] = await loadData().catch(() => [null, null]);
@@ -149,8 +136,6 @@
     overlay.querySelector('#orbPerDollar').textContent = '~' + perDollar.toLocaleString('en-IN');
     overlay.querySelector('#orbPerQ').textContent =
       `About $${m.costPerQuestionUsd.toFixed(4)} per answer at paid Gemini rates, across every question asked on the live site.`;
-    overlay.querySelector('#orbNoModel').textContent = Math.round(m.answeredWithoutModelShare * 100) + '%';
-    overlay.querySelector('#orbSpeed').textContent = fmtSpeed(m.medianMs);
   }
 
   function open(trigger) {
@@ -163,6 +148,7 @@
     overlay.querySelector('.orb-x').focus();
     fill();
     track('easter_egg_opened', { egg: 'mission_log', trigger });
+    retireHints();
   }
 
   function close() {
@@ -171,6 +157,46 @@
     setTimeout(() => { overlay.hidden = true; }, 220);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
+
+
+  /* Discoverability: a small satellite orbits the planet logo and the footer
+     carries a hint. Both disappear once the visitor has found the egg. */
+  const FOUND_KEY = 'pk-egg-found';
+  let found = false;
+  try { found = localStorage.getItem(FOUND_KEY) === '1'; } catch (e) {}
+  const HINT_CSS = `
+  .nav-logo{position:relative}
+  .egg-sat{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;transform:rotate(-18deg)}
+  .egg-sat i{position:absolute;display:block;animation:eggX 2.6s ease-in-out infinite alternate}
+  .egg-sat i::before{content:"";position:absolute;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#F2C46D;box-shadow:0 0 6px 2px rgba(242,196,109,.7);animation:eggY 2.6s ease-in-out -1.3s infinite alternate}
+  @keyframes eggX{from{transform:translateX(-21px)}to{transform:translateX(21px)}}
+  @keyframes eggY{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+  @media(min-width:641px){.foot-in{padding-right:max(3rem,calc(150px + (1200px - 100vw)/2))}}
+  @media(max-width:640px){footer{padding-bottom:7.5rem!important}}
+  .egg-hint{margin:0;font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
+  .egg-hint b{color:#F2C46D;font-weight:600}
+  .egg-hint button{all:unset;cursor:pointer;color:var(--t2);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(242,196,109,.5)}
+  .egg-hint button:hover,.egg-hint button:focus-visible{color:var(--t1)}
+  @media(prefers-reduced-motion:reduce){.egg-sat i,.egg-sat i::before{animation:none}.egg-sat i{transform:translateX(18px)}}
+  `;
+  function addHints() {
+    if (found) return;
+    const st = document.createElement('style'); st.textContent = HINT_CSS; document.head.appendChild(st);
+    if (logo) { const sat = document.createElement('span'); sat.className = 'egg-sat'; sat.setAttribute('aria-hidden', 'true'); sat.innerHTML = '<i></i>'; logo.appendChild(sat); }
+    const foot = document.querySelector('footer .foot-in');
+    if (foot) {
+      const p = document.createElement('p'); p.className = 'egg-hint';
+      p.innerHTML = '<b>&#10022;</b> Something is orbiting the planet up top &middot; <button type="button">open the mission log</button>';
+      p.querySelector('button').addEventListener('click', () => open('footer_hint'));
+      foot.appendChild(p);
+    }
+  }
+  function retireHints() {
+    found = true;
+    try { localStorage.setItem(FOUND_KEY, '1'); } catch (e) {}
+    document.querySelectorAll('.egg-sat, .egg-hint').forEach(n => n.remove());
+  }
+  addHints();
 
   // Trigger 1: three quick clicks on the planet logo (single clicks still go back to top).
   let clicks = [];

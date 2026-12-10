@@ -26,14 +26,8 @@
   .orb-map svg{display:block;width:100%;height:auto}
   .orb-map .d{fill:rgba(201,178,255,.13)}
   .orb-map .d.lit{fill:var(--s);opacity:0;animation:orbLit .6s ease forwards}
-  .orb-map .d.lit.bot{fill:var(--p,#6FD3CE)}
-  .orb-key{display:inline-flex;align-items:center;gap:.4rem;margin-right:1rem}
-  .orb-key i{width:8px;height:8px;border-radius:50%;display:inline-block}
-  .orb-key .k-p{background:var(--s)}
-  .orb-key .k-b{background:var(--p,#6FD3CE)}
-  .orb-chips li.bot{border-color:rgba(111,211,206,.35);color:var(--p,#6FD3CE);background:rgba(111,211,206,.06)}
   .orb-bots{font-size:.8rem;color:var(--t2);margin:.7rem 0 0;line-height:1.5}
-  .orb-bots b{color:var(--p,#6FD3CE);font-weight:600}
+  .orb-bots b{color:var(--s);font-weight:600}
   .orb-map .ring{fill:none;stroke:#F2C46D;stroke-width:.35;opacity:.0;transform-box:fill-box;transform-origin:center;animation:orbPing 2.8s ease-out infinite}
   .orb-map .core{fill:#F2C46D}
   @keyframes orbLit{to{opacity:1}}
@@ -62,7 +56,7 @@
         <button type="button" class="orb-x" aria-label="Close mission log">&times;</button>
         <p class="orb-kicker">&#10022; Mission log &middot; you found it</p>
         <h2 class="orb-h" id="orbTitle">Where this portfolio has landed</h2>
-        <p class="orb-sub"><span class="orb-key"><i class="k-p"></i>Read by people</span><span class="orb-key"><i class="k-b"></i>Found by search, AI and link-preview bots</span></p>
+        <p class="orb-sub">Every lit-up country is somewhere this site has been seen from.</p>
         <div class="orb-map" id="orbMap" aria-hidden="true"></div>
         <ul class="orb-chips" id="orbChips" aria-label="Countries this portfolio has been seen from"></ul>
         <p class="orb-bots" id="orbBots" hidden></p>
@@ -97,7 +91,6 @@
 
   function drawMap(geo, visited) {
     const lit = new Set(visited.map(c => c.code));
-    const botOnly = new Set(visited.filter(c => c.seenBy === 'bots').map(c => c.code));
     const step = geo.step, r = step * 0.36;
     let dots = '', litDots = '', n = 0;
     const hasDot = new Set();
@@ -108,7 +101,7 @@
           const x = (start + i) * step + off + step / 2;
           if (lit.has(code)) {
             hasDot.add(code);
-            litDots += `<circle class="d lit${botOnly.has(code) ? ' bot' : ''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="animation-delay:${(Math.min(n++, 400) * 3)}ms"/>`;
+            litDots += `<circle class="d lit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="animation-delay:${(Math.min(n++, 400) * 3)}ms"/>`;
           } else {
             dots += `<circle class="d" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`;
           }
@@ -135,10 +128,8 @@
     const visited = (stats && stats.countries) || [];
     mapEl.innerHTML = drawMap(geo, visited);
     const byName = (a, b) => a.name.localeCompare(b.name);
-    const people = visited.filter(c => c.seenBy !== 'bots').sort(byName);
-    const botsOnly = visited.filter(c => c.seenBy === 'bots').sort(byName);
-    chips.innerHTML = people.map(c => `<li><span aria-hidden="true">${flag(c.code)}</span> ${c.name}</li>`).join('') +
-      botsOnly.map(c => `<li class="bot" title="Found by bots"><span aria-hidden="true">${flag(c.code)}</span> ${c.name}</li>`).join('');
+    chips.innerHTML = visited.slice().sort(byName)
+      .map(c => `<li><span aria-hidden="true">${flag(c.code)}</span> ${c.name}</li>`).join('');
     const b = stats && stats.bots;
     if (b && b.visits > 0) {
       const botsEl = overlay.querySelector('#orbBots');

@@ -35,20 +35,6 @@ export default async function handler(req, res) {
   }
 
   const now = Math.floor(Date.now() / 1000);
-
-  // Preview-only diagnostic: visits per host, to see where traffic actually landed.
-  if (process.env.VERCEL_ENV === 'preview' && req.query?.breakdown === '1') {
-    const r = await fetch(`${POSTHOG_APP_HOST}/api/projects/${projectId}/query/`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-      body: JSON.stringify({ query: { kind: 'HogQLQuery', query: `
-        SELECT properties.$host AS host, count(DISTINCT properties.$session_id) AS visits,
-               count(DISTINCT distinct_id) AS visitors, min(timestamp) AS first_seen, max(timestamp) AS last_seen
-        FROM events WHERE event = '$pageview'
-        GROUP BY host ORDER BY visits DESC LIMIT 50` } })
-    });
-    return res.status(r.status).json(await r.json().catch(() => ({})));
-  }
   const cutoff = lastIstMidnight(now);
   const hosts = PRODUCTION_HOSTS.map(host => `'${host}'`).join(', ');
   const query = `

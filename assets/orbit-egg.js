@@ -1,5 +1,5 @@
 /* Mission log easter egg.
-   Open it by clicking the planet logo three times quickly, or by typing "orbit".
+   Open it by clicking the planet logo, or by typing "orbit".
    Shows where the portfolio has been read (coverage only, no counts) and how
    cheaply Mira runs. Data comes from /api/orbit (PostHog, refreshed daily).
    Nothing loads until the egg is opened: the map JSON and stats are fetched then. */
@@ -194,7 +194,7 @@
     const foot = document.querySelector('footer .foot-in');
     if (foot) {
       const p = document.createElement('p'); p.className = 'egg-hint';
-      p.innerHTML = '<b>&#10022;</b> A star is orbiting the planet up top &middot; <button type="button">open the mission log</button>';
+      p.innerHTML = '<b>&#10022;</b> A star is orbiting the planet up top. Click it &middot; <button type="button">open the mission log</button>';
       p.querySelector('button').addEventListener('click', () => open('footer_hint'));
       foot.appendChild(p);
     }
@@ -206,14 +206,9 @@
   }
   addHints();
 
-  // Trigger 1: three quick clicks on the planet logo (single clicks still go back to top).
-  let clicks = [];
+  // Trigger 1: one click on the planet logo.
   if (logo) {
-    logo.addEventListener('click', e => {
-      const now = Date.now();
-      clicks = clicks.filter(t => now - t < 1200).concat(now);
-      if (clicks.length >= 3) { clicks = []; e.preventDefault(); open('logo_triple_click'); }
-    });
+    logo.addEventListener('click', e => { e.preventDefault(); open('logo_click'); });
   }
 
   // Trigger 2: type "orbit" anywhere outside a text field.

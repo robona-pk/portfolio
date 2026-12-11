@@ -3,6 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+/* Always open at the top on reload (unless the link points at a section).
+   The browser's own scroll restoration was landing a few hundred pixels into the hero. */
+(function(){try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash){window.scrollTo(0,0);addEventListener('load',function(){if(!location.hash&&window.scrollY<window.innerHeight)window.scrollTo(0,0);});}}catch(e){}})();
+</script>
 <title>Prerna Kapoor — Growth &amp; Adoption Product Manager</title>
 <meta name="description" content="Prerna Kapoor is a B2C Growth &amp; Adoption Product Manager in Bengaluru with 5 years across e-commerce, health-tech and insurance, improving activation, conversion and retention.">
 <meta name="author" content="Prerna Kapoor">
@@ -2450,7 +2455,7 @@ a.cc-cta{text-decoration:none}
   <div class="foot-in"><p>&#169; 2026 PRERNA KAPOOR &#183; PRODUCT MANAGER &#183; BENGALURU</p></div>
 </footer>
   <script src="assets/space-rock.js?v=2026-11-23.4" defer></script>
-  <script src="assets/orbit-egg.js?v=2026-12-11.3" defer></script>
+  <script src="assets/orbit-egg.js?v=2026-12-11.4" defer></script>
   <script src="assets/mira-facts.js?v=2026-11-06.2"></script>
   <script src="assets/chatbot-knowledge.js?v=2026-11-23.2"></script>
   <script src="assets/eval-dataset.js?v=2026-11-23.1"></script>

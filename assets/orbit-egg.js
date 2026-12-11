@@ -169,9 +169,8 @@
 
   /* Discoverability: a small satellite orbits the planet logo and the footer
      carries a hint. Both disappear once the visitor has found the egg. */
-  const FOUND_KEY = 'pk-egg-found';
   let found = false;
-  try { found = localStorage.getItem(FOUND_KEY) === '1'; } catch (e) {}
+  // The game comes back on every page load; it only stops for the rest of a visit once caught.
   const HINT_CSS = `
   .nav-logo{position:relative}
   .egg-sat{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;transform:rotate(-18deg)}
@@ -202,7 +201,6 @@
   }
   function retireHints() {
     found = true;
-    try { localStorage.setItem(FOUND_KEY, '1'); } catch (e) {}
     document.querySelectorAll('.egg-sat, .egg-hint, .egg-shoot, .egg-shoot-tip').forEach(n => n.remove());
     stopShooting();
   }
@@ -225,8 +223,8 @@
   #hero .egg-shoot-tip .t-short{display:none}
   @media(max-width:640px){#hero .egg-shoot-tip{font-size:.58rem;letter-spacing:.12em}#hero .egg-shoot-tip .t-full{display:none}#hero .egg-shoot-tip .t-short{display:inline}}
   `;
-  let shootTimer = null, shootAnim = null, passes = 0, heroVisible = true, shootEl = null, tipEl = null, heroEl = null;
-  const MAX_PASSES = 8, FIRST_DELAY = 1200, GAP = 4500, FLIGHT_MS = 11000;
+  let shootTimer = null, shootAnim = null, passes = 0, shootEl = null, tipEl = null, heroEl = null;
+  const MAX_PASSES = 8, FIRST_DELAY = 2200, GAP = 4500, FLIGHT_MS = 11000;
   const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // The star orbits the planet at the bottom of the hero: it rises from behind one
@@ -262,9 +260,10 @@
     shootTimer = setTimeout(fly, delay);
   }
   function fly() {
-    if (found || !heroVisible || document.hidden || (overlay && !overlay.hidden)) return schedule(GAP);
+    if (found) return;
     const g = orbitGeometry();
-    if (!g) return schedule(GAP);
+    // Wait (cheaply) until the planet's horizon is actually on screen.
+    if (!g || !planetOnScreen(g) || document.hidden || (overlay && !overlay.hidden)) return schedule(900);
     passes++;
     placeTip(g);
     const rightToLeft = passes % 2 === 1;
@@ -284,6 +283,10 @@
     shootAnim = shootEl.animate(frames, { duration: FLIGHT_MS, easing: 'linear', fill: 'forwards' });
     shootAnim.onfinish = () => { shootAnim = null; hideStar(); schedule(GAP); };
     if (passes === 1) track('easter_egg_teased', { egg: 'mission_log', teaser: 'shooting_star' });
+  }
+  function planetOnScreen(g) {
+    const peak = heroEl.getBoundingClientRect().top + g.cy - g.R;
+    return peak > -20 && peak < innerHeight - 40;
   }
   function placeTip(g) {
     // Sits on the planet, just below the horizon, centred under the orbit's peak.
@@ -334,23 +337,13 @@
       });
       return;
     }
-    // Wait for the planet's entrance animation to settle, then anchor the prompt to
-    // the horizon and only fly while that spot is on screen.
-    let tries = 0;
-    const arm = () => {
-      const g0 = orbitGeometry();
-      if (!g0) { if (++tries < 8) setTimeout(arm, 700); return; }
-      placeTip(g0);
-      if (!('IntersectionObserver' in window)) { heroVisible = true; schedule(FIRST_DELAY); return; }
-      heroVisible = false;
-      new IntersectionObserver(([e]) => {
-        const was = heroVisible;
-        heroVisible = e.isIntersecting;
-        if (!heroVisible && shootAnim) { shootAnim.cancel(); shootAnim = null; hideStar(); }
-        if (heroVisible && !was && !shootAnim) schedule(passes ? 900 : FIRST_DELAY);
-      }, { rootMargin: '0px 0px -60px 0px' }).observe(tipEl);
-    };
-    setTimeout(arm, 1600);
+    // Fly only while the planet is on screen; stop mid-flight if the visitor scrolls away.
+    addEventListener('scroll', () => {
+      if (!shootAnim || !shootAnim.playState || found) return;
+      const g = orbitGeometry();
+      if (g && !planetOnScreen(g)) { shootAnim.cancel(); shootAnim = null; hideStar(); schedule(900); }
+    }, { passive: true });
+    schedule(FIRST_DELAY);
   }
   addHints();
   startShooting();

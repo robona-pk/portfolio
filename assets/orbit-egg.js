@@ -211,8 +211,9 @@
      streaks across it every few seconds with a prompt. Catching it opens the
      mission log. Stops after the egg is found or after a few passes. */
   const SHOOT_CSS = `
-  .egg-shoot{position:fixed;left:0;top:0;z-index:850;width:52px;height:52px;margin:-26px 0 0 -26px;padding:0;border:0;background:transparent;cursor:pointer;color:#F2C46D;font-size:26px;line-height:52px;text-align:center;text-shadow:0 0 10px rgba(242,196,109,.95),0 0 24px rgba(242,196,109,.6);will-change:transform;-webkit-tap-highlight-color:transparent}
+  .egg-shoot{position:fixed;left:0;top:0;z-index:850;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;padding:0;border:0;background:transparent;cursor:pointer;color:#F2C46D;font-size:32px;line-height:96px;text-align:center;text-shadow:0 0 10px rgba(242,196,109,.95),0 0 24px rgba(242,196,109,.6);will-change:transform;-webkit-tap-highlight-color:transparent}
   .egg-shoot::after{content:"";position:absolute;top:50%;left:50%;width:130px;height:2px;margin-top:-1px;transform-origin:0 50%;transform:rotate(var(--tail,0deg));background:linear-gradient(90deg,rgba(242,196,109,.75),rgba(242,196,109,0));border-radius:2px;pointer-events:none}
+  .egg-shoot:hover{text-shadow:0 0 14px rgba(242,196,109,1),0 0 34px rgba(242,196,109,.8)}
   .egg-shoot:focus-visible{outline:2px solid #F2C46D;outline-offset:2px;border-radius:50%}
   .egg-shoot.caught{animation:eggPop .45s ease-out forwards}
   @keyframes eggPop{to{transform:var(--at) scale(2.4);opacity:0}}
@@ -222,7 +223,7 @@
   @media(max-width:640px){.egg-shoot-tip{top:108px;font-size:.62rem;letter-spacing:.1em}}
   `;
   let shootTimer = null, shootAnim = null, passes = 0, heroVisible = true, shootEl = null, tipEl = null;
-  const MAX_PASSES = 8, FIRST_DELAY = 3500, GAP = 6500, FLIGHT_MS = 5200;
+  const MAX_PASSES = 8, FIRST_DELAY = 3000, GAP = 5000, FLIGHT_MS = 10000;
   const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function stopShooting() {
@@ -276,6 +277,10 @@
     shootEl.textContent = '✦';
     shootEl.style.visibility = 'hidden';
     shootEl.addEventListener('click', catchStar);
+    // Easier to catch: the star stops while the pointer is on it.
+    shootEl.addEventListener('pointerenter', () => { if (shootAnim && shootAnim.pause) shootAnim.pause(); });
+    shootEl.addEventListener('pointerleave', () => { if (shootAnim && shootAnim.play && !shootEl.classList.contains('caught')) shootAnim.play(); });
+    shootEl.addEventListener('pointerdown', catchStar);
     tipEl = document.createElement('div');
     tipEl.className = 'egg-shoot-tip'; tipEl.setAttribute('aria-hidden', 'true');
     tipEl.innerHTML = '<b>&#10022;</b> Catch the shooting star to unlock a secret';

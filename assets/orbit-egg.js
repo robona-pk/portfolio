@@ -6,7 +6,7 @@
    Nothing loads until the egg is opened: the map JSON and stats are fetched then. */
 (() => {
   const logo = document.querySelector('.nav-logo');
-  let built = false, overlay = null, lastFocus = null;
+  let built = false, overlay = null, lastFocus = null, openedAt = 0;
 
   function track(name, props) {
     try { if (window.posthog && posthog.capture) posthog.capture(name, props); } catch (e) {}
@@ -24,7 +24,16 @@
   .orb-h{font-family:var(--fs,'Sora',sans-serif);font-size:clamp(1.25rem,2.6vw,1.6rem);font-weight:600;letter-spacing:-.01em;margin:0 0 .3rem}
   .orb-sub{font-size:.85rem;color:var(--t3);margin:0 0 1rem;line-height:1.5}
   .orb-map{position:relative;border:1px solid var(--border);border-radius:14px;background:radial-gradient(120% 90% at 70% 40%,rgba(123,92,255,.10),transparent 60%),rgba(5,4,14,.6);padding:.6rem .5rem .3rem;overflow:hidden}
-  .orb-map svg{display:block;width:100%;height:auto}
+  .orb-map-in{aspect-ratio:360/138;width:100%}
+  .orb-map svg{display:block;width:100%;height:100%;animation:orbFade .35s ease}
+  .orb-in{animation:orbFade .45s ease both}
+  @keyframes orbFade{from{opacity:0}to{opacity:1}}
+  .orb-card .sk{display:inline-block;border-radius:999px;background:linear-gradient(90deg,rgba(201,178,255,.06),rgba(201,178,255,.14),rgba(201,178,255,.06));background-size:200% 100%;animation:orbShim 1.4s ease-in-out infinite}
+  .orb-chips li.sk{width:5.6rem;height:1.72rem;border:0;padding:0}
+  .orb-chips li.sk:nth-child(3n){width:4.4rem}.orb-chips li.sk:nth-child(4n){width:7rem}
+  .orb-card .sk-line{width:min(26rem,90%);height:.8rem;vertical-align:middle}
+  .orb-card .sk-num{width:7.5rem;height:2.2rem;border-radius:10px;vertical-align:middle}
+  @keyframes orbShim{from{background-position:200% 0}to{background-position:-200% 0}}
   .orb-map .d{fill:rgba(201,178,255,.13)}
   .orb-map .d.lit{fill:var(--s);opacity:0;animation:orbLit .6s ease forwards}
   .orb-bots{font-size:.8rem;color:var(--t2);margin:.7rem 0 0;line-height:1.5}
@@ -42,7 +51,7 @@
   .orb-note{font-size:.78rem;color:var(--t3);margin:.15rem 0 0;line-height:1.5}
   .orb-off{font-size:.8rem;color:var(--t3);margin:.6rem 0 0}
   @media(max-width:640px){.orb-card{padding:1.3rem 1.1rem 1.1rem}}
-  @media(prefers-reduced-motion:reduce){.orb-map .ring{animation:none;opacity:.6}.orb-map .d.lit{animation:none;opacity:1}.orb-ov,.orb-card{transition:none}}
+  @media(prefers-reduced-motion:reduce){.orb-card .sk,.orb-in,.orb-map svg{animation:none}.orb-map .ring{animation:none;opacity:.6}.orb-map .d.lit{animation:none;opacity:1}.orb-ov,.orb-card{transition:none}}
   `;
 
   function build() {
@@ -58,13 +67,13 @@
         <p class="orb-kicker">&#10022; Mission log &middot; you found it</p>
         <h2 class="orb-h" id="orbTitle">Where this portfolio has landed</h2>
         <p class="orb-sub">Every lit-up country is somewhere this site has been seen from.</p>
-        <div class="orb-map" id="orbMap" aria-hidden="true"></div>
-        <ul class="orb-chips" id="orbChips" aria-label="Countries this portfolio has been seen from"></ul>
-        <p class="orb-bots" id="orbBots" hidden></p>
-        <div class="orb-sec" id="orbMira" hidden>
+        <div class="orb-map" aria-hidden="true"><div class="orb-map-in" id="orbMap"></div></div>
+        <ul class="orb-chips" id="orbChips" aria-label="Countries this portfolio has been seen from" aria-busy="true">${'<li class="sk"></li>'.repeat(9)}</ul>
+        <p class="orb-bots" id="orbBots"><span class="sk sk-line"></span></p>
+        <div class="orb-sec" id="orbMira">
           <p class="orb-kicker">Mira, built on a shoestring</p>
-          <div class="orb-hero"><span class="orb-big" id="orbPerDollar">~</span><span class="orb-big-l">questions answered for every $1</span></div>
-          <p class="orb-note" id="orbPerQ"></p>
+          <div class="orb-hero"><span class="orb-big" id="orbPerDollar"><span class="sk sk-num"></span></span><span class="orb-big-l">questions answered for every $1</span></div>
+          <p class="orb-note" id="orbPerQ"><span class="sk sk-line"></span></p>
         </div>
       </div>`;
     document.body.appendChild(overlay);
@@ -117,34 +126,42 @@
   }
 
 
+  let filled = false;
   async function fill() {
+    if (filled) return;
     const mapEl = overlay.querySelector('#orbMap');
     const chips = overlay.querySelector('#orbChips');
+    const botsEl = overlay.querySelector('#orbBots');
+    const miraSec = overlay.querySelector('#orbMira');
     const statsP = loadStats();
     const geo = await loadMap();
     if (!geo) { mapEl.innerHTML = '<p class="orb-off">The map is offline right now.</p>'; return; }
-    if (!mapEl.firstChild) mapEl.innerHTML = drawMap(geo, []); // dim map straight away
+    if (!mapEl.firstChild) mapEl.innerHTML = drawMap(geo, []); // dim map straight away, same footprint
     const stats = await statsP;
-    const visited = (stats && stats.countries) || [];
+    if (!stats) { // keep the dim map, drop the placeholders quietly
+      chips.innerHTML = ''; botsEl.hidden = true; miraSec.hidden = true; return;
+    }
+    filled = true;
+    const visited = stats.countries || [];
     mapEl.innerHTML = drawMap(geo, visited);
     const byName = (a, b) => a.name.localeCompare(b.name);
     chips.innerHTML = visited.slice().sort(byName)
-      .map(c => `<li><span aria-hidden="true">${flag(c.code)}</span> ${c.name}</li>`).join('');
-    const b = stats && stats.bots;
+      .map((c, i) => `<li class="orb-in" style="animation-delay:${i * 35}ms"><span aria-hidden="true">${flag(c.code)}</span> ${c.name}</li>`).join('');
+    chips.removeAttribute('aria-busy');
+    const b = stats.bots;
     if (b && b.visits > 0) {
-      const botsEl = overlay.querySelector('#orbBots');
-      botsEl.innerHTML = `&#129302; Plus <b>${b.visits.toLocaleString('en-IN')} visits</b> from search engines, AI crawlers and link-preview bots across ${b.countries} ${b.countries === 1 ? 'country' : 'countries'}. Someone, somewhere, is indexing this.`;
-      botsEl.hidden = false;
-    }
-    const m = stats && stats.mira;
-    const miraSec = overlay.querySelector('#orbMira');
+      botsEl.innerHTML = `<span class="orb-in">&#129302; Plus <b>${b.visits.toLocaleString('en-IN')} visits</b> from search engines, AI crawlers and link-preview bots across ${b.countries} ${b.countries === 1 ? 'country' : 'countries'}. Someone, somewhere, is indexing this.</span>`;
+    } else botsEl.hidden = true;
+    const m = stats.mira;
     if (!m || !m.questionsPerDollar) { miraSec.hidden = true; return; }
     const perDollar = Math.round(m.questionsPerDollar / 100) * 100;
-    overlay.querySelector('#orbPerDollar').textContent = '~' + perDollar.toLocaleString('en-IN');
-    miraSec.hidden = false;
-    overlay.querySelector('#orbPerQ').textContent =
-      `About $${m.costPerQuestionUsd.toFixed(4)} per answer at paid Gemini rates, across every question asked on the live site.`;
+    overlay.querySelector('#orbPerDollar').innerHTML = `<span class="orb-in">~${perDollar.toLocaleString('en-IN')}</span>`;
+    overlay.querySelector('#orbPerQ').innerHTML =
+      `<span class="orb-in">About $${m.costPerQuestionUsd.toFixed(4)} per answer at paid Gemini rates, across every question asked on the live site.</span>`;
   }
+
+  // Warm the data before anyone opens the panel, so it usually appears fully drawn.
+  function prefetch() { loadMap(); loadStats(); }
 
   function open(trigger) {
     if (!built) build();
@@ -155,11 +172,13 @@
     document.documentElement.style.overflow = 'hidden';
     overlay.querySelector('.orb-x').focus();
     fill();
-    track('easter_egg_opened', { egg: 'mission_log', trigger });
+    openedAt = Date.now();
+    track('mission_log_opened', { entry_point: trigger, star_passes_seen: passes, star_was_showing: trigger === 'shooting_star' || !!shootAnim });
     retireHints();
   }
 
   function close() {
+    if (openedAt) { track('mission_log_closed', { seconds_open: Math.round((Date.now() - openedAt) / 1000) }); openedAt = 0; }
     overlay.classList.remove('on');
     document.documentElement.style.overflow = '';
     setTimeout(() => { overlay.hidden = true; }, 220);
@@ -195,7 +214,7 @@
     if (foot) {
       const p = document.createElement('p'); p.className = 'egg-hint';
       p.innerHTML = '<b>&#10022;</b> A star is orbiting the planet up top. Click it &middot; <button type="button">open the mission log</button>';
-      p.querySelector('button').addEventListener('click', () => open('footer_hint'));
+      p.querySelector('button').addEventListener('click', () => open('footer_link'));
       foot.appendChild(p);
     }
   }
@@ -282,7 +301,7 @@
     tipEl.classList.add('on');
     shootAnim = shootEl.animate(frames, { duration: FLIGHT_MS, easing: 'linear', fill: 'forwards' });
     shootAnim.onfinish = () => { shootAnim = null; hideStar(); schedule(GAP); };
-    if (passes === 1) track('easter_egg_teased', { egg: 'mission_log', teaser: 'shooting_star' });
+    if (passes === 1) { prefetch(); track('mission_log_star_shown', { viewport: innerWidth <= 640 ? 'mobile' : 'desktop' }); }
   }
   function planetOnScreen(g) {
     const peak = heroEl.getBoundingClientRect().top + g.cy - g.R;
@@ -304,6 +323,7 @@
     shootEl.style.opacity = Math.max(Number(op) || 0, 0.9);
     shootEl.classList.add('caught');
     tipEl.classList.remove('on');
+    track('mission_log_star_caught', { pass_number: passes, viewport: innerWidth <= 640 ? 'mobile' : 'desktop' });
     setTimeout(() => open('shooting_star'), 300);
   }
   function startShooting() {
@@ -350,7 +370,9 @@
 
   // Trigger 1: one click on the planet logo.
   if (logo) {
-    logo.addEventListener('click', e => { e.preventDefault(); open('logo_click'); });
+    logo.addEventListener('pointerenter', prefetch, { once: true });
+    logo.addEventListener('focus', prefetch, { once: true });
+    logo.addEventListener('click', e => { e.preventDefault(); open('planet_logo'); });
   }
 
   // Trigger 2: type "orbit" anywhere outside a text field.

@@ -199,7 +199,16 @@ The "Friday Mode" amp knob in the nav plays Tame Impala's "Feels Like We Only Go
 
 ## Mission log easter egg
 
-Unlocked by catching the shooting star (a gold star orbits just above the planet at the bottom of the hero, about 11 s per pass and pausing under the pointer, up to 8 passes while the planet is on screen; the "Catch the shooting star to unlock a secret" prompt sits on the planet), by one click on the planet logo, by typing `orbit`, or from the footer hint. `easter_egg_teased` fires on the star's first pass. Until a visitor finds it, the shooting star runs, a glowing gold star orbits the logo and the footer carries a hint; all stop once found, for the rest of that page view; they come back on the next load. Fires `easter_egg_opened` with `egg: mission_log` and `trigger` (`shooting_star`, `logo_click`, `typed_orbit` or `footer_hint`).
+Unlocked by catching the shooting star (a gold star orbits just above the planet at the bottom of the hero, about 11 s per pass and pausing under the pointer, up to 8 passes per page view while the planet is on screen; the prompt "Catch the shooting star to unlock a secret" sits on the planet), by one click on the planet logo (top left), by typing `orbit`, or from the footer link. The game returns on every page load and stops for the rest of a page view once the log is opened.
+
+| Event | When it fires | Properties |
+| --- | --- | --- |
+| `mission_log_star_shown` | First pass of the shooting star in a page view (the visitor had the game in front of them) | `viewport` (`desktop`/`mobile`) |
+| `mission_log_star_caught` | Visitor catches the star | `pass_number` (which pass they caught it on), `viewport` |
+| `mission_log_opened` | The mission log opens, from any entry point | `entry_point` (`shooting_star`, `planet_logo`, `typed_orbit`, `footer_link`), `star_passes_seen`, `star_was_showing` |
+| `mission_log_closed` | The mission log is closed | `seconds_open` |
+
+Key metrics: star catch rate = unique sessions with `mission_log_star_caught` ÷ unique sessions with `mission_log_star_shown`; entry-point mix = `mission_log_opened` split by `entry_point` (the planet logo is `planet_logo`).
 
 Data comes from `api/orbit.js`, refreshed daily (CDN cache until the next IST midnight), using the same PostHog env vars as the visit counter:
 

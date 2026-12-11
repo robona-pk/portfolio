@@ -211,21 +211,43 @@
      streaks across it every few seconds with a prompt. Catching it opens the
      mission log. Stops after the egg is found or after a few passes. */
   const SHOOT_CSS = `
-  .egg-shoot{position:fixed;left:0;top:0;z-index:850;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;padding:0;border:0;background:transparent;cursor:pointer;color:#F2C46D;font-size:32px;line-height:96px;text-align:center;text-shadow:0 0 10px rgba(242,196,109,.95),0 0 24px rgba(242,196,109,.6);will-change:transform;-webkit-tap-highlight-color:transparent}
-  .egg-shoot::after{content:"";position:absolute;top:50%;left:50%;width:130px;height:2px;margin-top:-1px;transform-origin:0 50%;transform:rotate(var(--tail,0deg));background:linear-gradient(90deg,rgba(242,196,109,.75),rgba(242,196,109,0));border-radius:2px;pointer-events:none}
-  .egg-shoot:hover{text-shadow:0 0 14px rgba(242,196,109,1),0 0 34px rgba(242,196,109,.8)}
-  .egg-shoot:focus-visible{outline:2px solid #F2C46D;outline-offset:2px;border-radius:50%}
-  .egg-shoot.caught{animation:eggPop .45s ease-out forwards}
-  @keyframes eggPop{to{transform:var(--at) scale(2.4);opacity:0}}
-  .egg-shoot-tip{position:fixed;left:50%;top:84px;z-index:850;transform:translate(-50%,-8px);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--t1);background:rgba(14,10,30,.85);border:1px solid rgba(242,196,109,.45);border-radius:999px;padding:.45rem .95rem;box-shadow:0 8px 30px rgba(0,0,0,.35);white-space:nowrap}
-  .egg-shoot-tip b{color:#F2C46D}
-  .egg-shoot-tip.on{opacity:1;transform:translate(-50%,0)}
-  @media(max-width:640px){.egg-shoot-tip{top:108px;font-size:.62rem;letter-spacing:.1em}}
+  #hero .egg-shoot{position:absolute;left:0;top:0;z-index:6;width:96px;height:96px;margin:-48px 0 0 -48px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;color:#F7D58C;font-size:22px;line-height:96px;text-align:center;opacity:0;will-change:transform,opacity;-webkit-tap-highlight-color:transparent}
+  #hero .egg-shoot span{display:inline-block;text-shadow:0 0 8px rgba(247,213,140,.95),0 0 22px rgba(242,196,109,.55);transition:transform .25s ease}
+  #hero .egg-shoot::after{content:"";position:absolute;top:50%;left:50%;width:150px;height:1.5px;margin-top:-.75px;transform-origin:0 50%;background:linear-gradient(90deg,rgba(247,213,140,.85),rgba(201,178,255,.25) 45%,rgba(201,178,255,0));border-radius:2px;pointer-events:none}
+  #hero .egg-shoot:hover span,#hero .egg-shoot:focus-visible span{transform:scale(1.35)}
+  #hero .egg-shoot:focus-visible{outline:none}
+  #hero .egg-shoot.caught span{animation:eggPop .45s ease-out forwards}
+  #hero .egg-shoot.caught::after{opacity:0;transition:opacity .2s}
+  @keyframes eggPop{to{transform:scale(3);opacity:0}}
+  #hero .egg-shoot-tip{position:absolute;left:0;top:0;z-index:6;transform:translate(-50%,6px);opacity:0;pointer-events:none;transition:opacity .5s ease,transform .5s ease;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(236,230,255,.85);white-space:nowrap;text-align:center}
+  #hero .egg-shoot-tip b{color:#F7D58C;font-weight:600}
+  #hero .egg-shoot-tip.on{opacity:1;transform:translate(-50%,0)}
+  #hero .egg-shoot-tip .t-short{display:none}
+  @media(max-width:640px){#hero .egg-shoot-tip{font-size:.58rem;letter-spacing:.12em}#hero .egg-shoot-tip .t-full{display:none}#hero .egg-shoot-tip .t-short{display:inline}}
   `;
-  let shootTimer = null, shootAnim = null, passes = 0, heroVisible = true, shootEl = null, tipEl = null;
-  const MAX_PASSES = 8, FIRST_DELAY = 3000, GAP = 5000, FLIGHT_MS = 10000;
+  let shootTimer = null, shootAnim = null, passes = 0, heroVisible = true, shootEl = null, tipEl = null, heroEl = null;
+  const MAX_PASSES = 8, FIRST_DELAY = 1200, GAP = 4500, FLIGHT_MS = 11000;
   const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // The star orbits the planet at the bottom of the hero: it rises from behind one
+  // edge of the planet, arcs just above the horizon and sets behind the other.
+  function orbitGeometry() {
+    const disc = heroEl.querySelector('.eclipse-disc') || heroEl.querySelector('.eclipse');
+    if (!disc) return null;
+    const h = heroEl.getBoundingClientRect(), d = disc.getBoundingClientRect();
+    const r = d.width / 2, cx = d.left - h.left + r, cy = d.top - h.top + r;
+    const R = r + Math.max(34, r * 0.045);        // orbit height above the surface
+    const maxY = h.height - 24, minX = 16, maxX = h.width - 16;
+    const pt = a => [cx + R * Math.cos(a), cy + R * Math.sin(a)];
+    const ok = a => { const [x, y] = pt(a); return y <= maxY && x >= minX && x <= maxX; };
+    // Widen the arc from the top of the planet while it stays inside the hero.
+    const top = -Math.PI / 2, step = Math.PI / 360;
+    let a0 = top, a1 = top;
+    while (a0 - step > -Math.PI && ok(a0 - step)) a0 -= step;   // left end
+    while (a1 + step < 0 && ok(a1 + step)) a1 += step;          // right end
+    if (a1 - a0 < 0.15) return null;
+    return { cx, cy, R, r, a0, a1, pt };
+  }
   function stopShooting() {
     clearTimeout(shootTimer); shootTimer = null;
     if (shootAnim) { try { shootAnim.cancel(); } catch (e) {} shootAnim = null; }
@@ -241,68 +263,95 @@
   }
   function fly() {
     if (found || !heroVisible || document.hidden || (overlay && !overlay.hidden)) return schedule(GAP);
+    const g = orbitGeometry();
+    if (!g) return schedule(GAP);
     passes++;
-    const vw = innerWidth, vh = innerHeight;
-    const fromRight = passes % 2 === 1;
-    const x0 = fromRight ? vw + 40 : -40, x1 = fromRight ? -40 : vw + 40;
-    const y0 = vh * (0.2 + Math.random() * 0.08), y1 = vh * (0.42 + Math.random() * 0.1);
-    const angle = Math.atan2(y0 - y1, x0 - x1) * 180 / Math.PI; // tail points back along the path
-    shootEl.style.setProperty('--tail', angle + 'deg');
+    placeTip(g);
+    const rightToLeft = passes % 2 === 1;
+    const from = rightToLeft ? g.a1 : g.a0, to = rightToLeft ? g.a0 : g.a1;
+    const frames = [], N = 48;
+    for (let i = 0; i <= N; i++) {
+      const t = i / N, a = from + (to - from) * t;
+      const [x, y] = g.pt(a);
+      // tail points back along the orbit
+      const back = rightToLeft ? Math.atan2(Math.cos(a), -Math.sin(a)) : Math.atan2(-Math.cos(a), Math.sin(a));
+      const fade = t < 0.08 ? t / 0.08 : t > 0.92 ? (1 - t) / 0.08 : 1;
+      frames.push({ transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(back * 180 / Math.PI).toFixed(1)}deg)`, opacity: fade.toFixed(2) });
+    }
     shootEl.classList.remove('caught');
     shootEl.style.visibility = 'visible';
     tipEl.classList.add('on');
-    shootAnim = shootEl.animate([
-      { transform: `translate(${x0}px, ${y0}px)` },
-      { transform: `translate(${x1}px, ${y1}px)` }
-    ], { duration: FLIGHT_MS, easing: 'linear', fill: 'forwards' });
-    shootAnim.onfinish = () => { hideStar(); schedule(GAP); };
+    shootAnim = shootEl.animate(frames, { duration: FLIGHT_MS, easing: 'linear', fill: 'forwards' });
+    shootAnim.onfinish = () => { shootAnim = null; hideStar(); schedule(GAP); };
     if (passes === 1) track('easter_egg_teased', { egg: 'mission_log', teaser: 'shooting_star' });
   }
+  function placeTip(g) {
+    // Sits on the planet, just below the horizon, centred under the orbit's peak.
+    const w = heroEl.clientWidth, narrow = w <= 640;
+    const x = narrow ? Math.min(g.cx, w * 0.4) : Math.min(Math.max(g.cx, 140), w - 140);
+    tipEl.style.left = x + 'px';
+    tipEl.style.top = (g.cy - g.r + Math.max(26, g.r * 0.05)) + 'px';
+  }
   function catchStar() {
-    if (!shootAnim) return;
-    const m = new DOMMatrixReadOnly(getComputedStyle(shootEl).transform);
+    if (!shootAnim || shootEl.classList.contains('caught')) return;
+    const cur = getComputedStyle(shootEl).transform;
+    const op = getComputedStyle(shootEl).opacity;
     shootAnim.cancel(); shootAnim = null;
-    shootEl.style.transform = `translate(${m.m41}px, ${m.m42}px)`;
-    shootEl.style.setProperty('--at', `translate(${m.m41}px, ${m.m42}px)`);
+    shootEl.style.transform = cur === 'none' ? '' : cur;
+    shootEl.style.opacity = Math.max(Number(op) || 0, 0.9);
     shootEl.classList.add('caught');
     tipEl.classList.remove('on');
-    setTimeout(() => open('shooting_star'), 280);
+    setTimeout(() => open('shooting_star'), 300);
   }
   function startShooting() {
     if (found) return;
+    heroEl = document.getElementById('hero');
+    if (!heroEl) return;
     const st = document.createElement('style'); st.textContent = SHOOT_CSS; document.head.appendChild(st);
     shootEl = document.createElement('button');
     shootEl.type = 'button'; shootEl.className = 'egg-shoot';
     shootEl.setAttribute('aria-label', 'Catch the shooting star to unlock the mission log');
-    shootEl.textContent = '✦';
+    shootEl.innerHTML = '<span aria-hidden="true">\u2726</span>';
     shootEl.style.visibility = 'hidden';
+    shootEl.addEventListener('pointerdown', catchStar);
     shootEl.addEventListener('click', catchStar);
     // Easier to catch: the star stops while the pointer is on it.
     shootEl.addEventListener('pointerenter', () => { if (shootAnim && shootAnim.pause) shootAnim.pause(); });
     shootEl.addEventListener('pointerleave', () => { if (shootAnim && shootAnim.play && !shootEl.classList.contains('caught')) shootAnim.play(); });
-    shootEl.addEventListener('pointerdown', catchStar);
     tipEl = document.createElement('div');
     tipEl.className = 'egg-shoot-tip'; tipEl.setAttribute('aria-hidden', 'true');
-    tipEl.innerHTML = '<b>&#10022;</b> Catch the shooting star to unlock a secret';
-    document.body.append(shootEl, tipEl);
+    tipEl.innerHTML = '<b>&#10022;</b> <span class="t-full">Catch the shooting star to unlock a secret</span><span class="t-short">Catch the star to unlock a secret</span>';
+    heroEl.append(shootEl, tipEl);
     if (reduceMotion) {
-      // No flying: park the star in the hero and keep the prompt visible.
-      shootEl.style.visibility = 'visible';
-      shootEl.style.transform = `translate(${innerWidth * 0.62}px, ${innerHeight * 0.3}px)`;
-      shootAnim = { cancel() {} };
-      tipEl.classList.add('on');
+      // No flying: park the star above the top of the planet and keep the prompt on.
+      requestAnimationFrame(() => {
+        const g = orbitGeometry(); if (!g) return;
+        const [x, y] = g.pt(-Math.PI / 2 + 0.12);
+        shootEl.style.transform = `translate(${x}px, ${y}px) rotate(180deg)`;
+        shootEl.style.opacity = 1; shootEl.style.visibility = 'visible';
+        shootAnim = { cancel() {} };
+        placeTip(g); tipEl.classList.add('on');
+      });
       return;
     }
-    const hero = document.getElementById('hero');
-    if (hero && 'IntersectionObserver' in window) {
+    // Wait for the planet's entrance animation to settle, then anchor the prompt to
+    // the horizon and only fly while that spot is on screen.
+    let tries = 0;
+    const arm = () => {
+      const g0 = orbitGeometry();
+      if (!g0) { if (++tries < 8) setTimeout(arm, 700); return; }
+      placeTip(g0);
+      if (!('IntersectionObserver' in window)) { heroVisible = true; schedule(FIRST_DELAY); return; }
+      heroVisible = false;
       new IntersectionObserver(([e]) => {
-        heroVisible = e.isIntersecting && e.intersectionRatio > 0.35;
-        if (!heroVisible && shootAnim) { shootAnim.cancel(); shootAnim = null; hideStar(); schedule(GAP); }
-      }, { threshold: [0, 0.35, 0.6] }).observe(hero);
-    }
-    schedule(FIRST_DELAY);
+        const was = heroVisible;
+        heroVisible = e.isIntersecting;
+        if (!heroVisible && shootAnim) { shootAnim.cancel(); shootAnim = null; hideStar(); }
+        if (heroVisible && !was && !shootAnim) schedule(passes ? 900 : FIRST_DELAY);
+      }, { rootMargin: '0px 0px -60px 0px' }).observe(tipEl);
+    };
+    setTimeout(arm, 1600);
   }
-
   addHints();
   startShooting();
 

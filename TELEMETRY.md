@@ -199,7 +199,7 @@ The "Friday Mode" amp knob in the nav plays Tame Impala's "Feels Like We Only Go
 
 ## Mission log easter egg
 
-Unlocked by catching the shooting star (a gold star crosses the hero slowly (about 10 s per pass, pausing while the pointer is on it), up to 8 times, with a "Catch the shooting star to unlock a secret" prompt), by one click on the planet logo, by typing `orbit`, or from the footer hint. `easter_egg_teased` fires on the star's first pass. Until a visitor finds it, the shooting star runs, a glowing gold star orbits the logo and the footer carries a hint; all stop once found (`localStorage` key `pk-egg-found`). Fires `easter_egg_opened` with `egg: mission_log` and `trigger` (`shooting_star`, `logo_click`, `typed_orbit` or `footer_hint`).
+Unlocked by catching the shooting star (a gold star orbits just above the planet at the bottom of the hero, about 11 s per pass and pausing under the pointer, up to 8 passes while the planet is on screen; the "Catch the shooting star to unlock a secret" prompt sits on the planet), by one click on the planet logo, by typing `orbit`, or from the footer hint. `easter_egg_teased` fires on the star's first pass. Until a visitor finds it, the shooting star runs, a glowing gold star orbits the logo and the footer carries a hint; all stop once found (`localStorage` key `pk-egg-found`). Fires `easter_egg_opened` with `egg: mission_log` and `trigger` (`shooting_star`, `logo_click`, `typed_orbit` or `footer_hint`).
 
 Data comes from `api/orbit.js`, refreshed daily (CDN cache until the next IST midnight), using the same PostHog env vars as the visit counter:
 

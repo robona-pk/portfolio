@@ -138,11 +138,11 @@ window.ASK_PRERNA_KNOWLEDGE = {
         {
           id: 'resume-summary', source: 'Resume · Professional summary', topics: ['profile', 'experience', 'ai'],
           answer: 'Prerna is a Product Manager with 5+ years scaling consumer products across e-commerce and health-tech, with documented commercial impact at Lenskart and Bajaj Finserv Health.',
-          text: 'Product Manager with 5+ years’ experience scaling consumer products across e-commerce and health-tech. At Lenskart, Prerna leads strategy for Lenskart@Home, an ₹84Cr+ ARR omnichannel business, driving ₹21Cr+ in annualised revenue via growth and conversion initiatives. Previously she owned a ₹13Cr ARR doctor-consultation vertical at Bajaj Finserv Health, delivering ₹1.5Cr+ in annualised revenue impact. She also built AI/ML-powered insurance pre-authorisation automation, saving ₹17L annually.'
+          text: 'Product Manager with 5+ years’ experience scaling consumer products across e-commerce and health-tech. At Lenskart, Prerna led strategy for Lenskart@Home, an ₹84Cr+ ARR omnichannel business, driving ₹21Cr+ in annualised revenue via growth and conversion initiatives. Previously she owned a ₹13Cr ARR doctor-consultation vertical at Bajaj Finserv Health, delivering ₹1.5Cr+ in annualised revenue impact. She also built AI/ML-powered insurance pre-authorisation automation, saving ₹17L annually.'
         },
         {
           id: 'resume-lenskart', source: 'Resume · Lenskart', topics: ['lenskart', 'experience', 'product_skills'],
-          answer: 'At Lenskart, Prerna leads strategy for Lenskart@Home and has delivered growth work across conversion, customer journeys, pricing, retention, store attribution, and lead routing.',
+          answer: 'At Lenskart, Prerna led strategy for Lenskart@Home and has delivered growth work across conversion, customer journeys, pricing, retention, store attribution, and lead routing.',
           text: 'At Lenskart, Prerna tripled booking funnel conversion from 1.1% to 3.5% through structured experimentation. She transformed an at-home eye-test journey into an eyewear home trial and launched it pan-India after a 3-week pilot drove 7% incremental bookings. She established channel-specific pricing, launched lens-only ordering, pioneered a deterministic store-attribution engine that recovered 3.7% of lost demand at zero CAC, lifted NPS from 41 to 60 with post-delivery calls, and built a customer-value lead-routing model that lifted average transaction value 10% and generated ₹50L in two months.'
         },
         // These chunks follow the original resume bullets. They are source

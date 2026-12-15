@@ -2456,9 +2456,9 @@ a.cc-cta{text-decoration:none}
 </footer>
   <script src="assets/space-rock.js?v=2026-11-23.4" defer></script>
   <script src="assets/orbit-egg.js?v=2026-12-11.5" defer></script>
-  <script src="assets/mira-facts.js?v=2026-11-06.2"></script>
-  <script src="assets/chatbot-knowledge.js?v=2026-11-23.2"></script>
-  <script src="assets/eval-dataset.js?v=2026-11-23.1"></script>
+  <script src="assets/mira-facts.js?v=2026-12-15.1"></script>
+  <script src="assets/chatbot-knowledge.js?v=2026-12-15.1"></script>
+  <script src="assets/eval-dataset.js?v=2026-12-15.1"></script>
   <script>/* ═══════════════════════════════════════════════════════
    CASE STUDY MODAL — open / close
 ═══════════════════════════════════════════════════════ */
@@ -3094,7 +3094,7 @@ approvedInterviewPrepDocuments.forEach(document => (document.sections || []).for
 const RAG_CONFIG = Object.freeze({
   // Must equal EVIDENCE_CACHE_VERSION in api/generate.js: the server rejects shared-cache
   // requests with any other value, which breaks every open-ended question.
-  rulesVersion: '2026-12-04.1',
+  rulesVersion: '2026-12-15.1',
   retrievalModel: 'Gemini evidence selection (server-side)',
   generationModel: 'gemini-3.5-flash-lite',
   comparisonModel: 'onnx-community/Qwen2.5-0.5B-Instruct',
@@ -3127,7 +3127,7 @@ const toolsQuestion = /\b(analytics|technical|tech|ai)(?:\s+and\s+\w+)?\s+tools?
 const metricsQuestion = /\b(?:can|does|could|is able to) (?:prerna|she).{0,20}\b(?:track|define|measure|monitor|analyse|analyze|interpret).{0,16}\b(?:metrics?|kpis?|funnels?|cohorts?|performance)\b|\b(?:metrics?|kpis?).{0,20}\b(?:track|define|measure|monitor|analyse|analyze)\b/i;
 const productManagerStyleQuestion = /\b(how|what).{0,12}\b(prerna|she|her).{0,20}\b(as )?(a )?(product manager|pm)\b|\b(what kind of|what type of).{0,12}\b(product manager|pm)\b|\b(product management|pm).{0,10}\b(style|working style)\b|\bpm\b.{0,12}\b(working style|style)\b|\bwork(ing)? with.{0,16}\b(prerna|her).{0,16}\b(product manager|pm)\b|\bwhat(?:'s|s| is)?\s+(?:her|prerna(?:'s)?)\s+work(?:ing)?\s+(?:style|like)\b|\bhow (?:is|does) (?:prerna|she) (?:do|perform)?\s*(?:at|in) (?:her )?(?:job|work)\b/i;
 const personalityTraitQuestion = /\b(is (prerna|she).{0,18}\b(loud|quiet|introvert|extrovert|arrogant|friendly|kind|intense|serious|funny|likeable)|what (is|are).{0,18}\bpersonality|what is (prerna|she) like|describe (prerna|her).{0,16}\b(person|personality))\b/i;
-const companyQuestion = /\b(lenskart|lenksart|lens kart|bajaj|bajaj finserv health|lenskart@home|home trial)\b/i;
+const companyQuestion = /\b(work ?india|lenskart|lenksart|lens kart|bajaj|bajaj finserv health|lenskart@home|home trial)\b/i;
 const confidentialMetricQuestion = /\b(profit margin|gross margin|net margin|profitable|profitability|making money|ebitda|p&l|profit|loss|valuation|gmv|unit economics|revenue breakdown|cost structure|budget|internal metrics?)\b/i;
 const companyContextQuestion = /\b(company strategy|business strategy|market share|competitors?|financial performance|future plans?|internal operations?)\b/i;
 // Fast path only: common greetings answered instantly with no model call.
@@ -3167,7 +3167,7 @@ const locationAnswer = 'Prerna is based in Bengaluru, India.';
 const availabilityQuestion = /\b(when.{0,24}\bavailable|is.{0,18}\bavailable|availability|schedule|book.{0,18}\b(call|time)|free to talk)\b/i;
 const availabilityAnswer = 'Prerna is open to new opportunities. For her availability or to start a conversation, please get in touch.';
 const employerQuestion = /\b(where (does|did).{0,18}\bwork|companies|employers?)\b/i;
-const employerAnswer = 'Prerna has 5+ years across e-commerce, health-tech, and insurance, with product roles at Lenskart and Bajaj Finserv Health. Alongside those roles, she builds AI-enabled product experiments, including this portfolio assistant.';
+const employerAnswer = 'Prerna works at WorkIndia, after product roles at Lenskart and Bajaj Finserv Health across e-commerce, health-tech, and insurance. Alongside those roles, she builds AI-enabled product experiments, including this portfolio assistant.';
 const employmentSeparationQuestion = /\b(fired|sacked|terminated|laid\s+off|let\s+go|asked\s+to\s+leave|forced\s+to\s+leave|resigned|quit)\b.{0,36}\b(prerna|she|her|lenskart|bajaj)\b|\b(prerna|she|her)\b.{0,36}\b(fired|sacked|terminated|laid\s+off|let\s+go|asked\s+to\s+leave|forced\s+to\s+leave|resigned|quit)\b|\b(fired|sacked|terminated|laid\s+off|let\s+go|asked\s+to\s+leave|forced\s+to\s+leave|resigned|quit)\b.{0,20}\bfrom\b.{0,20}\b(lenskart|bajaj)\b/i;
 const phoneContactQuestion = /\b(?:phone|mobile|cell|whatsapp|telephone)\s*(?:number|no\b|#)|\b(?:her|prerna(?:'s|’s|s)?) (?:phone|whatsapp)\b|\b(?:call|text|ring)\s+(?:prerna|her)\b|\bcontact (?:number|details)\b/i;
 const contactQuestion = /\b(how (can|do).{0,18}\b(contact|reach)|email|phone number|linkedin)\b/i;

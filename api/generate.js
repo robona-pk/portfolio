@@ -9,7 +9,7 @@ const FACT_LIBRARY = Object.freeze(Object.fromEntries(
 // Version the public cache key alongside the approved evidence contracts.
 // A deployment with changed evidence increments this value, so a response can
 // never outlive the knowledge and validation rules that produced it.
-const EVIDENCE_CACHE_VERSION = '2026-12-04.1'; // must equal RAG_CONFIG.rulesVersion in index.html
+const EVIDENCE_CACHE_VERSION = '2026-12-15.1'; // must equal RAG_CONFIG.rulesVersion in index.html
 const EVIDENCE_CACHE_TTL_SECONDS = 86400;
 const EVIDENCE_CACHE_STALE_SECONDS = 604800;
 
@@ -48,10 +48,10 @@ const SOURCE_LIBRARY = Object.freeze({
   },
   'Resume · Professional summary': {
     answer: 'Prerna is a Product Manager with 5+ years scaling consumer products across e-commerce and health-tech, with documented commercial impact at Lenskart and Bajaj Finserv Health.',
-    text: 'Product Manager with 5+ years’ experience scaling consumer products across e-commerce and health-tech. At Lenskart, Prerna leads strategy for Lenskart@Home, an ₹84Cr+ ARR omnichannel business, driving ₹21Cr+ in annualised revenue via growth and conversion initiatives. Previously she owned a ₹13Cr ARR doctor-consultation vertical at Bajaj Finserv Health, delivering ₹1.5Cr+ in annualised revenue impact. She also built AI/ML-powered insurance pre-authorisation automation, saving ₹17L annually.'
+    text: 'Product Manager with 5+ years’ experience scaling consumer products across e-commerce and health-tech. At Lenskart, Prerna led strategy for Lenskart@Home, an ₹84Cr+ ARR omnichannel business, driving ₹21Cr+ in annualised revenue via growth and conversion initiatives. Previously she owned a ₹13Cr ARR doctor-consultation vertical at Bajaj Finserv Health, delivering ₹1.5Cr+ in annualised revenue impact. She also built AI/ML-powered insurance pre-authorisation automation, saving ₹17L annually.'
   },
   'Resume · Lenskart': {
-    answer: 'At Lenskart, Prerna leads strategy for Lenskart@Home and has delivered growth work across conversion, customer journeys, pricing, retention, store attribution, and lead routing.',
+    answer: 'At Lenskart, Prerna led strategy for Lenskart@Home and has delivered growth work across conversion, customer journeys, pricing, retention, store attribution, and lead routing.',
     text: 'At Lenskart, Prerna tripled booking funnel conversion from 1.1% to 3.5% through structured experimentation. She transformed an at-home eye-test journey into an eyewear home trial and launched it pan-India after a 3-week pilot drove 7% incremental bookings. She established channel-specific pricing, launched lens-only ordering, pioneered a deterministic store-attribution engine that recovered 3.7% of lost demand at zero CAC, lifted NPS from 41 to 60 with post-delivery calls, and built a customer-value lead-routing model that lifted average transaction value 10% and generated ₹50L in two months.'
   },
   'Resume · Bajaj — Product outcomes': {
@@ -210,6 +210,8 @@ const RETRYABLE_STATUSES = new Set([429, 500, 502, 503, 504]);
 // about the present. Without this guard, any question containing "product
 // manager" could be answered with the current employer (regression F2).
 const CURRENT_TIME_SIGNAL = /\b(current|currently|now|still|right now|at present|presently|these days|today)\b/i;
+// "Where does she work?" is about the present even without a time word.
+const WORKPLACE_SIGNAL = /\bwhere(?:\s+(?:does|is)|['’]?s)?\s+(?:prerna|she)\s+work(?:s|ing)?\b|\b(?:which|what)\s+company\s+(?:does|is)\s+(?:prerna|she)\b|\bwork\s?india\b/i;
 const EMPLOYMENT_SIGNAL = /\b(work|works|working|job|role|company|employer|employed|position|based at)\b/i;
 const TIME_BOUND_FACTS = new Set(['current_role']);
 // Questions that approved evidence must never answer by keyword overlap:
@@ -304,7 +306,7 @@ export function retrieveApprovedFallback(question) {
       sourceIndex: -1
     };
   }
-  const asksAboutPresent = CURRENT_TIME_SIGNAL.test(text);
+  const asksAboutPresent = CURRENT_TIME_SIGNAL.test(text) || WORKPLACE_SIGNAL.test(text);
   const currentRole = FACT_LIBRARY.current_role;
   // "Where does she work now?" reduces to no content words once stop words go,
   // so the present-tense employment question is resolved explicitly.

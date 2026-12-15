@@ -212,6 +212,9 @@ const RETRYABLE_STATUSES = new Set([429, 500, 502, 503, 504]);
 const CURRENT_TIME_SIGNAL = /\b(current|currently|now|still|right now|at present|presently|these days|today)\b/i;
 // "Where does she work?" is about the present even without a time word.
 const WORKPLACE_SIGNAL = /\bwhere(?:\s+(?:does|is)|['’]?s)?\s+(?:prerna|she)\s+work(?:s|ing)?\b|\b(?:which|what)\s+company\s+(?:does|is)\s+(?:prerna|she)\b|\bwork\s?india\b/i;
+// Plain "where does she work" questions skip evidence selection: Gemini returned
+// NO_EVIDENCE for this wording on preview, and the approved answer is fixed.
+const DIRECT_WORKPLACE_QUESTION = /^(?:so |and |hey |hi )?(?:(?:can|could) you tell me |tell me |do you know )?(?:where(?:\s+(?:does|is|do)|['’]?s)?\s+(?:prerna|pren|she)(?:\s+kapoor)?\s+(?:(?:currently|now|presently)\s+)?(?:work|works|working|employed)|(?:which|what)\s+company\s+(?:does|is)\s+(?:prerna|she)\s+(?:(?:currently|now)\s+)?(?:work|working|at|with|in)(?:\s+(?:for|at|with|in))?|who\s+does\s+(?:prerna|she)\s+(?:currently\s+)?work\s+for|(?:what is |what's |who is |who's )?(?:her|prerna(?:['’]?s)?)\s+(?:current\s+)(?:company|employer|workplace))(?:\s+(?:now|currently|right now|at present|at the moment|these days|today|at|rn))?\s*[?.!]*$/i;
 const EMPLOYMENT_SIGNAL = /\b(work|works|working|job|role|company|employer|employed|position|based at)\b/i;
 const TIME_BOUND_FACTS = new Set(['current_role']);
 // Questions that approved evidence must never answer by keyword overlap:
@@ -455,6 +458,22 @@ export default async function handler(req, res) {
     : [];
   if (!question || question.length > MAX_QUESTION_CHARACTERS || (!fullKnowledge && !sourceNames.length && !factIds.length)) {
     return res.status(400).json({ error: 'The generation request is not grounded in approved portfolio material.' });
+  }
+  if (fullKnowledge && FACT_LIBRARY.current_role && DIRECT_WORKPLACE_QUESTION.test(question)) {
+    const fact = FACT_LIBRARY.current_role;
+    return res.status(200).json({
+      answer: fact.answer,
+      model: 'approved-fact-contract',
+      sources: [fact.source],
+      blocked: false,
+      inputTokens: 0,
+      outputTokens: 0,
+      serverCacheEligible: false,
+      evidenceCacheVersion: EVIDENCE_CACHE_VERSION,
+      factId: fact.id,
+      stance: 'affirm',
+      confidence: 1
+    });
   }
   if (!process.env.GEMINI_API_KEY) return res.status(503).json({ error: 'Gemini generation is not configured.' });
 

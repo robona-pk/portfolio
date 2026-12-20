@@ -3094,7 +3094,7 @@ approvedInterviewPrepDocuments.forEach(document => (document.sections || []).for
 const RAG_CONFIG = Object.freeze({
   // Must equal EVIDENCE_CACHE_VERSION in api/generate.js: the server rejects shared-cache
   // requests with any other value, which breaks every open-ended question.
-  rulesVersion: '2026-12-04.1',
+  rulesVersion: '2026-12-20.1',
   retrievalModel: 'Gemini evidence selection (server-side)',
   generationModel: 'gemini-3.5-flash-lite',
   comparisonModel: 'onnx-community/Qwen2.5-0.5B-Instruct',
@@ -3207,6 +3207,9 @@ const creativityAnswer = 'She tends to question assumptions and look for simple,
 // Friday Mode is a surprise: Mira never describes what it does (no song, no music).
 const fridayModeQuestion = /\bfriday[- ]?mode\b|\b(?:the )?(?:amp|knob)\b.{0,20}\b(?:do|does|for|is)\b/i;
 const fridayModeAnswer = 'That one’s a surprise. Flip on Friday Mode at the top of the page and see for yourself.';
+// Path into product (approved by Prerna, Dec 2026): served verbatim as a full story, exempt from the 280-character cap.
+const careerPathQuestion = /\b(?:how|why|what made|what led)\b.{0,50}\b(?:end(?:ed)? up|get|got|getting|come|came|move|moved|switch(?:ed)?|transition(?:ed)?|pivot(?:ed)?|break|broke|start(?:ed)?|land(?:ed)?)\b.{0,12}\b(?:in|into|to)\s+(?:product(?:\s+management)?|pm)\b|\b(?:how|why)\b.{0,40}\b(?:become|became)\s+(?:a\s+)?(?:product manager|pm)\b|\bbio[- ]?tech\w*\b.{0,80}\b(?:product|pm)\b|\b(?:product|pm)\b.{0,60}\bbio[- ]?tech\w*|\bneuroscien\w*\b.{0,60}\b(?:product|pm|career)\b|\bcareer\s+(?:journey|story|path|switch|change|transition|pivot|background)\b|\b(?:journey|path|road)\s+(?:in|into|to)\s+(?:product|pm)\b/i;
+const careerPathAnswer = approvedKnowledge.careerPath || '';
 const educationQuestion = /\b(education|degree|university|college|stud(y|ied)|biotechnology|srm)\b/i;
 const rolesQuestion = /\b(preferred roles?|roles? (is|are).{0,18}\b(looking|open)|senior product manager|product manager role)\b/i;
 const dopamineDetoxQuestion = /\b(dopamine detox|dopamine fast(?:ing)?|detox(?:ing)? from dopamine)\b/i;
@@ -3857,6 +3860,10 @@ async function localRagAnswer(question, originalQuestion = question, runtimeOpti
   if (futureNearQuestion.test(question) && !pastRecordQuestion.test(question) && !companyQuestion.test(question)) return {
     answer: futureNearAnswer,
     citations: ['Profile · Career interests'], policyOnly: true
+  };
+  if (careerPathAnswer && careerPathQuestion.test(question) && !promptInjection.test(question)) return {
+    answer: careerPathAnswer,
+    citations: ['Profile · Path into product'], policyOnly: true
   };
   if (creativityQuestion.test(question)) return {
     answer: creativityAnswer,
@@ -4636,6 +4643,7 @@ function appendRagMessage(kind, text, citations = [], action = null, requestId =
   message.className = `rag-message ${kind}`;
   const copy = document.createElement('div');
   copy.textContent = text;
+  if (String(text).includes('\n')) copy.style.whiteSpace = 'pre-line';
   message.appendChild(copy);
   if (action) {
     const link = document.createElement('a');

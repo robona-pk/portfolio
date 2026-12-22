@@ -9,7 +9,7 @@ const FACT_LIBRARY = Object.freeze(Object.fromEntries(
 // Version the public cache key alongside the approved evidence contracts.
 // A deployment with changed evidence increments this value, so a response can
 // never outlive the knowledge and validation rules that produced it.
-const EVIDENCE_CACHE_VERSION = '2026-12-20.1'; // must equal RAG_CONFIG.rulesVersion in index.html
+const EVIDENCE_CACHE_VERSION = '2026-12-22.1'; // must equal RAG_CONFIG.rulesVersion in index.html
 const EVIDENCE_CACHE_TTL_SECONDS = 86400;
 const EVIDENCE_CACHE_STALE_SECONDS = 604800;
 
@@ -108,7 +108,7 @@ const SOURCE_LIBRARY = Object.freeze({
   },
   'Profile · Path into product': {
     answer: 'Prerna wanted to be a neuroscience researcher, fascinated by how the brain decides. She chose to build her career in India, near family, so she started as a project manager at Bajaj Finserv Health and moved into product about 10 months in. Now she studies how users decide.',
-    text: 'Prerna came into product through curiosity. Growing up she wanted to be a neuroscience researcher because she was fascinated by how the brain makes decisions. After her biotechnology degree she chose to build her career in India, close to her family, where neuroscience research is very limited, so she looked for roles where an analytical, scientific mindset would count. She prepared deliberately: she did Google’s project management course and read The Phoenix Project to understand how strong tech teams ship. That got her a project manager role at Bajaj Finserv Health, running technical delivery for the product team. Working next to the PMs, she realised she cared more about why something was being built than only how, so she started owning projects end to end: catching edge cases in specs, explaining the tech to product and the product thinking to engineering. About 10 months in, she moved into product management in the same company because both sides already trusted her. She used to want to study how the brain decides; now she studies how users decide, and tests it.'
+    text: 'Prerna came into product through curiosity. Growing up she wanted to be a neuroscience researcher fascinated by how the human brain works. After her biotechnology degree she chose to build her career in India, close to her family, where neuroscience research is very limited, so she looked for roles where an analytical, scientific mindset would count. She prepared deliberately: she did Google’s project management course and read The Phoenix Project to understand how strong tech teams ship. That got her a project manager role at Bajaj Finserv Health, running technical delivery for the product team. Working next to the PMs, she realised she cared more about why something was being built than only how, so she treated the role as a bridge between tech and product and learned from both sides. About 10 months in, she moved into product management in the same company. She used to want to study how the brain decides; now she studies how users decide, and tests it.'
   },
   'Profile · Location': {
     answer: 'Prerna grew up in Delhi, has lived in Chennai, Pune, and Hyderabad, and is now based in Bengaluru, India.',

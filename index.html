@@ -3097,7 +3097,7 @@ approvedInterviewPrepDocuments.forEach(document => (document.sections || []).for
 const RAG_CONFIG = Object.freeze({
   // Must equal EVIDENCE_CACHE_VERSION in api/generate.js: the server rejects shared-cache
   // requests with any other value, which breaks every open-ended question.
-  rulesVersion: '2026-12-20.1',
+  rulesVersion: '2026-12-22.1',
   retrievalModel: 'Gemini evidence selection (server-side)',
   generationModel: 'gemini-3.5-flash-lite',
   comparisonModel: 'onnx-community/Qwen2.5-0.5B-Instruct',
